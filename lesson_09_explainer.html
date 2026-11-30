@@ -960,89 +960,141 @@ WHERE content LIKE '%video games%'
                 </div>
 
                 <div class="p-4 rounded-xl bg-black/40 border border-netcom-lime/20 space-y-2">
-                    <div class="text-xs font-bold text-netcom-lime uppercase tracking-wider">Module 10.3.6: How Boolean Logic Works Like Binary</div>
+                    <div class="text-xs font-bold text-netcom-lime uppercase tracking-wider">Module 10.3.6: From Silicon Logic Gates to Software Decisions</div>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Boolean logic uses just <strong class="text-white">1 bit</strong> of data to track two opposite states: <code class="text-netcom-lime font-mono">TRUE (1)</code> or <code class="text-rose-300 font-mono">FALSE (0)</code>. Logical operators combine or flip those conditions so programs can decide what action to run next.
+                        Boolean logic uses just <strong class="text-white">1 bit</strong> of data to track two opposite states: <code class="text-netcom-lime font-mono">TRUE (1)</code> or <code class="text-rose-300 font-mono">FALSE (0)</code>. Inside every computer processor, tiny circuits called <strong class="text-sky-300">Logic Gates</strong> take electrical <code class="font-mono">1</code> or <code class="font-mono">0</code> signals on input wires (<strong class="text-white">A</strong> and <strong class="text-white">B</strong>) and produce a single output wire (<strong class="text-white">Y</strong>) &mdash; the exact same logic that powers every <code class="font-mono text-amber-300">IF</code> decision in software.
                     </p>
                 </div>
 
                 <!-- Hint banner -->
                 <div class="flex items-center justify-between text-xs text-sky-300 bg-sky-950/40 border border-sky-400/30 rounded-lg px-3.5 py-2">
-                    <span class="font-semibold">Move your mouse pointer over (or select) any of the 4 Boolean logic tiles below to pop up its full explanation:</span>
-                    <span class="font-mono text-[11px] text-netcom-lime shrink-0 hidden sm:inline">4 Logic Types</span>
+                    <span class="font-semibold">Move your mouse pointer over (or select) any of the 4 Boolean logic gate tiles below to pop up its full explanation:</span>
+                    <span class="font-mono text-[11px] text-netcom-lime shrink-0 hidden sm:inline">4 Logic Gates</span>
                 </div>
 
-                <!-- Complete Slide 34-35 Boolean Logic Grid with Hover Floating Info Cards -->
+                <!-- Complete Slide 34-35 Boolean Logic Grid with Inline Gate SVGs + Hover Floating Info Cards -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs relative">
                     <!-- 1. AND -->
-                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-blue-400 focus:border-blue-400 outline-none cursor-help transition hover:z-30 focus:z-30">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-blue-300">AND</span>
-                            <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-blue-400 focus:border-blue-400 outline-none cursor-help transition hover:z-30 focus:z-30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-blue-300">AND Gate</span>
+                                <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                            </div>
+                            <span class="text-slate-400 block text-[11px] mb-2">Both must be true</span>
                         </div>
-                        <span class="text-slate-400 block text-[11px] mb-1">Both must be true</span>
-                        <code class="font-mono text-netcom-lime">T AND T = T</code>
+                        <div class="bg-slate-950/80 rounded-lg border border-white/10 p-1.5 mb-2 flex items-center justify-center">
+                            <svg viewBox="0 0 120 56" class="w-full max-w-[130px] h-11" aria-label="AND logic gate symbol">
+                                <text x="2" y="21" fill="#93c5fd" font-size="10" font-family="monospace" font-weight="bold">A</text>
+                                <text x="2" y="41" fill="#93c5fd" font-size="10" font-family="monospace" font-weight="bold">B</text>
+                                <line x1="12" y1="18" x2="36" y2="18" stroke="#60a5fa" stroke-width="2.2" />
+                                <line x1="12" y1="38" x2="36" y2="38" stroke="#60a5fa" stroke-width="2.2" />
+                                <path d="M36 10 H62 A18 18 0 0 1 62 46 H36 Z" fill="#172554" stroke="#60a5fa" stroke-width="2.2" />
+                                <line x1="80" y1="28" x2="104" y2="28" stroke="#73f54a" stroke-width="2.2" />
+                                <text x="108" y="31" fill="#73f54a" font-size="10" font-family="monospace" font-weight="bold">Y</text>
+                            </svg>
+                        </div>
+                        <code class="font-mono text-netcom-lime text-[11px]">T AND T = T</code>
                         <!-- Floating Definition Card -->
                         <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute left-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-blue-400/70 shadow-2xl space-y-1.5 text-left z-40">
                             <div class="flex items-center justify-between border-b border-white/10 pb-1">
-                                <span class="font-extrabold text-blue-300 text-xs">AND Operator</span>
+                                <span class="font-extrabold text-blue-300 text-xs">AND Gate</span>
                                 <span class="font-mono text-[10px] text-netcom-lime">1 AND 1 = 1</span>
                             </div>
-                            <p class="text-[11px] text-slate-200 leading-snug">Returns TRUE only when both conditions are true at the same time. If either one is false, the whole check is FALSE.</p>
+                            <p class="text-[11px] text-slate-200 leading-snug">Outputs TRUE (1) only when both inputs A and B are TRUE at the same time. If either wire is FALSE, output Y is FALSE.</p>
                             <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> IF raining AND cold THEN wear a jacket (or Tea AND Coffee for a free pastry).</p>
                         </div>
                     </div>
 
                     <!-- 2. OR -->
-                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-purple-400 focus:border-purple-400 outline-none cursor-help transition hover:z-30 focus:z-30">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-purple-300">OR</span>
-                            <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-purple-400 focus:border-purple-400 outline-none cursor-help transition hover:z-30 focus:z-30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-purple-300">OR Gate</span>
+                                <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                            </div>
+                            <span class="text-slate-400 block text-[11px] mb-2">Either or both true</span>
                         </div>
-                        <span class="text-slate-400 block text-[11px] mb-1">Either or both true</span>
-                        <code class="font-mono text-netcom-lime">T OR F = T</code>
+                        <div class="bg-slate-950/80 rounded-lg border border-white/10 p-1.5 mb-2 flex items-center justify-center">
+                            <svg viewBox="0 0 120 56" class="w-full max-w-[130px] h-11" aria-label="OR logic gate symbol">
+                                <text x="2" y="21" fill="#d8b4fe" font-size="10" font-family="monospace" font-weight="bold">A</text>
+                                <text x="2" y="41" fill="#d8b4fe" font-size="10" font-family="monospace" font-weight="bold">B</text>
+                                <line x1="12" y1="18" x2="39" y2="18" stroke="#c084fc" stroke-width="2.2" />
+                                <line x1="12" y1="38" x2="39" y2="38" stroke="#c084fc" stroke-width="2.2" />
+                                <path d="M32 10 Q46 28 32 46 Q68 46 84 28 Q68 10 32 10 Z" fill="#2e1065" stroke="#c084fc" stroke-width="2.2" />
+                                <line x1="84" y1="28" x2="104" y2="28" stroke="#73f54a" stroke-width="2.2" />
+                                <text x="108" y="31" fill="#73f54a" font-size="10" font-family="monospace" font-weight="bold">Y</text>
+                            </svg>
+                        </div>
+                        <code class="font-mono text-netcom-lime text-[11px]">T OR F = T</code>
                         <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute left-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-purple-400/70 shadow-2xl space-y-1.5 text-left z-40">
                             <div class="flex items-center justify-between border-b border-white/10 pb-1">
-                                <span class="font-extrabold text-purple-300 text-xs">OR Operator</span>
+                                <span class="font-extrabold text-purple-300 text-xs">OR Gate</span>
                                 <span class="font-mono text-[10px] text-netcom-lime">1 OR 0 = 1</span>
                             </div>
-                            <p class="text-[11px] text-slate-200 leading-snug">Returns TRUE if the first condition is true, the second is true, or both are true together. Only FALSE when both are false.</p>
+                            <p class="text-[11px] text-slate-200 leading-snug">Outputs TRUE (1) if input A is true, input B is true, or both are true together. Only FALSE when both are 0.</p>
                             <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> You get a hot drink if you order Tea OR Coffee (or both together).</p>
                         </div>
                     </div>
 
                     <!-- 3. XOR -->
-                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-amber-400 focus:border-amber-400 outline-none cursor-help transition hover:z-30 focus:z-30">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-amber-300">XOR</span>
-                            <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-amber-400 focus:border-amber-400 outline-none cursor-help transition hover:z-30 focus:z-30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-amber-300">XOR Gate</span>
+                                <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                            </div>
+                            <span class="text-slate-400 block text-[11px] mb-2">Only one true (not both)</span>
                         </div>
-                        <span class="text-slate-400 block text-[11px] mb-1">Only one true (not both)</span>
-                        <code class="font-mono text-rose-300">T XOR T = F</code>
+                        <div class="bg-slate-950/80 rounded-lg border border-white/10 p-1.5 mb-2 flex items-center justify-center">
+                            <svg viewBox="0 0 120 56" class="w-full max-w-[130px] h-11" aria-label="XOR logic gate symbol">
+                                <text x="2" y="21" fill="#fcd34d" font-size="10" font-family="monospace" font-weight="bold">A</text>
+                                <text x="2" y="41" fill="#fcd34d" font-size="10" font-family="monospace" font-weight="bold">B</text>
+                                <line x1="12" y1="18" x2="34" y2="18" stroke="#fbbf24" stroke-width="2.2" />
+                                <line x1="12" y1="38" x2="34" y2="38" stroke="#fbbf24" stroke-width="2.2" />
+                                <path d="M27 10 Q41 28 27 46" fill="none" stroke="#fbbf24" stroke-width="2.2" />
+                                <path d="M35 10 Q49 28 35 46 Q70 46 86 28 Q70 10 35 10 Z" fill="#451a03" stroke="#fbbf24" stroke-width="2.2" />
+                                <line x1="86" y1="28" x2="104" y2="28" stroke="#fb7185" stroke-width="2.2" />
+                                <text x="108" y="31" fill="#fb7185" font-size="10" font-family="monospace" font-weight="bold">Y</text>
+                            </svg>
+                        </div>
+                        <code class="font-mono text-rose-300 text-[11px]">T XOR T = F</code>
                         <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute right-0 sm:left-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-amber-400/70 shadow-2xl space-y-1.5 text-left z-40">
                             <div class="flex items-center justify-between border-b border-white/10 pb-1">
                                 <span class="font-extrabold text-amber-300 text-xs">XOR (Exclusive OR)</span>
                                 <span class="font-mono text-[10px] text-rose-300">1 XOR 1 = 0</span>
                             </div>
-                            <p class="text-[11px] text-slate-200 leading-snug">Returns TRUE only when strictly one condition is true. If both are true at the same time, XOR rejects it and returns FALSE.</p>
+                            <p class="text-[11px] text-slate-200 leading-snug">Outputs TRUE only when inputs A and B are different. If both are TRUE (or both FALSE), output Y is FALSE.</p>
                             <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> Pick Tea OR Coffee &mdash; mixing both into the same cup is wrong (False)!</p>
                         </div>
                     </div>
 
                     <!-- 4. NOT -->
-                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-rose-400 focus:border-rose-400 outline-none cursor-help transition hover:z-30 focus:z-30">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="font-bold text-rose-300">NOT</span>
-                            <span class="text-[10px] text-slate-400 font-mono">1 Input</span>
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-rose-400 focus:border-rose-400 outline-none cursor-help transition hover:z-30 focus:z-30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-bold text-rose-300">NOT Gate</span>
+                                <span class="text-[10px] text-slate-400 font-mono">1 Input</span>
+                            </div>
+                            <span class="text-slate-400 block text-[11px] mb-2">Flips True &harr; False</span>
                         </div>
-                        <span class="text-slate-400 block text-[11px] mb-1">Flips True &harr; False</span>
-                        <code class="font-mono text-netcom-lime">NOT F = T</code>
+                        <div class="bg-slate-950/80 rounded-lg border border-white/10 p-1.5 mb-2 flex items-center justify-center">
+                            <svg viewBox="0 0 120 56" class="w-full max-w-[130px] h-11" aria-label="NOT logic gate inverter symbol">
+                                <text x="2" y="31" fill="#fda4af" font-size="10" font-family="monospace" font-weight="bold">A</text>
+                                <line x1="12" y1="28" x2="38" y2="28" stroke="#fb7185" stroke-width="2.2" />
+                                <path d="M38 11 L73 28 L38 45 Z" fill="#4c0519" stroke="#fb7185" stroke-width="2.2" />
+                                <circle cx="78" cy="28" r="4.5" fill="#070312" stroke="#fb7185" stroke-width="2.2" />
+                                <line x1="83" y1="28" x2="104" y2="28" stroke="#73f54a" stroke-width="2.2" />
+                                <text x="108" y="31" fill="#73f54a" font-size="10" font-family="monospace" font-weight="bold">Y</text>
+                            </svg>
+                        </div>
+                        <code class="font-mono text-netcom-lime text-[11px]">NOT F = T</code>
                         <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute right-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-rose-400/70 shadow-2xl space-y-1.5 text-left z-40">
                             <div class="flex items-center justify-between border-b border-white/10 pb-1">
-                                <span class="font-extrabold text-rose-300 text-xs">NOT Operator</span>
+                                <span class="font-extrabold text-rose-300 text-xs">NOT Gate (Inverter)</span>
                                 <span class="font-mono text-[10px] text-netcom-lime">NOT 0 = 1</span>
                             </div>
-                            <p class="text-[11px] text-slate-200 leading-snug">Inverts (reverses) a single condition: TRUE becomes FALSE, and FALSE becomes TRUE.</p>
+                            <p class="text-[11px] text-slate-200 leading-snug">Reverses a single input signal: TRUE (1) flips to FALSE (0), and FALSE (0) flips to TRUE (1).</p>
                             <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> IF it is NOT raining THEN go for a walk (or drink Coffee if it is NOT Tea).</p>
                         </div>
                     </div>
@@ -4687,6 +4739,41 @@ const BooleanPlayground = () => {
     ? /*#__PURE__*/React.createElement("span", { className: "px-2 py-0.5 rounded bg-netcom-lime text-black font-extrabold text-[10px] font-mono" }, "TRUE (1)")
     : /*#__PURE__*/React.createElement("span", { className: "px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-bold text-[10px] font-mono" }, "FALSE (0)");
 
+  const wireCol = (on) => on ? "#73f54a" : "#64748b";
+
+  const gateDiagram = (type, outOn) => {
+    const cA = wireCol(switchA);
+    const cB = wireCol(switchB);
+    const cOut = outOn ? "#73f54a" : "#fb7185";
+    return /*#__PURE__*/React.createElement("div", {
+      className: "bg-black/50 rounded-lg border border-white/10 p-1.5 my-2 flex items-center justify-center"
+    }, /*#__PURE__*/React.createElement("svg", { viewBox: "0 0 120 50", className: "w-full max-w-[130px] h-10" },
+      type === 'NOT'
+        ? /*#__PURE__*/React.createElement(React.Fragment, null,
+            /*#__PURE__*/React.createElement("text", { x: "3", y: "28", fill: cA, fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, switchA ? "1" : "0"),
+            /*#__PURE__*/React.createElement("line", { x1: "13", y1: "25", x2: "38", y2: "25", stroke: cA, strokeWidth: "2.4" }),
+            /*#__PURE__*/React.createElement("path", { d: "M38 10 L72 25 L38 40 Z", fill: "#1e1b4b", stroke: cOut, strokeWidth: "2" }),
+            /*#__PURE__*/React.createElement("circle", { cx: "77", cy: "25", r: "4", fill: "#070312", stroke: cOut, strokeWidth: "2" }),
+            /*#__PURE__*/React.createElement("line", { x1: "81", y1: "25", x2: "102", y2: "25", stroke: cOut, strokeWidth: "2.4" }),
+            /*#__PURE__*/React.createElement("text", { x: "107", y: "28", fill: cOut, fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, outOn ? "1" : "0")
+          )
+        : /*#__PURE__*/React.createElement(React.Fragment, null,
+            /*#__PURE__*/React.createElement("text", { x: "3", y: "19", fill: cA, fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, switchA ? "1" : "0"),
+            /*#__PURE__*/React.createElement("text", { x: "3", y: "37", fill: cB, fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, switchB ? "1" : "0"),
+            /*#__PURE__*/React.createElement("line", { x1: "13", y1: "16", x2: type === 'AND' ? "36" : "39", y2: "16", stroke: cA, strokeWidth: "2.4" }),
+            /*#__PURE__*/React.createElement("line", { x1: "13", y1: "34", x2: type === 'AND' ? "36" : "39", y2: "34", stroke: cB, strokeWidth: "2.4" }),
+            type === 'AND' && /*#__PURE__*/React.createElement("path", { d: "M36 9 H61 A16 16 0 0 1 61 41 H36 Z", fill: "#172554", stroke: cOut, strokeWidth: "2" }),
+            type === 'OR' && /*#__PURE__*/React.createElement("path", { d: "M33 9 Q45 25 33 41 Q67 41 82 25 Q67 9 33 9 Z", fill: "#2e1065", stroke: cOut, strokeWidth: "2" }),
+            type === 'XOR' && /*#__PURE__*/React.createElement(React.Fragment, null,
+              /*#__PURE__*/React.createElement("path", { d: "M28 9 Q40 25 28 41", fill: "none", stroke: cOut, strokeWidth: "2" }),
+              /*#__PURE__*/React.createElement("path", { d: "M36 9 Q48 25 36 41 Q69 41 84 25 Q69 9 36 9 Z", fill: "#451a03", stroke: cOut, strokeWidth: "2" })
+            ),
+            /*#__PURE__*/React.createElement("line", { x1: type === 'AND' ? "77" : "82", y1: "25", x2: "102", y2: "25", stroke: cOut, strokeWidth: "2.4" }),
+            /*#__PURE__*/React.createElement("text", { x: "107", y: "28", fill: cOut, fontSize: "9", fontFamily: "monospace", fontWeight: "bold" }, outOn ? "1" : "0")
+          )
+    ));
+  };
+
   return /*#__PURE__*/React.createElement("div", {
     className: "bg-slate-950/90 rounded-2xl border border-white/10 p-5 space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
@@ -4719,19 +4806,23 @@ const BooleanPlayground = () => {
     className: "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"
   },
     /*#__PURE__*/React.createElement("div", { className: `p-4 rounded-xl border transition ${resAND ? 'bg-emerald-950/60 border-emerald-400/60' : 'bg-slate-900/80 border-white/10'}` },
-      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-2" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-blue-300 font-mono text-sm" }, "AND"), badge(resAND)),
+      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-1" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-blue-300 font-mono text-sm" }, "AND"), badge(resAND)),
+      gateDiagram('AND', resAND),
       /*#__PURE__*/React.createElement("p", { className: "text-slate-200 text-[11px] leading-relaxed" }, cfg.andRule)
     ),
     /*#__PURE__*/React.createElement("div", { className: `p-4 rounded-xl border transition ${resOR ? 'bg-emerald-950/60 border-emerald-400/60' : 'bg-slate-900/80 border-white/10'}` },
-      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-2" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-purple-300 font-mono text-sm" }, "OR"), badge(resOR)),
+      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-1" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-purple-300 font-mono text-sm" }, "OR"), badge(resOR)),
+      gateDiagram('OR', resOR),
       /*#__PURE__*/React.createElement("p", { className: "text-slate-200 text-[11px] leading-relaxed" }, cfg.orRule)
     ),
     /*#__PURE__*/React.createElement("div", { className: `p-4 rounded-xl border transition ${resXOR ? 'bg-emerald-950/60 border-emerald-400/60' : (switchA && switchB ? 'bg-rose-950/50 border-rose-400/50' : 'bg-slate-900/80 border-white/10')}` },
-      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-2" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-amber-300 font-mono text-sm" }, "XOR"), badge(resXOR)),
+      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-1" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-amber-300 font-mono text-sm" }, "XOR"), badge(resXOR)),
+      gateDiagram('XOR', resXOR),
       /*#__PURE__*/React.createElement("p", { className: "text-slate-200 text-[11px] leading-relaxed" }, switchA && switchB ? "Both switches are ON, so XOR returns FALSE (never both at once)!" : cfg.xorRule)
     ),
     /*#__PURE__*/React.createElement("div", { className: `p-4 rounded-xl border transition ${resNOT ? 'bg-emerald-950/60 border-emerald-400/60' : 'bg-slate-900/80 border-white/10'}` },
-      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-2" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-rose-300 font-mono text-sm" }, "NOT A"), badge(resNOT)),
+      /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-1" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-rose-300 font-mono text-sm" }, "NOT A"), badge(resNOT)),
+      gateDiagram('NOT', resNOT),
       /*#__PURE__*/React.createElement("p", { className: "text-slate-200 text-[11px] leading-relaxed" }, cfg.notRule)
     )
   ));
