@@ -1048,6 +1048,70 @@ WHERE content LIKE '%video games%'
                     </div>
                 </div>
 
+                <!-- Game Character Action Examples for All 4 Boolean Operators (Slide 34 Weather + Game Logic) -->
+                <div class="p-5 rounded-xl bg-black/45 border border-white/10 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                        <div>
+                            <h4 class="text-sm font-extrabold text-white flex items-center gap-2">
+                                <span>&#127918;</span>
+                                <span>Example in a Game: How a Character Reacts to Weather &amp; Gear Rules</span>
+                            </h4>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Games check Boolean rules every second to decide whether your character wears a jacket, unlocks an action, or stays inside.</p>
+                        </div>
+                        <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30">Slide 34 Examples</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-950 border border-blue-400/30 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-blue-300 font-mono">1. AND &mdash; Heavy Storm Jacket</span>
+                                <span class="text-[10px] font-mono text-emerald-300">Needs Both</span>
+                            </div>
+                            <code class="block font-mono text-[11px] text-sky-200 bg-black/50 p-2 rounded border border-white/10">IF isRaining AND isCold THEN wearHeavyJacket()</code>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong class="text-white">Will do it:</strong> Only when it is <strong class="text-netcom-lime">both</strong> raining and freezing.<br/>
+                                <strong class="text-rose-300">Won&rsquo;t do it:</strong> If it is warm rain or cold sunshine, the character skips the heavy jacket.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950 border border-purple-400/30 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-purple-300 font-mono">2. OR &mdash; Everyday Light Jacket</span>
+                                <span class="text-[10px] font-mono text-emerald-300">Either or Both</span>
+                            </div>
+                            <code class="block font-mono text-[11px] text-purple-200 bg-black/50 p-2 rounded border border-white/10">IF isRaining OR isCold THEN wearLightJacket()</code>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong class="text-white">Will do it:</strong> When raining, when cold, <strong class="text-netcom-lime">or both together</strong>.<br/>
+                                <strong class="text-rose-300">Won&rsquo;t do it:</strong> Only walks without a jacket when it is both dry and warm.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950 border border-amber-400/30 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-amber-300 font-mono">3. XOR &mdash; One Gear Slot Only</span>
+                                <span class="text-[10px] font-mono text-amber-300">Never Both</span>
+                            </div>
+                            <code class="block font-mono text-[11px] text-amber-200 bg-black/50 p-2 rounded border border-white/10">IF wearRainCape XOR wearWinterCoat THEN equipSlot()</code>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong class="text-white">Will do it:</strong> Equips the rain cape alone, OR the winter coat alone.<br/>
+                                <strong class="text-rose-300">Won&rsquo;t do it:</strong> Trying to put <strong class="text-white">both on at once</strong> triggers a conflict (False) because only one fits in the slot!
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950 border border-rose-400/30 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-rose-300 font-mono">4. NOT &mdash; Clear-Sky Exploration</span>
+                                <span class="text-[10px] font-mono text-rose-300">Flips Check</span>
+                            </div>
+                            <code class="block font-mono text-[11px] text-rose-200 bg-black/50 p-2 rounded border border-white/10">IF NOT isRaining THEN goForWalk()</code>
+                            <p class="text-slate-300 leading-relaxed">
+                                <strong class="text-white">Will do it:</strong> Goes exploring outside whenever <code class="font-mono">isRaining</code> is <strong class="text-netcom-lime">False</strong> (<code class="font-mono">NOT False = True</code>).<br/>
+                                <strong class="text-rose-300">Won&rsquo;t do it:</strong> Stays indoors in camp if it IS raining.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="island-boolean-playground"></div>
             </div>
 
