@@ -4710,30 +4710,37 @@ const LibraryActivity = () => {
 // 12. SIDE-BY-SIDE LAB SHELL, 9.3.3 BOOLEAN PLAYGROUND & MOUNTER
 // ==========================================
 const BooleanPlayground = () => {
-  const [scenario, setScenario] = useState('cafe'); // 'cafe' or 'security'
+  const [scenario, setScenario] = useState('game'); // 'game', 'cafe', or 'security'
   const [switchA, setSwitchA] = useState(true);
   const [switchB, setSwitchB] = useState(false);
 
-  const cfg = scenario === 'cafe' ? {
+  const resAND = switchA && switchB;
+  const resOR = switchA || switchB;
+  const resXOR = (switchA || switchB) && !(switchA && switchB);
+  const resNOT = !switchA;
+
+  const cfg = scenario === 'game' ? {
+    titleA: "Switch A: Raining (isRaining)",
+    titleB: "Switch B: Freezing Cold (isCold)",
+    andRule: resAND ? "Heavy Storm Coat ON: Player character equips the waterproof thermal coat!" : "Heavy Storm Coat OFF: Needs BOTH Raining AND Freezing Cold to equip.",
+    orRule: resOR ? "NPC Weather Gear ON: NPCs grab an umbrella or scarf before going outside!" : "NPC Weather Gear OFF: Clear and mild — NPCs wear normal town outfits.",
+    xorRule: switchA && switchB ? "Slot Conflict (FALSE): Character has 1 clothing slot — Rain Cape OR Cold Coat, never both!" : (resXOR ? (switchA ? "1 Slot Active (TRUE): Character wears the light Rain Cape!" : "1 Slot Active (TRUE): Character wears the Warm Coat!") : "1 Slot Empty (FALSE): Turn ON either Raining or Cold (not both)."),
+    notRule: resNOT ? "Villagers Outdoors (TRUE): Raining is OFF, so villagers stroll round the town!" : "Villagers Indoors (FALSE): It IS raining, so NPCs shelter indoors!"
+  } : scenario === 'cafe' ? {
     titleA: "Switch A: Ordered Tea",
     titleB: "Switch B: Ordered Coffee",
     andRule: "Free Pastry Deal (Needs Tea AND Coffee together)",
     orRule: "Gets a Hot Drink (Tea OR Coffee OR both)",
-    xorRule: "Single Cup Choice (Tea or Coffee, NEVER mixed in one cup!)",
+    xorRule: switchA && switchB ? "Both switches are ON, so XOR returns FALSE (never mixed in one cup)!" : "Single Cup Choice (Tea or Coffee, NEVER mixed in one cup!)",
     notRule: "NOT Tea (Only pours Coffee when Tea switch is OFF)"
   } : {
     titleA: "Switch A: Has Staff Keycard",
     titleB: "Switch B: Knows PIN Code",
     andRule: "2FA Vault Door (Needs Keycard AND PIN together)",
     orRule: "Basic Office Door (Keycard OR PIN opens it)",
-    xorRule: "Single Shift Override (One key only — conflict if both active!)",
+    xorRule: switchA && switchB ? "Both switches are ON, so XOR returns FALSE (conflict if both active)!" : "Single Shift Override (One key only — conflict if both active!)",
     notRule: "NOT Suspended (Access allowed only if Switch A is OFF)"
   };
-
-  const resAND = switchA && switchB;
-  const resOR = switchA || switchB;
-  const resXOR = (switchA || switchB) && !(switchA && switchB);
-  const resNOT = !switchA;
 
   const badge = (val) => val
     ? /*#__PURE__*/React.createElement("span", { className: "px-2 py-0.5 rounded bg-netcom-lime text-black font-extrabold text-[10px] font-mono" }, "TRUE (1)")
@@ -4778,8 +4785,13 @@ const BooleanPlayground = () => {
     className: "bg-slate-950/90 rounded-2xl border border-white/10 p-5 space-y-4"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3"
-  }, /*#__PURE__*/React.createElement("div", { className: "flex items-center gap-2" },
+  }, /*#__PURE__*/React.createElement("div", { className: "flex flex-wrap items-center gap-2" },
     /*#__PURE__*/React.createElement("span", { className: "text-xs font-bold uppercase tracking-wider text-netcom-lime" }, "Choose Analogy Context:"),
+    /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      onClick: () => setScenario('game'),
+      className: `px-3 py-1.5 rounded-lg text-xs font-bold transition ${scenario === 'game' ? 'bg-netcom-lime text-black' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}`
+    }, "Game Weather & NPCs"),
     /*#__PURE__*/React.createElement("button", {
       type: "button",
       onClick: () => setScenario('cafe'),
@@ -4818,7 +4830,7 @@ const BooleanPlayground = () => {
     /*#__PURE__*/React.createElement("div", { className: `p-4 rounded-xl border transition ${resXOR ? 'bg-emerald-950/60 border-emerald-400/60' : (switchA && switchB ? 'bg-rose-950/50 border-rose-400/50' : 'bg-slate-900/80 border-white/10')}` },
       /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-1" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-amber-300 font-mono text-sm" }, "XOR"), badge(resXOR)),
       gateDiagram('XOR', resXOR),
-      /*#__PURE__*/React.createElement("p", { className: "text-slate-200 text-[11px] leading-relaxed" }, switchA && switchB ? "Both switches are ON, so XOR returns FALSE (never both at once)!" : cfg.xorRule)
+      /*#__PURE__*/React.createElement("p", { className: "text-slate-200 text-[11px] leading-relaxed" }, cfg.xorRule)
     ),
     /*#__PURE__*/React.createElement("div", { className: `p-4 rounded-xl border transition ${resNOT ? 'bg-emerald-950/60 border-emerald-400/60' : 'bg-slate-900/80 border-white/10'}` },
       /*#__PURE__*/React.createElement("div", { className: "flex items-center justify-between mb-1" }, /*#__PURE__*/React.createElement("span", { className: "font-extrabold text-rose-300 font-mono text-sm" }, "NOT A"), badge(resNOT)),
