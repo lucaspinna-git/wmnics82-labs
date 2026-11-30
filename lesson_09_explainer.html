@@ -947,17 +947,107 @@ WHERE content LIKE '%video games%'
             </div>
 
             <!-- 9.3.3 Interactive Boolean Operators Playground (Slide 34-35 & Module 10.3.6) -->
-            <div id="lo9-3-boolean-logic" class="bg-netcom-card rounded-2xl border border-white/10 p-6 space-y-5 scroll-mt-16">
+            <div id="lo9-3-boolean-logic" class="bg-netcom-card rounded-2xl border border-white/10 p-6 space-y-6 scroll-mt-16">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h3 class="text-lg font-bold text-white flex items-center gap-2">
                             <span class="text-netcom-lime font-mono">9.3.3</span>
-                            Boolean Logic Lab: Interactive Switch Playground
+                            Boolean Logic Operators &amp; Switch Lab
                         </h3>
-                        <p class="text-xs text-slate-400 mt-1">Slides 34 &ndash; 35 &amp; Module 10.3.6 &bull; Flip both switches ON and OFF below to watch <code class="font-mono text-blue-300">AND</code>, <code class="font-mono text-purple-300">OR</code>, <code class="font-mono text-amber-300">XOR</code>, and <code class="font-mono text-rose-300">NOT</code> evaluate side by side in real time.</p>
+                        <p class="text-xs text-slate-400 mt-1">Slides 34 &ndash; 35 &amp; Module 10.3.6 &bull; Hover or focus any Boolean logic card below to reveal its rule, binary logic, and everyday use &mdash; then test them live.</p>
                     </div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/40">Live Gate Lab</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/40">Hover Cards + Live Gate Lab</span>
                 </div>
+
+                <div class="p-4 rounded-xl bg-black/40 border border-netcom-lime/20 space-y-2">
+                    <div class="text-xs font-bold text-netcom-lime uppercase tracking-wider">Module 10.3.6: How Boolean Logic Works Like Binary</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Boolean logic uses just <strong class="text-white">1 bit</strong> of data to track two opposite states: <code class="text-netcom-lime font-mono">TRUE (1)</code> or <code class="text-rose-300 font-mono">FALSE (0)</code>. Logical operators combine or flip those conditions so programs can decide what action to run next.
+                    </p>
+                </div>
+
+                <!-- Hint banner -->
+                <div class="flex items-center justify-between text-xs text-sky-300 bg-sky-950/40 border border-sky-400/30 rounded-lg px-3.5 py-2">
+                    <span class="font-semibold">Move your mouse pointer over (or select) any of the 4 Boolean logic tiles below to pop up its full explanation:</span>
+                    <span class="font-mono text-[11px] text-netcom-lime shrink-0 hidden sm:inline">4 Logic Types</span>
+                </div>
+
+                <!-- Complete Slide 34-35 Boolean Logic Grid with Hover Floating Info Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs relative">
+                    <!-- 1. AND -->
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-blue-400 focus:border-blue-400 outline-none cursor-help transition hover:z-30 focus:z-30">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-blue-300">AND</span>
+                            <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                        </div>
+                        <span class="text-slate-400 block text-[11px] mb-1">Both must be true</span>
+                        <code class="font-mono text-netcom-lime">T AND T = T</code>
+                        <!-- Floating Definition Card -->
+                        <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute left-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-blue-400/70 shadow-2xl space-y-1.5 text-left z-40">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-1">
+                                <span class="font-extrabold text-blue-300 text-xs">AND Operator</span>
+                                <span class="font-mono text-[10px] text-netcom-lime">1 AND 1 = 1</span>
+                            </div>
+                            <p class="text-[11px] text-slate-200 leading-snug">Returns TRUE only when both conditions are true at the same time. If either one is false, the whole check is FALSE.</p>
+                            <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> IF raining AND cold THEN wear a jacket (or Tea AND Coffee for a free pastry).</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. OR -->
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-purple-400 focus:border-purple-400 outline-none cursor-help transition hover:z-30 focus:z-30">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-purple-300">OR</span>
+                            <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                        </div>
+                        <span class="text-slate-400 block text-[11px] mb-1">Either or both true</span>
+                        <code class="font-mono text-netcom-lime">T OR F = T</code>
+                        <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute left-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-purple-400/70 shadow-2xl space-y-1.5 text-left z-40">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-1">
+                                <span class="font-extrabold text-purple-300 text-xs">OR Operator</span>
+                                <span class="font-mono text-[10px] text-netcom-lime">1 OR 0 = 1</span>
+                            </div>
+                            <p class="text-[11px] text-slate-200 leading-snug">Returns TRUE if the first condition is true, the second is true, or both are true together. Only FALSE when both are false.</p>
+                            <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> You get a hot drink if you order Tea OR Coffee (or both together).</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. XOR -->
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-amber-400 focus:border-amber-400 outline-none cursor-help transition hover:z-30 focus:z-30">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-amber-300">XOR</span>
+                            <span class="text-[10px] text-slate-400 font-mono">2 Inputs</span>
+                        </div>
+                        <span class="text-slate-400 block text-[11px] mb-1">Only one true (not both)</span>
+                        <code class="font-mono text-rose-300">T XOR T = F</code>
+                        <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute right-0 sm:left-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-amber-400/70 shadow-2xl space-y-1.5 text-left z-40">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-1">
+                                <span class="font-extrabold text-amber-300 text-xs">XOR (Exclusive OR)</span>
+                                <span class="font-mono text-[10px] text-rose-300">1 XOR 1 = 0</span>
+                            </div>
+                            <p class="text-[11px] text-slate-200 leading-snug">Returns TRUE only when strictly one condition is true. If both are true at the same time, XOR rejects it and returns FALSE.</p>
+                            <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> Pick Tea OR Coffee &mdash; mixing both into the same cup is wrong (False)!</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. NOT -->
+                    <div tabindex="0" class="group relative p-3.5 rounded-xl bg-slate-900/95 border border-white/15 hover:border-rose-400 focus:border-rose-400 outline-none cursor-help transition hover:z-30 focus:z-30">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="font-bold text-rose-300">NOT</span>
+                            <span class="text-[10px] text-slate-400 font-mono">1 Input</span>
+                        </div>
+                        <span class="text-slate-400 block text-[11px] mb-1">Flips True &harr; False</span>
+                        <code class="font-mono text-netcom-lime">NOT F = T</code>
+                        <div class="opacity-0 pointer-events-none group-hover:opacity-100 group-focus:opacity-100 transition-all duration-150 absolute right-0 bottom-full mb-2 w-64 p-3.5 rounded-xl bg-[#070312] border border-rose-400/70 shadow-2xl space-y-1.5 text-left z-40">
+                            <div class="flex items-center justify-between border-b border-white/10 pb-1">
+                                <span class="font-extrabold text-rose-300 text-xs">NOT Operator</span>
+                                <span class="font-mono text-[10px] text-netcom-lime">NOT 0 = 1</span>
+                            </div>
+                            <p class="text-[11px] text-slate-200 leading-snug">Inverts (reverses) a single condition: TRUE becomes FALSE, and FALSE becomes TRUE.</p>
+                            <p class="text-[10px] text-slate-400"><strong class="text-white">Example:</strong> IF it is NOT raining THEN go for a walk (or drink Coffee if it is NOT Tea).</p>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="island-boolean-playground"></div>
             </div>
 
