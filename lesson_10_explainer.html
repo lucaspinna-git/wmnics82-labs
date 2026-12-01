@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- PRIVACY & SEARCH ENGINE CLOAKING -->
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+    <meta name="GPTBot" content="noindex, nofollow">
+    <meta name="ChatGPT-User" content="noindex, nofollow">
+    <meta name="anthropic-ai" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Lesson 10: Troubleshooting Project Companion &amp; Service Desk Extension</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sn: {
+                            dark: '#0f172a',
+                            surface: '#1e293b',
+                            border: '#334155',
+                            header: '#090d16',
+                            green: '#22c55e',
+                            amber: '#f59e0b',
+                            red: '#ef4444',
+                            blue: '#38bdf8'
+                        },
+                        netcom: {
+                            dark: '#1b0b41',
+                            surface: '#261259',
+                            card: '#181033',
+                            'card-elevated': '#1f1442',
+                            hover: '#321872',
+                            lime: '#73f54a',
+                            'lime-hover': '#89ff65',
+                            'lime-dark': '#58cc33',
+                            lavender: '#ebdffa',
+                            accent: '#a855f7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0c061a;
+            color: #f8fafc;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0f0721; }
+        ::-webkit-scrollbar-thumb { background: #3b1e7c; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #73f54a; }
+        a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+            outline: 2px solid #73f54a;
+            outline-offset: 2px;
+        }
+        .glass-panel {
+            background: rgba(27, 11, 65, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .nav-link.active {
+            background: rgba(115, 245, 74, 0.14);
+            color: #73f54a;
+            border-left-color: #73f54a;
+        }
+        .nav-sub-link.active {
+            color: #73f54a;
+            background: rgba(115, 245, 74, 0.08);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-netcom-lime selection:text-netcom-dark">
+<div class="flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-50 bg-[#0c061a]/95 backdrop-blur border-b border-netcom-lime/20 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-netcom-lime shadow-[0_0_8px_#73f54a]"></span>
+            <span class="font-extrabold text-sm tracking-wide text-white">NETCOM</span>
+            <span class="text-[11px] text-netcom-lime bg-netcom-lime/10 px-2 py-0.5 rounded border border-netcom-lime/30 font-bold">WMNICS82</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 w-72 bg-[#0f0721] p-5 border-r border-white/10 overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs">N</div>
+                    <span class="font-black text-white text-sm">Lesson 10 Menu</span>
+                </div>
+                <button id="closeMobileDrawer" class="text-slate-400 hover:text-white p-1" aria-label="Close Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-2 text-xs">
+                <a href="#lo-10-1" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">10.1 Open-Book 6-Step Recap</a>
+                <a href="#lo-10-2" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">10.2 Project Checklist &amp; Peer Review</a>
+                <a href="#lo-10-3" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">10.3 Extension: Redirect vs. Escalate</a>
+                <a href="#lo-10-4" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">10.4 Extension Lab: ServiceNow</a>
+                <a href="index.html" class="block p-2 rounded bg-white/5 text-netcom-lavender hover:text-white mt-4">&larr; Back to Lab Hub</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-[260px] min-w-[260px] bg-[#0f0721] border-r border-white/10 sticky top-0 h-screen overflow-y-auto shrink-0 z-40 transition-all duration-300">
+        <!-- Brand Capsule -->
+        <div class="p-4 border-b border-white/10 bg-gradient-to-b from-netcom-surface/50 to-transparent">
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs shadow-[0_0_8px_rgba(115,245,74,0.3)]">
+                    N
+                </div>
+                <div>
+                    <div class="text-xs font-black tracking-wide text-white leading-none">Netcom <span class="text-netcom-lime">Training</span></div>
+                    <div class="text-[10px] text-netcom-lime font-bold tracking-wider uppercase mt-0.5">WMNICS82 &bull; Unit 1</div>
+                </div>
+            </div>
+            <div class="text-[11px] text-netcom-lavender font-medium mt-2">Lesson 10 &bull; Troubleshooting Project</div>
+        </div>
+
+        <!-- Navigation Links Tree -->
+        <nav class="flex-1 px-2.5 py-3 space-y-1" id="navLinks">
+            <div class="px-2 pb-2 text-[10px] font-extrabold tracking-wider text-netcom-lavender/50 uppercase">Project &amp; Extension</div>
+
+            <!-- 10.1 Open-Book Recap -->
+            <div class="nav-lo-group space-y-0.5 mb-2.5">
+                <a href="#lo-10-1" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">10.1</span>
+                        <span class="truncate font-bold">6-Step Recap</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo10-1-overview" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">SOP</span>
+                        <span class="truncate">Why Use a 6-Step Method?</span>
+                    </a>
+                    <a href="#lo10-1-steps" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">1–6</span>
+                        <span class="truncate">CompTIA Steps &amp; Top Tips</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 10.2 Project Checklist -->
+            <div class="nav-lo-group space-y-0.5 mb-2.5">
+                <a href="#lo-10-2" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">10.2</span>
+                        <span class="truncate font-bold">Project Guide</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo10-2-timing" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">TIME</span>
+                        <span class="truncate">120-Min Timing Plan</span>
+                    </a>
+                    <a href="#lo10-2-rubric" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">TASK</span>
+                        <span class="truncate">Evidence Checklist</span>
+                    </a>
+                    <a href="#lo10-2-peer" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">PEER</span>
+                        <span class="truncate">Peer Feedback Prompts</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Post-Project Extension Divider -->
+            <div class="px-2 pt-3 pb-1 border-t border-white/10 text-[10px] font-extrabold tracking-wider text-amber-300/80 uppercase">After Canvas Upload Only</div>
+
+            <!-- 10.3 Extension: Redirect vs Escalate -->
+            <div class="nav-lo-group space-y-0.5 mb-2.5">
+                <a href="#lo-10-3" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 shrink-0">EXT</span>
+                        <span class="truncate font-bold">Redirect vs. Escalate</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo10-3-compare" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-sky-300/80 font-semibold shrink-0">DIFF</span>
+                        <span class="truncate">Redirecting vs. Escalating</span>
+                    </a>
+                    <a href="#lo10-3-teams" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-sky-300/80 font-semibold shrink-0">TEAM</span>
+                        <span class="truncate">1st-Line Redirect Teams</span>
+                    </a>
+                    <a href="#lo10-3-handover" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-sky-300/80 font-semibold shrink-0">6PTS</span>
+                        <span class="truncate">Handover Checklist</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 10.4 ServiceNow Extension Lab -->
+            <div class="nav-lo-group space-y-0.5 mb-2.5">
+                <a href="#lo-10-4" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime shrink-0">LAB</span>
+                        <span class="truncate font-bold">ServiceNow Queue</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo10-4-console" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">10</span>
+                        <span class="truncate">10-Ticket Triage Console</span>
+                    </a>
+                    <a href="#sec-kb-drawer" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">KB</span>
+                        <span class="truncate">Routing Playbook</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-t border-white/10 space-y-2 bg-black/20">
+            <a href="index.html" class="w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-netcom-lavender hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition border border-white/10">
+                <span>&larr; Back to Lab Hub</span>
+            </a>
+            <div class="text-[10px] text-center text-slate-500 font-mono">
+                CompTIA Tech+ &bull; Open-Book Companion
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 px-4 sm:px-8 lg:px-10 py-8 max-w-6xl mx-auto space-y-10">
+
+        <!-- Hero Banner -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-netcom-lime/25 shadow-[0_0_30px_rgba(115,245,74,0.08)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-netcom-lime text-netcom-dark tracking-wide uppercase shadow-[0_0_12px_rgba(115,245,74,0.4)]">Lesson 10</span>
+                    <span class="text-xs font-mono text-netcom-lavender bg-white/5 px-3 py-1 rounded-full border border-white/10">CompTIA Tech+ &bull; Final Troubleshooting Project</span>
+                </div>
+                <span class="text-xs font-mono text-sky-300 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-400/30">Open-Book Reference + Fast-Finisher Lab</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                Troubleshooting Methodology Companion &amp; Service Desk Extension
+            </h1>
+            <p class="text-sm text-slate-300 leading-relaxed max-w-3xl">
+                Use Sections <strong class="text-netcom-lime">10.1</strong> and <strong class="text-netcom-lime">10.2</strong> as your open-book reference while completing your written project handout on Canvas. Once you finish and submit your project early, move on to the <strong class="text-sky-300">Industry Extension (10.3 &amp; 10.4)</strong> to practise <strong class="text-white">Redirecting</strong> and <strong class="text-white">Escalating</strong> 10 live ServiceNow tickets.
+            </p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 10.1: Open-Book 6-Step Troubleshooting Recap                   -->
+        <!-- ===================================================================== -->
+        <section id="lo-10-1" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <!-- Section Header -->
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">10.1</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Open-Book Project Reference</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">CompTIA Tech+ 6-Step Troubleshooting Methodology</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Objective 1.4 &bull; Module 6.4</span>
+            </div>
+
+            <!-- 10.1.1 Why Standardise Troubleshooting? -->
+            <div id="lo10-1-overview" class="space-y-4 scroll-mt-24">
+                <div class="glass-panel rounded-xl p-5 border border-white/10 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-netcom-lime"></span>
+                            Why Follow a Standard Operating Procedure (SOP)?
+                        </h3>
+                        <span class="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-2.5 py-0.5 rounded border border-amber-500/30">Write answers in your own words</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Random guessing wastes time and can accidentally break working parts of a system. Following a clear <strong class="text-white">Standard Operating Procedure (SOP)</strong> keeps your investigation calm, repeatable, and safe.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 10.1.2 The 6 Official CompTIA Tech+ Steps + Practical Top Tips -->
+            <div id="lo10-1-steps" class="space-y-4 scroll-mt-24">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-netcom-lime/15 text-netcom-lime font-mono border border-netcom-lime/30">Steps 1–6</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">The 6 Steps in Order &amp; Service Desk Top Tips</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Step 1 -->
+                    <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-netcom-lime/40 transition space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-netcom-lime text-netcom-dark font-black text-xs font-mono">STEP 1</span>
+                                <span class="text-[11px] font-mono text-slate-400">Module 6.4.2</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white">Identify the Problem</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Gather facts first: ask the user what happened and what changed recently.</li>
+                                <li>Check error messages, symptoms, and affected users or devices.</li>
+                                <li>Back up important data before making risky changes.</li>
+                            </ul>
+                            <div class="p-3 rounded-lg bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200 leading-relaxed">
+                                <strong class="text-sky-300">Top Tip:</strong> Before guessing, check internal <strong class="text-white">Knowledge Base (KB)</strong> articles, company guidance, recent IT updates, and quick-reference cheat sheets for known issues.
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
+                            <strong class="text-netcom-lime">Example (Monitor):</strong> A user says their screen is black. You ask if it worked yesterday, check for power lights, and check the KB for dock sleep bugs.
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-netcom-lime/40 transition space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-netcom-lime text-netcom-dark font-black text-xs font-mono">STEP 2</span>
+                                <span class="text-[11px] font-mono text-slate-400">Module 6.4.3</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white">Establish a Theory of Probable Cause</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>List the most likely reasons for the fault based on the clues you gathered.</li>
+                                <li>Question the obvious first instead of jumping straight to rare faults.</li>
+                                <li>Think from simple physical causes up to software or network causes.</li>
+                            </ul>
+                            <div class="p-3 rounded-lg bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200 leading-relaxed">
+                                <strong class="text-sky-300">Top Tip:</strong> Always check for <strong class="text-white">simple, obvious, and common</strong> problems first, and consider if there is another way to approach the fault.
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
+                            <strong class="text-netcom-lime">Example (Wi-Fi):</strong> A laptop drops off Wi-Fi. Probable causes include Airplane Mode being on, a weak signal, or a stalled wireless adapter.
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-netcom-lime/40 transition space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-netcom-lime text-netcom-dark font-black text-xs font-mono">STEP 3</span>
+                                <span class="text-[11px] font-mono text-slate-400">Module 6.4.4</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white">Test the Theory to Determine the Cause</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Test one theory at a time so you know for certain what caused the fault.</li>
+                                <li>If your theory fails, return to <strong class="text-white">Step 2</strong> and form a new theory.</li>
+                                <li>If the fault is beyond your access or skill level, prepare to hand it over.</li>
+                            </ul>
+                            <div class="p-3 rounded-lg bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200 leading-relaxed">
+                                <strong class="text-sky-300">Top Tip:</strong> If a simple check confirms the cause, move safely to Step 4. If you cannot find the cause or lack permission to fix it, <strong class="text-white">redirect or escalate</strong> the ticket.
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
+                            <strong class="text-netcom-lime">Example (Monitor):</strong> You test the monitor with a known-good DisplayPort cable. The picture appears, proving the old cable was faulty.
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-netcom-lime/40 transition space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-netcom-lime text-netcom-dark font-black text-xs font-mono">STEP 4</span>
+                                <span class="text-[11px] font-mono text-slate-400">Module 6.4.5</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white">Establish a Plan of Action and Implement the Solution</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Decide the exact steps, tools, and time needed to fix the root cause.</li>
+                                <li>Check if the fix affects other users or needs downtime approval first.</li>
+                                <li>Carry out the approved fix carefully (or arrange specialist handover).</li>
+                            </ul>
+                            <div class="p-3 rounded-lg bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200 leading-relaxed">
+                                <strong class="text-sky-300">Top Tip:</strong> Weigh the <strong class="text-white">cost, effort, and possible side effects</strong> before acting. Make sure your fix will not disrupt other staff or services.
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
+                            <strong class="text-netcom-lime">Example (Browser):</strong> Before resetting a slow browser, you export the user's bookmarks, remove the rogue extension, and clear cache.
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-netcom-lime/40 transition space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-netcom-lime text-netcom-dark font-black text-xs font-mono">STEP 5</span>
+                                <span class="text-[11px] font-mono text-slate-400">Module 6.4.6</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white">Verify Full System Functionality</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Test the full workflow with the user to confirm the original problem is gone.</li>
+                                <li>Check that your fix did not accidentally break anything else nearby.</li>
+                                <li>Add preventive steps (such as updates or user advice) where helpful.</li>
+                            </ul>
+                            <div class="p-3 rounded-lg bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200 leading-relaxed">
+                                <strong class="text-sky-300">Top Tip:</strong> Never assume it works just because an error disappeared. Confirm <strong class="text-white">zero new side effects</strong> and apply preventive checks to stop it happening again.
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
+                            <strong class="text-netcom-lime">Example (Headset):</strong> After switching audio output to the USB headset, you run a test call and check normal speakers still work too.
+                        </div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 hover:border-netcom-lime/40 transition space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-0.5 rounded bg-netcom-lime text-netcom-dark font-black text-xs font-mono">STEP 6</span>
+                                <span class="text-[11px] font-mono text-slate-400">Module 6.4.7</span>
+                            </div>
+                            <h4 class="text-base font-bold text-white">Document Findings, Actions, and Outcomes</h4>
+                            <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                                <li>Record what the user reported, what caused it, and what fixed it.</li>
+                                <li>Clear ticket notes save time if the fault returns or another technician takes over.</li>
+                                <li>Good documentation also helps build better Knowledge Base guides.</li>
+                            </ul>
+                            <div class="p-3 rounded-lg bg-sky-500/10 border border-sky-400/25 text-xs text-sky-200 leading-relaxed">
+                                <strong class="text-sky-300">Top Tip:</strong> Write <strong class="text-white">clear, factual notes</strong> using plain English so any teammate reading the ticket can immediately see what you tested and why.
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 text-[11px] text-slate-400">
+                            <strong class="text-netcom-lime">Example (Ticket Note):</strong> "Replaced faulty DisplayPort cable on Desk 14; verified 1080p display active; user confirmed working."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 10.2: Project Checklist & Peer Feedback                       -->
+        <!-- ===================================================================== -->
+        <section id="lo-10-2" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <!-- Section Header -->
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">10.2</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Canvas Handout Guide</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Project Checklist, Timing Plan &amp; Peer Review</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Slides 21–30 &bull; 120 Minutes Total</span>
+            </div>
+
+            <!-- 10.2.1 120-Min Suggested Timing Plan -->
+            <div id="lo10-2-timing" class="space-y-4 scroll-mt-24">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-netcom-lime/15 text-netcom-lime font-mono border border-netcom-lime/30">Timing</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Suggested 120-Minute Timing Guide (Slide 25)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-netcom-lime font-mono">Part 1.1</span>
+                            <span class="text-xs font-black text-white bg-netcom-lime/15 px-2 py-0.5 rounded border border-netcom-lime/30">45 mins</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Step Definitions &amp; Examples</div>
+                        <p class="text-xs text-slate-400">Name all 6 steps in order, explain each purpose, and write your own IT support example.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-sky-400 font-mono">Part 1.2</span>
+                            <span class="text-xs font-black text-white bg-sky-500/15 px-2 py-0.5 rounded border border-sky-400/30">25 mins</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">5 Reflection Questions</div>
+                        <p class="text-xs text-slate-400">Write full sentences (1–2 sentences minimum) on confidence, skipped steps, and notes.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-400 font-mono">Part 2</span>
+                            <span class="text-xs font-black text-white bg-amber-500/15 px-2 py-0.5 rounded border border-amber-400/30">40 mins</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Shared Printer Scenario</div>
+                        <p class="text-xs text-slate-400">Apply all 6 steps to the urgent shared printer fault (what you do + how it moves forward).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-emerald-400 font-mono">Submit</span>
+                            <span class="text-xs font-black text-white bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-400/30">10 mins</span>
+                        </div>
+                        <div class="text-sm font-bold text-white">Final Checks &amp; Upload</div>
+                        <p class="text-xs text-slate-400">Check spelling, rubrics, and completeness, then upload your handout to Canvas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10.2.2 Evidence Checklist -->
+            <div id="lo10-2-rubric" class="space-y-4 scroll-mt-24">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-sky-400/15 text-sky-400 font-mono border border-sky-400/30">Checklist</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Before You Upload to Canvas: Evidence Requirements</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
+                        <h4 class="text-sm font-bold text-netcom-lime">Part 1.1 &bull; Table</h4>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li>All 6 step names written in the <strong class="text-white">exact order</strong>.</li>
+                            <li>A clear purpose for each step in <strong class="text-white">your own words</strong>.</li>
+                            <li>One realistic help desk example per step.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
+                        <h4 class="text-sm font-bold text-sky-400">Part 1.2 &bull; Reflection</h4>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li>All <strong class="text-white">5 reflection questions</strong> answered in full sentences.</li>
+                            <li>Explain why skipping a step causes risks.</li>
+                            <li>Explain why documentation matters in IT support.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-2">
+                        <h4 class="text-sm font-bold text-amber-400">Part 2 &bull; Printer Fault</h4>
+                        <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li>Remember: user already <strong class="text-white">rebooted the printer</strong> and needs it urgently.</li>
+                            <li>Label every step 1 to 6 clearly.</li>
+                            <li>Answer both Q1 (<strong class="text-white">actions taken</strong>) and Q2 (<strong class="text-white">how it helps</strong>).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10.2.3 Peer Feedback Prompts -->
+            <div id="lo10-2-peer" class="space-y-4 scroll-mt-24">
+                <div class="glass-panel rounded-xl p-5 border border-white/10 space-y-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                        <h3 class="text-base font-bold text-white">Peer Feedback &amp; Explaining Your Project (Slides 29–30)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
+                        <div class="space-y-1.5">
+                            <div class="font-bold text-white uppercase tracking-wider text-[11px]">Be Ready to Explain:</div>
+                            <ul class="space-y-1 list-disc list-inside">
+                                <li>How well you remembered the 6 troubleshooting steps.</li>
+                                <li>Your approach to the urgent shared printer scenario.</li>
+                                <li>Which step felt hardest and how you handled it.</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="font-bold text-white uppercase tracking-wider text-[11px]">When Reviewing a Peer:</div>
+                            <ul class="space-y-1 list-disc list-inside">
+                                <li>Did they follow a logical order from Step 1 to Step 6?</li>
+                                <li>Did they clearly explain actions and reasoning?</li>
+                                <li>Share one strength and one helpful suggestion.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- CHECKPOINT DIVIDER: Project Upload Before Post-Project Extension       -->
+        <!-- ===================================================================== -->
+        <div role="separator" aria-label="Post-Project Extension Checkpoint" class="relative py-4">
+            <div class="absolute inset-0 flex items-center" aria-hidden="true">
+                <div class="w-full border-t-2 border-dashed border-amber-400/50"></div>
+            </div>
+            <div class="relative flex justify-center">
+                <div class="px-5 py-3 rounded-2xl bg-[#140a2b] border-2 border-amber-400/70 shadow-[0_0_24px_rgba(245,158,11,0.2)] max-w-2xl text-center space-y-1">
+                    <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[11px] font-black uppercase tracking-wider font-mono">
+                        <span>&#9995; Checkpoint: Finish &amp; Upload to Canvas First</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-white leading-snug pt-1">
+                        Stop here until you have finished <span class="text-netcom-lime">Parts 1.1, 1.2, and 2</span> of your project handout and <span class="text-amber-300">uploaded your file to Canvas</span>.
+                    </p>
+                    <p class="text-[11px] text-slate-300">
+                        Only start the <strong class="text-sky-300">Post-Project Extension</strong> below (Redirection, Escalation &amp; ServiceNow Lab) once your Canvas submission is complete.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 10.3: Industry Extension — Redirect vs. Escalate              -->
+        <!-- ===================================================================== -->
+        <section id="lo-10-3" class="scroll-mt-12 bg-netcom-card border border-sky-400/30 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <!-- Section Header -->
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-sky-400 text-slate-950 font-mono shadow-[0_0_10px_rgba(56,189,248,0.3)]">EXTENSION</span>
+                        <span class="text-xs font-bold text-amber-300 tracking-wider uppercase font-mono">Industry Extension &bull; Not in Written Handout</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">When You Hit a Wall: Redirecting vs. Escalating Tickets</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Fast-Finisher Briefing</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                <strong class="text-amber-300">Project Reminder:</strong> Your Canvas handout focuses strictly on the <strong class="text-white">6 CompTIA Tech+ steps</strong>. In a real 1st-line IT Service Desk job, you will often investigate a fault far enough to realise you <strong class="text-white">cannot</strong> fix it yourself. This extension teaches you how to hand tickets over cleanly in the ServiceNow lab below.
+            </div>
+
+            <!-- 10.3.1 Redirect vs Escalate Comparison -->
+            <div id="lo10-3-compare" class="space-y-4 scroll-mt-24">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Redirecting Card -->
+                    <div class="p-5 rounded-xl bg-sky-500/[0.06] border border-sky-400/35 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-sky-300">Sideways Handover</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/30">Specialist IT Team</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Redirecting a Ticket</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            <strong class="text-white">Definition:</strong> Transferring an incident or service request to <strong class="text-sky-300">another colleague or specialist IT team</strong> with the right skills, access, or tools to finish resolving it.
+                        </p>
+                        <div class="pt-2 border-t border-white/10 space-y-1.5">
+                            <div class="text-[11px] font-bold text-sky-300 uppercase tracking-wider">When should 1st line redirect?</div>
+                            <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li>You will need to redirect often when you do not have the skills, knowledge, or time to resolve an issue yourself — <strong class="text-white">but always try everything you reasonably can first</strong>.</li>
+                                <li>The service desk lacks the admin access or specialist tools needed.</li>
+                                <li>Another team or department owns that system under the support model.</li>
+                                <li>The investigation time needed is too long for 1st-line queues.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Escalating Card -->
+                    <div class="p-5 rounded-xl bg-rose-500/[0.06] border border-rose-400/35 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-300">Upwards Handover</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/30">Senior Staff / Management</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white">Escalating a Ticket</h3>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            <strong class="text-white">Definition:</strong> Informing or involving <strong class="text-rose-300">more senior staff or management</strong> to assist with a high-risk incident, complaint, or urgent business situation.
+                        </p>
+                        <div class="pt-2 border-t border-white/10 space-y-1.5">
+                            <div class="text-[11px] font-bold text-rose-300 uppercase tracking-wider">When should 1st line escalate?</div>
+                            <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li>A customer specifically asks to speak to a supervisor or manager.</li>
+                                <li>An outage threatens business revenue, safety, or reputation.</li>
+                                <li>Critical business impact with <strong class="text-white">no workaround</strong> available.</li>
+                                <li>There is a breach of <strong class="text-white">SLA or contractual obligations</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10.3.2 Typical 1st-Line Redirect Teams -->
+            <div id="lo10-3-teams" class="space-y-4 scroll-mt-24">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-sky-400/15 text-sky-400 font-mono border border-sky-400/30">Routing Map</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Investigate First, Then Redirect to the Right Specialist Team</h3>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Even when you cannot fix an issue yourself, <strong class="text-white">you must still run Steps 1–3 first</strong>. Checking diagnostic logs tells you <em>which</em> specialist team needs the ticket:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-sky-300">Network &amp; Infrastructure</div>
+                        <p class="text-slate-400 text-[11px]">Floor-wide outages, switch ports, VLANs, DHCP pools, corporate Wi-Fi APs, or VPN gateways.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-amber-300">Cyber Security / SOC</div>
+                        <p class="text-slate-400 text-[11px]">Suspicious foreign logins, brute-force alerts, rogue PowerShell scripts, or malware alerts.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-purple-300">Identity &amp; SysAdmin</div>
+                        <p class="text-slate-400 text-[11px]">Domain controller replication errors, Group Policy failures, or server-level AD permissions.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-emerald-300">Hardware &amp; Field Support</div>
+                        <p class="text-slate-400 text-[11px]">Damaged motherboards, burnt charging ports, warranty RMA swaps, or physical desk repairs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10.3.3 6-Point Handover Checklist -->
+            <div id="lo10-3-handover" class="space-y-4 scroll-mt-24">
+                <div class="glass-panel rounded-xl p-5 sm:p-6 border border-white/10 space-y-4">
+                    <div class="space-y-1">
+                        <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-netcom-lime"></span>
+                            6 Golden Rules When Redirecting or Escalating a Ticket
+                        </h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Passing a ticket on is never just clicking "Transfer" and walking away. A poor handover frustrates the customer and forces the next team to start from zero. Follow these six service desk standards every time:
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs text-slate-300">
+                        <div class="p-4 rounded-xl bg-slate-900/75 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime">1. Maintain a Positive Service Attitude</div>
+                            <p class="leading-relaxed">Stay polite, calm, and reassuring. Even if you cannot fix the fault yourself, the user should feel listened to and confident that their issue is in safe hands.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/75 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime">2. Explain What Is &amp; Isn't Supported</div>
+                            <p class="leading-relaxed">Be honest and clear about what 1st line can handle and why a specialist team or manager needs to step in. Clear expectations prevent confusion and repeat calls.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/75 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime">3. Offer Safe Alternatives or Workarounds</div>
+                            <p class="leading-relaxed">Within company policy, help the user keep working while they wait — for example, using webmail, a spare desk, or a loan laptop until the main fault is fixed.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/75 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime">4. Route Quickly to the Exact Team</div>
+                            <p class="leading-relaxed">Use your diagnostic checks and team directory to pick the right queue first time. Bouncing a ticket between three wrong teams wastes SLA time.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/75 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime">5. Write Strong, Clear Handover Notes</div>
+                            <p class="leading-relaxed">Record the exact error codes, affected users, and every step you already tested. Good notes stop the specialist team from asking the user the same questions again.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/75 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime">6. Follow Up on the Issue</div>
+                            <p class="leading-relaxed">Check that the receiving team or manager picked up the ticket and keep the user updated on progress — especially for urgent or escalated cases.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 10.4: ServiceNow 10-Ticket Triage & Routing Console           -->
+        <!-- ===================================================================== -->
+        <section id="lo-10-4" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <!-- Section Header -->
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">LAB 10.4</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Fast-Finisher Extension Activity</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow 1st-Line Queue: Classify, Investigate &amp; Route (10 Tickets)</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">4 Resolve &bull; 4 Redirect &bull; 2 Escalate</span>
+            </div>
+
+            <!-- Brief Priority Levels Recap (P1-P5) -->
+            <div class="glass-panel rounded-xl p-4 sm:p-5 border border-white/10 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-netcom-lime"></span>
+                        <h3 class="text-sm sm:text-base font-bold text-white">Quick Reminder: Priority Levels (Priority = Impact &times; Urgency)</h3>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400">From Lessons 5 &amp; 6</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+                    <div class="p-3 rounded-lg bg-red-500/10 border border-red-500/30 space-y-1">
+                        <div class="font-mono font-black text-red-400">P1 &bull; Critical</div>
+                        <div class="font-semibold text-white">Whole Organisation Down</div>
+                        <div class="text-[11px] text-slate-300">All staff or revenue-critical systems halted (15–30 min SLA).</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-orange-500/10 border border-orange-500/30 space-y-1">
+                        <div class="font-mono font-black text-orange-400">P2 &bull; High</div>
+                        <div class="font-semibold text-white">Department / Major Threat</div>
+                        <div class="text-[11px] text-slate-300">Whole department offline or active security breach (1–2 hr SLA).</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-blue-500/10 border border-blue-500/30 space-y-1">
+                        <div class="font-mono font-black text-blue-400">P3 &bull; Medium</div>
+                        <div class="font-semibold text-white">Team / VIP / Safety</div>
+                        <div class="text-[11px] text-slate-300">Shared team device, VIP SLA breach, or hardware hazard (4 hr SLA).</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+                        <div class="font-mono font-black text-emerald-400">P4 &bull; Low</div>
+                        <div class="font-semibold text-white">Single User</div>
+                        <div class="text-[11px] text-slate-300">One workstation or peripheral fault with minimal disruption (8 hr SLA).</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-purple-500/10 border border-purple-500/30 space-y-1">
+                        <div class="font-mono font-black text-purple-400">P5 &bull; Request</div>
+                        <div class="font-semibold text-white">Service Request</div>
+                        <div class="text-[11px] text-slate-300">Planned new starter access or standard equipment order (3 day SLA).</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outer ServiceNow Frame -->
+            <div id="lo10-4-console" class="rounded-2xl border-2 border-slate-700 bg-sn-dark shadow-2xl overflow-hidden font-sans scroll-mt-24">
+                <!-- ServiceNow Banner -->
+                <div class="bg-sn-header px-4 py-3 border-b border-sn-border flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-2 px-2.5 py-1 rounded bg-[#1e293b] border border-slate-600">
+                            <span class="w-3 h-3 rounded-full bg-[#22c55e] inline-block shadow-[0_0_8px_#22c55e]"></span>
+                            <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                            <span class="text-[10px] text-slate-400 font-mono">1st-Line Service Desk Queue</span>
+                        </div>
+                        <span class="text-xs text-slate-400 hidden sm:inline-block">/ Unit 1 Extension / Shift Queue (10 Tickets)</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="btnOpenKBModal" class="px-3 py-1 rounded bg-slate-800 text-slate-400 border border-slate-700 text-xs font-bold transition flex items-center gap-1.5 cursor-not-allowed opacity-60" disabled title="Locked: Complete and submit all 10 tickets to unlock the Routing Playbook">
+                            <span id="btnKBModalLabel">&#128274; Routing Playbook (Locked)</span>
+                        </button>
+                        <button id="btnResetQueue" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">
+                            Reset Queue
+                        </button>
+                        <button id="btnValidateQueue" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:bg-netcom-lime-hover transition shadow-[0_0_10px_rgba(115,245,74,0.3)]">
+                            Submit 10-Ticket Queue
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shift Briefing Header -->
+                <div class="p-4 bg-slate-900/90 border-b border-sn-border flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-300">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">1st-Line Triage</span>
+                            <span class="text-white font-bold">Investigate All Diagnostic Tabs, Classify Type (INC/REQ), and Choose Routing</span>
+                        </div>
+                        <p class="text-slate-400">
+                            Notice that ticket numbers start without an <code class="text-slate-200">INC-</code> or <code class="text-slate-200">REQ-</code> prefix. Inspect the <strong class="text-sky-300">Live Diagnostics</strong> tabs and <strong class="text-slate-200">Service Request Form (SRF)</strong> on each ticket to decide whether it is an <strong class="text-white">Incident</strong> or <strong class="text-white">Service Request</strong> (the ticket number updates dynamically), set Domain &amp; Priority, and choose <strong class="text-netcom-lime">Resolve</strong>, <strong class="text-netcom-lime">Redirect</strong>, or <strong class="text-netcom-lime">Escalate</strong>.
+                        </p>
+                    </div>
+                    <div class="shrink-0 flex items-center gap-2">
+                        <span class="text-[11px] font-mono text-slate-400">Progress:</span>
+                        <span id="queueProgressBadge" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">
+                            0 of 10 Triaged
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Ticket Queue Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-400 border-b border-sn-border uppercase tracking-wider font-semibold text-[10px]">
+                                <th class="p-3">Number</th>
+                                <th class="p-3">Short Description</th>
+                                <th class="p-3">Caller</th>
+                                <th class="p-3">Type</th>
+                                <th class="p-3">Domain</th>
+                                <th class="p-3">Priority</th>
+                                <th class="p-3">Routing</th>
+                                <th class="p-3 text-right">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="snTableBody" class="divide-y divide-sn-border text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Banner -->
+                <div id="queueValidationBox" class="hidden p-4 border-t border-sn-border text-xs leading-relaxed"></div>
+
+                <!-- Active Ticket Record Workspace -->
+                <div id="snRecordContainer" class="p-5 bg-sn-dark border-t border-sn-border space-y-5"></div>
+            </div>
+
+            <!-- Unlocked Routing Playbook Drawer -->
+            <div id="sec-kb-drawer" class="glass-panel rounded-2xl p-6 space-y-4 border border-slate-700/80 transition-all duration-300 bg-slate-900/60 scroll-mt-24">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span id="kbDrawerStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 transition-colors"></span>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h3 id="kbDrawerTitle" class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                                    <span>1st-Line Routing &amp; Escalation Playbook</span>
+                                    <span class="text-xs font-mono font-normal text-slate-400">(SOP-SD-10)</span>
+                                </h3>
+                                <span id="kbDrawerLockBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">
+                                    &#128274; Locked: Submit All 10 Tickets to Unlock
+                                </span>
+                            </div>
+                            <p id="kbDrawerDesc" class="text-xs text-slate-400 mt-0.5">
+                                Answer key and team-routing guide for all 10 shift tickets.
+                            </p>
+                        </div>
+                    </div>
+                    <button id="toggleKBDrawerBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 cursor-not-allowed transition" disabled>
+                        Expand Playbook
+                    </button>
+                </div>
+
+                <div id="kbDrawerContent" class="hidden pt-4 border-t border-slate-800 space-y-4 text-xs text-slate-300 leading-relaxed">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-xl bg-black/40 border border-emerald-500/30 space-y-2">
+                            <div class="font-bold text-emerald-300 text-sm">Resolve Yourself (4 Tickets)</div>
+                            <ul class="space-y-1.5 text-slate-300 list-disc list-inside">
+                                <li><strong>INC-10101:</strong> Loose DisplayPort cable / wrong monitor input (P4 Hardware Incident).</li>
+                                <li><strong>REQ-10103:</strong> Signed new-starter M365 RBAC access via SRF-2041 (P5 Service Request).</li>
+                                <li><strong>INC-10106:</strong> Corrupt browser extension freezing Chrome at 64% CPU (P4 Software Incident).</li>
+                                <li><strong>REQ-10109:</strong> Signed USB headset &amp; dock request via SRF-2048 (P5 Service Request).</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-black/40 border border-sky-500/30 space-y-2">
+                            <div class="font-bold text-sky-300 text-sm">Redirect to Specialist Team (4 Tickets)</div>
+                            <ul class="space-y-1.5 text-slate-300 list-disc list-inside">
+                                <li><strong>INC-10102 &rarr; Network &amp; Infrastructure:</strong> 2nd-floor switch uplink offline (APIPA 169.254.x.x).</li>
+                                <li><strong>INC-10104 &rarr; Cyber Security / SOC:</strong> Brute-force Event ID 4625 + rogue PowerShell (4688).</li>
+                                <li><strong>INC-10107 &rarr; Hardware &amp; Field Support:</strong> Burnt USB-C power rail needing warranty RMA swap.</li>
+                                <li><strong>INC-10108 &rarr; Identity &amp; SysAdmin:</strong> AD Group Policy / DC replication failure (12 HR staff).</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-xl bg-black/40 border border-rose-500/30 space-y-2">
+                            <div class="font-bold text-rose-300 text-sm">Escalate to Management (2 Tickets)</div>
+                            <ul class="space-y-1.5 text-slate-300 list-disc list-inside">
+                                <li><strong>INC-10105 &rarr; Major Incident / Service Desk Manager:</strong> Checkout API outage costing £15,000/hour with no workaround (P1).</li>
+                                <li><strong>INC-10110 &rarr; Service Desk Supervisor:</strong> Client Account Manager demanding a manager after 3 missed callback SLAs.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="pt-6 pb-10 border-t border-white/10 text-center text-xs text-slate-500">
+            Netcom Training &bull; WMNICS82 Unit 1 &bull; CompTIA Tech+ Lesson 10 Open-Book Project Companion
+        </footer>
+    </main>
+</div>
+
+<script>
+    // Mobile Drawer Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+    if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+    }
+    if (closeMobileDrawer && mobileDrawer) {
+        closeMobileDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    }
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileDrawer && mobileDrawer.classList.add('hidden'));
+    });
+
+    // Active Sidebar Section Highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-lo-link');
+    if (sections.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    const active = document.querySelector(`.nav-lo-link[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(s => observer.observe(s));
+    }
+
+        // =====================================================================
+        // LESSON 10 SERVICENOW 10-TICKET CONSOLE (RESOLVE / REDIRECT / ESCALATE)
+        // =====================================================================
+        function buildNeutralTools(overrides) {
+            const defaults = {
+                devmgmt: {
+                    name: 'Device Manager',
+                    html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 font-mono text-[11px] text-slate-300">
+                        <div>Display adapters: Intel UHD Graphics 770 — Working properly</div>
+                        <div>Network adapters: Intel Ethernet Connection I219-LM — Working properly</div>
+                        <div>Audio inputs and outputs: Realtek High Definition Audio — Working properly</div>
+                        <div>Universal Serial Bus controllers: USB Root Hub (USB 3.0) — Working properly</div>
+                    </div>`
+                },
+                ipconfig: {
+                    name: 'ipconfig & Ping',
+                    html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                        <div>IPv4 Address . . . . . . . . . : 10.20.14.88</div>
+                        <div>Subnet Mask . . . . . . . . . . : 255.255.255.0</div>
+                        <div>Default Gateway . . . . . . . . : 10.20.14.1</div>
+                        <div>Ping 10.20.14.1: Replies received (4/4), Average = 2ms</div>
+                    </div>`
+                },
+                eventvwr: {
+                    name: 'Event Viewer',
+                    html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                        <div>Event ID 4624: Standard local workstation logon succeeded (08:05 UTC)</div>
+                        <div>Event ID 7036: Print Spooler service entered the running state</div>
+                        <div>Event ID 1001: Windows Update check completed — no errors recorded</div>
+                    </div>`
+                },
+                taskmgr: {
+                    name: 'Task Manager',
+                    html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                        <div>Overall CPU: 11% &bull; Memory: 44% (7.1 / 16 GB) &bull; Disk: 3%</div>
+                        <div>explorer.exe — CPU: 1% &bull; RAM: 84 MB</div>
+                        <div>Teams.exe — CPU: 4% &bull; RAM: 310 MB</div>
+                        <div>Defender (MsMpEng.exe) — CPU: 2% &bull; RAM: 145 MB</div>
+                    </div>`
+                },
+                slalog: {
+                    name: 'SLA & Asset Log',
+                    html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 text-xs text-slate-300">
+                        <div>SLA Target: Standard Shift Queue (within SLA window)</div>
+                        <div>Callback History: 0 missed callbacks recorded</div>
+                        <div>Asset Record: Corporate workstation/laptop under standard support</div>
+                    </div>`
+                },
+                srf: {
+                    name: 'Service Request Form (SRF)',
+                    html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-300">
+                        No Service Request Form (SRF) attached to this ticket.
+                    </div>`
+                }
+            };
+            const merged = {};
+            Object.keys(defaults).forEach(k => {
+                merged[k] = overrides[k] ? overrides[k] : defaults[k];
+            });
+            return merged;
+        }
+
+        const ticketPool = [
+            {
+                id: '10101',
+                opened: '08:15',
+                caller: 'Hannah Patel',
+                callerRole: 'Customer Care Advisor',
+                callerEmail: 'h.patel@netcom-demo.org.uk',
+                department: 'Customer Support',
+                shortDesc: 'Second monitor stays black showing "No Signal" after desk move',
+                symptomLog: 'Hannah moved desks this morning and plugged her PC back in. The tower powers on and her primary screen works, but the Dell 24-inch second monitor displays "DisplayPort: No Signal" before going to sleep.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Hardware',
+                priority: '', idealPriority: 'P4',
+                routingDecision: '', idealRoutingDecision: 'Resolve',
+                resolutionAction: '', idealResolutionAction: 'reseat_cable',
+                resolutionOptions: [
+                    { value: 'redirect_field', text: 'Redirect to Hardware & Field Engineering for immediate motherboard replacement' },
+                    { value: 'reseat_cable', text: 'Resolve at 1st Line: Check DisplayPort cable seating on GPU/monitor and verify monitor input source' },
+                    { value: 'escalate_mgr', text: 'Escalate to Service Desk Manager as a P1 site-wide outage' },
+                    { value: 'redirect_net', text: 'Redirect to Network & Infrastructure Team to reset the wall Ethernet port' }
+                ],
+                rationale: '<strong>Incident &bull; Hardware &bull; P4 &bull; Resolve Yourself:</strong> Device Manager shows the graphics adapter is healthy and DisplayPort-2 has no physical link detected after a desk move. Reseating the DisplayPort cable and checking the input source is a 1st-line Hardware fix.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        devmgmt: {
+                            name: 'Device Manager',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                                <div>Display adapters: Intel UHD Graphics 770 — This device is working properly</div>
+                                <div>Monitors: Generic PnP Monitor (Display 1 — HDMI)</div>
+                                <div>Monitors: DisplayPort-2 — No physical link detected (cable unplugged or wrong input)</div>
+                            </div>`
+                        },
+                        slalog: {
+                            name: 'SLA & Asset Log',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 text-xs text-slate-300">
+                                <div>Asset Tag: MON-CS-114 (Dell P2422H) — Power LED amber standby</div>
+                                <div>Scope: Single user workstation only; primary screen works normally</div>
+                                <div>SLA Target: Standard P4 (8 business hours)</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10102',
+                opened: '08:28',
+                caller: 'Marcus Wright',
+                callerRole: 'Finance Team Lead',
+                callerEmail: 'm.wright@netcom-demo.org.uk',
+                department: 'Finance (2nd Floor East)',
+                shortDesc: 'All 18 PCs and VoIP phones on 2nd Floor East lost wired network',
+                symptomLog: 'Every wired workstation and desk phone in the 2nd Floor East Finance wing suddenly dropped off the network at 08:25. Users on the 1st floor and Wi-Fi are unaffected.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Network',
+                priority: '', idealPriority: 'P2',
+                routingDecision: '', idealRoutingDecision: 'Redirect',
+                resolutionAction: '', idealResolutionAction: 'redirect_net',
+                resolutionOptions: [
+                    { value: 'flush_dns_all', text: 'Resolve at 1st Line: Run ipconfig /flushdns on all 18 Finance PCs' },
+                    { value: 'redirect_sec', text: 'Redirect to Cyber Security / SOC Team to scan Finance laptops for adware' },
+                    { value: 'redirect_net', text: 'Redirect to Network & Infrastructure Team: Attach ipconfig and switch port logs for SW-F2-EAST-01 investigation' },
+                    { value: 'escalate_hr', text: 'Escalate to HR Director to send Finance staff home' }
+                ],
+                rationale: '<strong>Incident &bull; Network &bull; P2 &bull; Redirect to Network &amp; Infrastructure:</strong> ipconfig shows 169.254.42.19 (APIPA) and Event/Port logs show switch SW-F2-EAST-01 uplink Gi1/0/48 is ERR-DISABLED. 1st line lacks switch admin access, so investigate and redirect to Network.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        ipconfig: {
+                            name: 'ipconfig & Ping',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1">
+                                <div>Host sample: FIN-PC-04, FIN-PC-09, FIN-PC-12</div>
+                                <div>Autoconfiguration IPv4 Address . : 169.254.42.19</div>
+                                <div>Default Gateway . . . . . . . . : (blank)</div>
+                                <div>Ping 10.20.1.1 (Core Gateway): Transmit failed. General failure.</div>
+                            </div>`
+                        },
+                        eventvwr: {
+                            name: 'Event Viewer',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1">
+                                <div>Event ID 1014: Name resolution timed out (all Finance wired hosts)</div>
+                                <div>Switch Monitor (SW-F2-EAST-01): Uplink Port Gi1/0/48 state = ERR-DISABLED at 08:25:11</div>
+                                <div>Service Desk Permission Level: Read-only on managed floor switches</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10103',
+                opened: '08:40',
+                caller: 'Priya Nair',
+                callerRole: 'Operations Manager',
+                callerEmail: 'p.nair@netcom-demo.org.uk',
+                department: 'Operations',
+                shortDesc: 'New starter account & SharePoint folder access for Monday joiner',
+                symptomLog: 'New apprentice Leo Davies starts on Monday. Manager has submitted a request for a standard Microsoft 365 account and membership in the Operations SharePoint group.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Service Request',
+                domain: '', idealDomain: 'Software',
+                priority: '', idealPriority: 'P5',
+                routingDecision: '', idealRoutingDecision: 'Resolve',
+                resolutionAction: '', idealResolutionAction: 'provision_rbac',
+                resolutionOptions: [
+                    { value: 'provision_rbac', text: 'Resolve at 1st Line: Verify signed SRF-2041, create M365 user account, and add to GG_Ops_Team group' },
+                    { value: 'redirect_soc', text: 'Redirect to Cyber Security / SOC Team to audit Leo Davies for malware' },
+                    { value: 'escalate_ceo', text: 'Escalate to Management as an unplanned security breach' },
+                    { value: 'grant_domain_admin', text: 'Resolve at 1st Line: Grant Domain Admin rights so Leo can access every folder' }
+                ],
+                rationale: '<strong>Service Request &bull; Software &bull; P5 &bull; Resolve Yourself:</strong> Nothing is broken, and SRF-2041 is fully completed and signed by the Operations Manager. 1st line provisions the standard M365 account and RBAC group.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        srf: {
+                            name: 'Service Request Form (SRF)',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 text-xs text-slate-300">
+                                <div>Form Reference: SRF-2041</div>
+                                <div>Status: Completed and Digitally Signed by Priya Nair (Operations Manager)</div>
+                                <div>Requested User: Leo Davies (Start Date: Monday 09:00)</div>
+                                <div>Requested Access: Standard Microsoft 365 E3 Licence + Security Group GG_Ops_Team</div>
+                                <div>Cost Centre &amp; HR Verification: Confirmed (HR-8821)</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10104',
+                opened: '08:52',
+                caller: 'SIEM Monitoring',
+                callerRole: 'Automated Security Feed',
+                callerEmail: 'alerts@netcom-demo.org.uk',
+                department: 'Executive / Legal',
+                shortDesc: '42 failed overseas logins followed by unknown PowerShell script',
+                symptomLog: 'Automated alert on Legal Director account (e.vance): multiple failed sign-ins from an unfamiliar IP at 03:14, followed by one successful login and a script execution.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Security',
+                priority: '', idealPriority: 'P2',
+                routingDecision: '', idealRoutingDecision: 'Redirect',
+                resolutionAction: '', idealResolutionAction: 'redirect_soc',
+                resolutionOptions: [
+                    { value: 'send_reset_email', text: 'Resolve at 1st Line: Email e.vance a password reset link and close the ticket' },
+                    { value: 'redirect_hw', text: 'Redirect to Hardware & Field Engineering to replace the laptop keyboard' },
+                    { value: 'redirect_soc', text: 'Redirect to Cyber Security / SOC Team: Attach Event ID 4625/4688 logs for immediate threat containment & forensic investigation' },
+                    { value: 'ignore_alert', text: 'Resolve at 1st Line: Ignore alert because the user is in a meeting' }
+                ],
+                rationale: '<strong>Incident &bull; Security &bull; P2 &bull; Redirect to Cyber Security / SOC:</strong> Event Viewer shows 42 failed logons (Event ID 4625) from 185.220.101.44, a logon (4624), and an encoded PowerShell process (4688). Redirect to SOC for containment.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        eventvwr: {
+                            name: 'Event Viewer',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1">
+                                <div>Event ID 4625 (x42): Account failed to log on — Account: e.vance — Source IP: 185.220.101.44 (03:14 UTC)</div>
+                                <div>Event ID 4624: Successful logon — Account: e.vance — Source IP: 185.220.101.44 (03:16 UTC)</div>
+                                <div>Event ID 4688: New Process Created — powershell.exe -EncodedCommand JAB... (03:17 UTC)</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10105',
+                opened: '09:05',
+                caller: 'David Gallagher',
+                callerRole: 'Operations Director',
+                callerEmail: 'd.gallagher@netcom-demo.org.uk',
+                department: 'E-Commerce & Sales',
+                shortDesc: 'Company-wide online checkout application API down during peak sale',
+                symptomLog: 'Customers cannot complete card payments because the retail checkout web application is crashing with HTTP 503 errors. Sales Director reports £15,000 per hour in lost revenue and no manual workaround exists.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Software',
+                priority: '', idealPriority: 'P1',
+                routingDecision: '', idealRoutingDecision: 'Escalate',
+                resolutionAction: '', idealResolutionAction: 'escalate_major',
+                resolutionOptions: [
+                    { value: 'clear_browser', text: 'Resolve at 1st Line: Ask customers to clear their browser cache' },
+                    { value: 'escalate_major', text: 'Escalate to Service Desk Manager & Major Incident Lead: P1 revenue-critical outage with zero workaround' },
+                    { value: 'redirect_field', text: 'Redirect to Hardware & Field Support to check office monitor cables' },
+                    { value: 'close_low', text: 'Resolve at 1st Line: Log as P4 Low and review tomorrow morning' }
+                ],
+                rationale: '<strong>Incident &bull; Software &bull; P1 &bull; Escalate to Management:</strong> SLA &amp; Asset Log confirms a company-wide HTTP 503 checkout API failure costing £15,000/hour with no workaround. This triggers immediate P1 management escalation.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        slalog: {
+                            name: 'SLA & Asset Log',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 text-xs text-slate-300">
+                                <div>Service Status: Checkout API Gateway returning HTTP 503 across all UK &amp; EU regions</div>
+                                <div>Business Impact: £15,000/hour lost revenue — No manual workaround available</div>
+                                <div>SLA Policy: P1 Major Incident — Requires immediate Service Desk Manager &amp; Executive notification</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10106',
+                opened: '09:18',
+                caller: 'Claire Bennett',
+                callerRole: 'Front Desk Receptionist',
+                callerEmail: 'c.bennett@netcom-demo.org.uk',
+                department: 'Reception',
+                shortDesc: 'Reception browser freezes constantly after installing a free PDF extension',
+                symptomLog: 'Reception PC is freezing whenever Chrome opens after Claire installed a free PDF converter browser extension yesterday. No other PCs are affected.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Software',
+                priority: '', idealPriority: 'P4',
+                routingDecision: '', idealRoutingDecision: 'Resolve',
+                resolutionAction: '', idealResolutionAction: 'remove_extension',
+                resolutionOptions: [
+                    { value: 'escalate_board', text: 'Escalate to Company Directors as a P1 cyber ransom attack' },
+                    { value: 'redirect_net', text: 'Redirect to Network & Infrastructure Team to replace the building router' },
+                    { value: 'remove_extension', text: 'Resolve at 1st Line: End the frozen helper process, uninstall the faulty Chrome extension, and test Chrome' },
+                    { value: 'replace_pc', text: 'Redirect to Hardware & Field Support to scrap the workstation' }
+                ],
+                rationale: '<strong>Incident &bull; Software &bull; P4 &bull; Resolve Yourself:</strong> Task Manager shows FreePDFToolbar.exe consuming 64% CPU on a single reception PC. Ending the process and removing the faulty extension fixes it cleanly at 1st line.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        taskmgr: {
+                            name: 'Task Manager',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1">
+                                <div>chrome.exe — CPU: 18% &bull; RAM: 620 MB</div>
+                                <div>FreePDFToolbar.exe — CPU: 64% &bull; RAM: 210 MB (Faulty Chrome Extension Helper)</div>
+                                <div>MsMpEng.exe (Windows Defender) — Active, no threats detected</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10107',
+                opened: '09:32',
+                caller: 'Owen Gallagher',
+                callerRole: 'Warehouse Supervisor',
+                callerEmail: 'o.gallagher@netcom-demo.org.uk',
+                department: 'Warehouse Logistics',
+                shortDesc: 'Shared Warehouse Dispatch laptop USB-C port sparked and will not power on',
+                symptomLog: 'When plugging in the shared Warehouse Dispatch Team laptop, Owen heard a crackle from the USB-C charging port and noticed a faint burnt smell. The 6-person dispatch team cannot print parcel labels from it.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Hardware',
+                priority: '', idealPriority: 'P3',
+                routingDecision: '', idealRoutingDecision: 'Redirect',
+                resolutionAction: '', idealResolutionAction: 'redirect_field',
+                resolutionOptions: [
+                    { value: 'redirect_field', text: 'Redirect to Hardware & Field Engineering: Advise user to keep unplugged for safety and arrange warranty RMA / laptop swap' },
+                    { value: 'reboot_bios', text: 'Resolve at 1st Line: Ask user to keep plugging in different chargers until it boots' },
+                    { value: 'redirect_sysadmin', text: 'Redirect to Identity & SysAdmin Team to reset Active Directory password' },
+                    { value: 'redirect_soc', text: 'Redirect to Cyber Security / SOC Team for overseas IP login' }
+                ],
+                rationale: '<strong>Incident &bull; Hardware &bull; P3 &bull; Redirect to Hardware &amp; Field Engineering:</strong> Asset Log confirms a scorched USB-C power pin and 0V response under active warranty. Advise keeping it unplugged and redirect for RMA/swap.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        slalog: {
+                            name: 'SLA & Asset Log',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 text-xs text-slate-300">
+                                <div>Asset Tag: LT-WH-209 (Dell Latitude 5440 — Active ProSupport Warranty)</div>
+                                <div>Physical Check: Scorched USB-C power pin; 0V response on known-good spare charger</div>
+                                <div>Safety Policy: Power-port burn hazards must remain unplugged and go to Field Engineering</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10108',
+                opened: '09:47',
+                caller: 'Nadia Hussain',
+                callerRole: 'Payroll Manager',
+                callerEmail: 'n.hussain@netcom-demo.org.uk',
+                department: 'Human Resources & Payroll',
+                shortDesc: 'All 12 Payroll officers locked out of shared Payroll folder',
+                symptomLog: 'None of the 12 Payroll staff can open \\\\CORP-FS01\\Payroll$ this morning. Users receive "Access Denied" even though their job roles have not changed.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Software',
+                priority: '', idealPriority: 'P2',
+                routingDecision: '', idealRoutingDecision: 'Redirect',
+                resolutionAction: '', idealResolutionAction: 'redirect_sysadmin',
+                resolutionOptions: [
+                    { value: 'redirect_net', text: 'Redirect to Network & Infrastructure Team to replace floor monitors' },
+                    { value: 'share_admin_pwd', text: 'Resolve at 1st Line: Give Nadia the Domain Admin password temporarily' },
+                    { value: 'redirect_sysadmin', text: 'Redirect to Identity & SysAdmin Team: Attach AD replication error log (Event ID 2087) for Domain Controller repair' },
+                    { value: 'close_as_req', text: 'Resolve at 1st Line: Reclassify as P5 Service Request and close' }
+                ],
+                rationale: '<strong>Incident &bull; Software (OS &amp; Permissions) &bull; P2 &bull; Redirect to Identity &amp; SysAdmin:</strong> Event Viewer shows Active Directory replication failed on CORP-DC02 (Event ID 2087), blocking the entire Payroll department. 1st line lacks Domain Controller access.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        eventvwr: {
+                            name: 'Event Viewer',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-slate-300 space-y-1">
+                                <div>Event ID 2087 (CORP-DC02): Active Directory Domain Services replication failed</div>
+                                <div>Affected Group: GG_Payroll_Officers (12 users)</div>
+                                <div>1st-Line Access Level: Standard Help Desk (No Domain Controller / GPO Admin rights)</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10109',
+                opened: '10:02',
+                caller: 'Sarah Jenkins',
+                callerRole: 'Marketing Manager',
+                callerEmail: 's.jenkins@netcom-demo.org.uk',
+                department: 'Marketing',
+                shortDesc: 'Standard USB headset & desk dock request for Marketing coordinator',
+                symptomLog: 'Marketing Manager has requested a standard Logitech USB headset and USB-C desk dock for coordinator Samir Khan ahead of next week’s client webinars.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Service Request',
+                domain: '', idealDomain: 'Hardware',
+                priority: '', idealPriority: 'P5',
+                routingDecision: '', idealRoutingDecision: 'Resolve',
+                resolutionAction: '', idealResolutionAction: 'fulfil_headset_srf',
+                resolutionOptions: [
+                    { value: 'fulfil_headset_srf', text: 'Resolve at 1st Line: Verify signed SRF-2048, issue standard USB headset & dock from IT stock, and update asset log' },
+                    { value: 'redirect_soc', text: 'Redirect to Cyber Security / SOC Team for audio eavesdropping' },
+                    { value: 'escalate_mgr', text: 'Escalate to Service Desk Manager as a P1 executive outage' },
+                    { value: 'redirect_sysadmin', text: 'Redirect to Identity & SysAdmin Team to rebuild the Domain Controller' }
+                ],
+                rationale: '<strong>Service Request &bull; Hardware &bull; P5 &bull; Resolve Yourself:</strong> Nothing is broken, and SRF-2048 is completed and signed by the Marketing Manager. 1st line fulfils standard stock equipment requests.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        srf: {
+                            name: 'Service Request Form (SRF)',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 text-xs text-slate-300">
+                                <div>Form Reference: SRF-2048</div>
+                                <div>Status: Completed and Digitally Signed by Sarah Jenkins (Marketing Manager)</div>
+                                <div>Recipient: Samir Khan (Digital Marketing Coordinator)</div>
+                                <div>Requested Hardware: 1x Standard Logitech USB Headset + 1x USB-C Desk Dock (In IT Stock)</div>
+                                <div>Budget Approval: Marketing Cost Centre MKT-104 Confirmed</div>
+                            </div>`
+                        }
+                    })
+                }
+            },
+            {
+                id: '10110',
+                opened: '10:15',
+                caller: 'Victoria Hughes',
+                callerRole: 'Key Account Director',
+                callerEmail: 'v.hughes@netcom-demo.org.uk',
+                department: 'Client Accounts',
+                shortDesc: 'Recurring VPN drop — caller insists on speaking to a manager',
+                symptomLog: 'Victoria’s VPN has dropped 4 times this week. She is now on the phone stating she has waited too long and wants to speak directly with a Service Desk Supervisor or Manager.',
+                state: 'New',
+                ticketType: '', idealTicketType: 'Incident',
+                domain: '', idealDomain: 'Network',
+                priority: '', idealPriority: 'P3',
+                routingDecision: '', idealRoutingDecision: 'Escalate',
+                resolutionAction: '', idealResolutionAction: 'escalate_supervisor',
+                resolutionOptions: [
+                    { value: 'hang_up_reset', text: 'Resolve at 1st Line: Tell the caller to restart her router and close the ticket' },
+                    { value: 'redirect_field', text: 'Redirect to Hardware & Field Engineering without speaking to a manager' },
+                    { value: 'escalate_supervisor', text: 'Escalate to Service Desk Supervisor / Management: Stay polite, log full SLA breach history, and warm-transfer to a manager' },
+                    { value: 'ignore_sla', text: 'Resolve at 1st Line: Delete the missed SLA timestamps from the log' }
+                ],
+                rationale: '<strong>Incident &bull; Network &bull; P3 &bull; Escalate to Management:</strong> SLA &amp; Asset Log shows 3 missed callback SLAs over 48 hours and an explicit request for a Service Desk Manager. Escalate immediately with full notes.',
+                diagnostics: {
+                    activeTool: 'devmgmt',
+                    tools: buildNeutralTools({
+                        slalog: {
+                            name: 'SLA & Asset Log',
+                            html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 text-xs text-slate-300">
+                                <div>SLA Status: BREACHED — 3 missed callback windows recorded over 48 hours</div>
+                                <div>Caller Statement: "Please put me through to your Service Desk Manager right now."</div>
+                                <div>Previous Notes: VPN tunnel drops every 45 minutes on home fibre connection</div>
+                            </div>`
+                        }
+                    })
+                }
+            }
+        ];
+
+        let incidents = JSON.parse(JSON.stringify(ticketPool));
+        let selectedIncidentId = incidents[0].id;
+        let activeRecordTab = 'tabDetails';
+        let isTriageSubmitted = false;
+
+        function getDisplayTicketId(inc) {
+            if (inc.ticketType === 'Incident') return 'INC-' + inc.id;
+            if (inc.ticketType === 'Service Request') return 'REQ-' + inc.id;
+            return inc.id;
+        }
+
+        function isTicketComplete(inc) {
+            return Boolean(inc.ticketType && inc.domain && inc.priority && inc.routingDecision && inc.resolutionAction);
+        }
+
+        function isTicketCorrect(inc) {
+            return inc.ticketType === inc.idealTicketType &&
+                   inc.domain === inc.idealDomain &&
+                   inc.priority === inc.idealPriority &&
+                   inc.routingDecision === inc.idealRoutingDecision &&
+                   inc.resolutionAction === inc.idealResolutionAction;
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('snTableBody');
+            if (!tbody) return;
+
+            tbody.innerHTML = incidents.map(inc => {
+                const isSelected = inc.id === selectedIncidentId;
+                const displayId = getDisplayTicketId(inc);
+                const pColors = {
+                    P1: 'bg-red-500/20 text-red-300 border-red-500/40',
+                    P2: 'bg-orange-500/20 text-orange-300 border-orange-500/40',
+                    P3: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+                    P4: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                    P5: 'bg-purple-500/20 text-purple-300 border-purple-500/40'
+                };
+                const rColors = {
+                    Resolve: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                    Redirect: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+                    Escalate: 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                };
+
+                const typePill = inc.ticketType ? `<span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">${inc.ticketType}</span>` : '<span class="text-[10px] text-slate-500 font-mono">&mdash;</span>';
+                const domainPill = inc.domain ? `<span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">${inc.domain}</span>` : '<span class="text-[10px] text-slate-500 font-mono">&mdash;</span>';
+                const priorityPill = inc.priority ? `<span class="text-[10px] px-2 py-0.5 rounded border font-mono font-bold ${pColors[inc.priority] || ''}">${inc.priority}</span>` : '<span class="text-[10px] text-slate-500 font-mono">&mdash;</span>';
+                const routingPill = inc.routingDecision ? `<span class="text-[10px] px-2 py-0.5 rounded border font-bold ${rColors[inc.routingDecision] || ''}">${inc.routingDecision}</span>` : '<span class="text-[10px] text-slate-500 font-mono">&mdash;</span>';
+
+                let stateBadge = `<span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold">${inc.state}</span>`;
+                if (isTriageSubmitted) {
+                    stateBadge = isTicketCorrect(inc)
+                        ? '<span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">&#10003; Verified</span>'
+                        : '<span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">&#9888; Review</span>';
+                }
+
+                return `
+                    <tr onclick="selectTicket('${inc.id}')" class="cursor-pointer transition-colors ${isSelected ? 'bg-slate-800/90 font-semibold' : 'hover:bg-slate-900/60'}">
+                        <td class="p-3 font-mono font-bold text-netcom-lime">${displayId}</td>
+                        <td class="p-3 text-white max-w-[260px] truncate" title="${inc.shortDesc}">${inc.shortDesc}</td>
+                        <td class="p-3 text-slate-300">${inc.caller}</td>
+                        <td class="p-3">${typePill}</td>
+                        <td class="p-3">${domainPill}</td>
+                        <td class="p-3">${priorityPill}</td>
+                        <td class="p-3">${routingPill}</td>
+                        <td class="p-3 text-right">${stateBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const triagedCount = incidents.filter(isTicketComplete).length;
+            const badge = document.getElementById('queueProgressBadge');
+            if (badge) {
+                badge.textContent = `${triagedCount} of ${incidents.length} Triaged`;
+                badge.className = triagedCount === incidents.length
+                    ? 'px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[11px]'
+                    : 'px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]';
+            }
+        }
+
+        window.selectTicket = function(id) {
+            selectedIncidentId = id;
+            renderTable();
+            renderRecord();
+        };
+
+        function renderRecord() {
+            const inc = incidents.find(i => i.id === selectedIncidentId);
+            const container = document.getElementById('snRecordContainer');
+            if (!container || !inc) return;
+
+            const displayId = getDisplayTicketId(inc);
+
+            let badges = '';
+            if (!inc.ticketType && !inc.domain && !inc.priority && !inc.routingDecision) {
+                badges = '<span class="text-xs px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">Triage Pending</span>';
+            } else {
+                if (inc.ticketType) badges += `<span class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">${inc.ticketType}</span> `;
+                if (inc.domain) badges += `<span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">${inc.domain}</span> `;
+                if (inc.priority) badges += `<span class="text-xs px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">${inc.priority}</span> `;
+                if (inc.routingDecision) badges += `<span class="text-xs px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/30 font-bold">${inc.routingDecision}</span>`;
+            }
+
+            const toolKeys = Object.keys(inc.diagnostics.tools);
+            const activeTool = inc.diagnostics.tools[inc.diagnostics.activeTool] ? inc.diagnostics.activeTool : toolKeys[0];
+
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sn-border">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="text-base font-bold font-mono text-netcom-lime">#${displayId}</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono">${inc.department}</span>
+                            ${badges}
+                        </div>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold">State: ${inc.state}</span>
+                    </div>
+
+                    <div class="flex flex-wrap border-b border-sn-border text-xs">
+                        <button onclick="switchRecordTab('tabDetails')" class="px-4 py-2 font-bold border-b-2 transition ${activeRecordTab === 'tabDetails' ? 'border-netcom-lime text-netcom-lime' : 'border-transparent text-slate-400 hover:text-white'}">
+                            1. Ticket Details &amp; Routing
+                        </button>
+                        <button onclick="switchRecordTab('tabDiag')" class="px-4 py-2 font-bold border-b-2 transition flex items-center gap-1.5 ${activeRecordTab === 'tabDiag' ? 'border-sky-400 text-sky-400' : 'border-transparent text-slate-400 hover:text-white'}">
+                            <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span> 2. Live Diagnostics (6 Tools)
+                        </button>
+                    </div>
+
+                    <div class="${activeRecordTab === 'tabDetails' ? 'block' : 'hidden'} space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
+                            <div class="space-y-1">
+                                <span class="text-[11px] font-mono text-slate-400 block uppercase">Caller:</span>
+                                <div class="font-bold text-white text-sm">${inc.caller}</div>
+                                <div class="text-slate-300">${inc.callerRole}</div>
+                                <div class="text-sky-400 font-mono text-[11px]">${inc.callerEmail}</div>
+                            </div>
+                            <div class="space-y-1">
+                                <span class="text-[11px] font-mono text-slate-400 block uppercase">Short Description:</span>
+                                <div class="font-semibold text-white leading-snug">${inc.shortDesc}</div>
+                                <div class="text-[11px] text-slate-400">Opened: <span class="font-mono text-slate-200">${inc.opened}</span></div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5 text-xs">
+                            <span class="text-[11px] font-mono text-amber-400 font-bold uppercase tracking-wider block">User Description &amp; Symptom Log:</span>
+                            <p class="text-slate-200 leading-relaxed">${inc.symptomLog}</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                                <span class="text-xs font-bold text-white uppercase font-mono tracking-wider">1st-Line Triage &amp; Routing Form</span>
+                                <span class="text-[11px] text-slate-400">Check all 6 Live Diagnostics tabs before routing</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                                <div class="space-y-1.5">
+                                    <label class="block font-semibold text-slate-300 text-[11px]">Ticket Type (Updates #):</label>
+                                    <select onchange="updateTicketField('${inc.id}', 'ticketType', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                        <option value="">-- Select Type --</option>
+                                        <option value="Incident" ${inc.ticketType === 'Incident' ? 'selected' : ''}>Incident (INC-)</option>
+                                        <option value="Service Request" ${inc.ticketType === 'Service Request' ? 'selected' : ''}>Service Request (REQ-)</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label class="block font-semibold text-slate-300 text-[11px]">Technical Domain:</label>
+                                    <select onchange="updateTicketField('${inc.id}', 'domain', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                        <option value="">-- Select Domain --</option>
+                                        <option value="Hardware" ${inc.domain === 'Hardware' ? 'selected' : ''}>Hardware (Devices, Cables, Power, Peripherals)</option>
+                                        <option value="Software" ${inc.domain === 'Software' ? 'selected' : ''}>Software (OS, Apps, Accounts, Permissions)</option>
+                                        <option value="Network" ${inc.domain === 'Network' ? 'selected' : ''}>Network (LAN, Wi-Fi, VPN, Switches)</option>
+                                        <option value="Security" ${inc.domain === 'Security' ? 'selected' : ''}>Security (Cyber Threats, Brute-Force, Malware)</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label class="block font-semibold text-slate-300 text-[11px]">Priority Level (P1–P5):</label>
+                                    <select onchange="updateTicketField('${inc.id}', 'priority', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                        <option value="">-- Select Priority --</option>
+                                        <option value="P1" ${inc.priority === 'P1' ? 'selected' : ''}>P1 - Organisation Down</option>
+                                        <option value="P2" ${inc.priority === 'P2' ? 'selected' : ''}>P2 - Department / Major Threat</option>
+                                        <option value="P3" ${inc.priority === 'P3' ? 'selected' : ''}>P3 - Team / VIP / Safety</option>
+                                        <option value="P4" ${inc.priority === 'P4' ? 'selected' : ''}>P4 - Single User</option>
+                                        <option value="P5" ${inc.priority === 'P5' ? 'selected' : ''}>P5 - Standard Request</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label class="block font-semibold text-sky-300 text-[11px]">Routing Decision:</label>
+                                    <select onchange="updateTicketField('${inc.id}', 'routingDecision', this.value)" class="w-full bg-slate-900 border border-sky-500/40 rounded-lg p-2 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                        <option value="">-- Choose Routing --</option>
+                                        <option value="Resolve" ${inc.routingDecision === 'Resolve' ? 'selected' : ''}>Resolve Yourself (1st Line)</option>
+                                        <option value="Redirect" ${inc.routingDecision === 'Redirect' ? 'selected' : ''}>Redirect to Specialist Team</option>
+                                        <option value="Escalate" ${inc.routingDecision === 'Escalate' ? 'selected' : ''}>Escalate to Management</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                                <label class="block font-semibold text-netcom-lime text-[11px]">Specific Action / Target Team:</label>
+                                <select onchange="updateTicketField('${inc.id}', 'resolutionAction', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                    <option value="">-- Select Specific Action or Handover Team --</option>
+                                    ${inc.resolutionOptions.map(opt => `
+                                        <option value="${opt.value}" ${inc.resolutionAction === opt.value ? 'selected' : ''}>${opt.text}</option>
+                                    `).join('')}
+                                </select>
+                            </div>
+                        </div>
+
+                        ${isTriageSubmitted ? `
+                            <div class="p-4 rounded-xl bg-slate-900/90 border ${isTicketCorrect(inc) ? 'border-emerald-500/40' : 'border-amber-500/40'} space-y-2 text-xs">
+                                <div class="font-bold ${isTicketCorrect(inc) ? 'text-emerald-300' : 'text-amber-300'}">
+                                    ${isTicketCorrect(inc) ? '&#10003; Verified Triage &amp; Routing:' : '&#9888; Review Needed (Expected: ' + inc.idealTicketType + ' / ' + inc.idealDomain + ' / ' + inc.idealPriority + ' / ' + inc.idealRoutingDecision + '):'}
+                                </div>
+                                <div class="text-slate-300 leading-relaxed">${inc.rationale}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div class="${activeRecordTab === 'tabDiag' ? 'block' : 'hidden'} space-y-4">
+                        <div class="flex flex-wrap gap-2 border-b border-sn-border pb-2 text-xs">
+                            ${toolKeys.map(key => {
+                                const tool = inc.diagnostics.tools[key];
+                                const isActive = activeTool === key;
+                                return `
+                                    <button onclick="switchDiagTool('${inc.id}', '${key}')" class="px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold transition ${isActive ? 'bg-sky-500 text-black font-extrabold' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                                        ${tool.name}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div>${inc.diagnostics.tools[activeTool].html}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.switchRecordTab = function(tabName) {
+            activeRecordTab = tabName;
+            renderRecord();
+        };
+
+        window.switchDiagTool = function(ticketId, toolKey) {
+            const inc = incidents.find(i => i.id === ticketId);
+            if (!inc) return;
+            inc.diagnostics.activeTool = toolKey;
+            renderRecord();
+        };
+
+        window.updateTicketField = function(ticketId, field, val) {
+            const inc = incidents.find(i => i.id === ticketId);
+            if (!inc) return;
+            inc[field] = val;
+            inc.state = isTicketComplete(inc) ? 'Triaged' : 'New';
+            renderTable();
+            renderRecord();
+        };
+
+        const btnValidateQueue = document.getElementById('btnValidateQueue');
+        const btnResetQueue = document.getElementById('btnResetQueue');
+        const queueValidationBox = document.getElementById('queueValidationBox');
+
+        if (btnResetQueue) {
+            btnResetQueue.addEventListener('click', () => {
+                incidents = JSON.parse(JSON.stringify(ticketPool));
+                selectedIncidentId = incidents[0].id;
+                activeRecordTab = 'tabDetails';
+                isTriageSubmitted = false;
+                if (queueValidationBox) queueValidationBox.classList.add('hidden');
+                renderTable();
+                renderRecord();
+            });
+        }
+
+        if (btnValidateQueue && queueValidationBox) {
+            btnValidateQueue.addEventListener('click', () => {
+                queueValidationBox.classList.remove('hidden', 'bg-emerald-500/10', 'text-emerald-200', 'border-emerald-500/30', 'bg-amber-500/10', 'text-amber-200', 'border-amber-500/30');
+                const untriaged = incidents.filter(i => !isTicketComplete(i));
+                if (untriaged.length > 0) {
+                    queueValidationBox.classList.add('bg-amber-500/10', 'text-amber-200', 'border-amber-500/30');
+                    queueValidationBox.innerHTML = `<strong>&#9888; Incomplete Queue:</strong> You still have <strong>${untriaged.length} ticket(s)</strong> to complete. Check each ticket's Live Diagnostics and fill in Type, Domain, Priority, Routing Decision, and Specific Action.`;
+                    return;
+                }
+
+                isTriageSubmitted = true;
+                const score = incidents.filter(isTicketCorrect).length;
+                if (score === incidents.length) {
+                    queueValidationBox.classList.add('bg-emerald-500/10', 'text-emerald-200', 'border-emerald-500/30');
+                    queueValidationBox.innerHTML = `<strong>&#10003; Perfect Shift Triage (10 / 10)!</strong> Every ticket was accurately diagnosed and routed (Resolve, Redirect, or Escalate). The Routing Playbook below is now unlocked.`;
+                } else {
+                    queueValidationBox.classList.add('bg-amber-500/10', 'text-amber-200', 'border-amber-500/30');
+                    queueValidationBox.innerHTML = `<strong>Queue Submitted (${score} / 10 Verified):</strong> Click any row marked <em>Review</em> in the table to inspect the feedback note, or expand the unlocked Routing Playbook below.`;
+                }
+
+                const btnOpenKB = document.getElementById('btnOpenKBModal');
+                const btnKBLabel = document.getElementById('btnKBModalLabel');
+                if (btnOpenKB) {
+                    btnOpenKB.disabled = false;
+                    btnOpenKB.classList.remove('bg-slate-800', 'text-slate-400', 'border-slate-700', 'cursor-not-allowed', 'opacity-60');
+                    btnOpenKB.classList.add('bg-emerald-500', 'text-black', 'border-emerald-400', 'hover:bg-emerald-400');
+                    if (btnKBLabel) btnKBLabel.innerHTML = '&#128275; Open Routing Playbook';
+                }
+                const toggleBtn = document.getElementById('toggleKBDrawerBtn');
+                const kbContent = document.getElementById('kbDrawerContent');
+                const kbBadge = document.getElementById('kbDrawerLockBadge');
+                const kbDot = document.getElementById('kbDrawerStatusDot');
+                if (toggleBtn) {
+                    toggleBtn.disabled = false;
+                    toggleBtn.classList.remove('bg-slate-800', 'text-slate-400', 'cursor-not-allowed');
+                    toggleBtn.classList.add('bg-netcom-lime', 'text-netcom-dark', 'hover:bg-netcom-lime-hover');
+                }
+                if (kbBadge) {
+                    kbBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold';
+                    kbBadge.textContent = 'Unlocked';
+                }
+                if (kbDot) {
+                    kbDot.classList.remove('bg-slate-500');
+                    kbDot.classList.add('bg-emerald-400');
+                }
+                if (kbContent) kbContent.classList.remove('hidden');
+
+                renderTable();
+                renderRecord();
+            });
+        }
+
+        const btnOpenKBModal = document.getElementById('btnOpenKBModal');
+        const toggleKBDrawerBtn = document.getElementById('toggleKBDrawerBtn');
+        const kbDrawerContent = document.getElementById('kbDrawerContent');
+        if (btnOpenKBModal) {
+            btnOpenKBModal.addEventListener('click', () => {
+                const drawer = document.getElementById('sec-kb-drawer');
+                if (kbDrawerContent) kbDrawerContent.classList.remove('hidden');
+                if (drawer) drawer.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+        if (toggleKBDrawerBtn && kbDrawerContent) {
+            toggleKBDrawerBtn.addEventListener('click', () => {
+                kbDrawerContent.classList.toggle('hidden');
+                toggleKBDrawerBtn.textContent = kbDrawerContent.classList.contains('hidden') ? 'Expand Playbook' : 'Collapse Playbook';
+            });
+        }
+
+        renderTable();
+        renderRecord();
+
+</script>
+</body>
+</html>
