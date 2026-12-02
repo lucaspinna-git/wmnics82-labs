@@ -1334,6 +1334,14 @@
                     stroke-dasharray: 8 4;
                     animation: flowReverse 0.7s linear infinite;
                 }
+                .raid-wire-slow {
+                    stroke-dasharray: 8 4;
+                    animation: flowForward 2.2s linear infinite;
+                }
+                .raid-wire-rev-slow {
+                    stroke-dasharray: 8 4;
+                    animation: flowReverse 2.0s linear infinite;
+                }
             </style>
 
             <!-- Stacked Full-Width RAID Simulator Rows (RAID 0 -> 1 -> 5 -> 6 -> 10) -->
@@ -1486,17 +1494,17 @@
         {
             id: 'raid6',
             name: 'RAID 6 — Striping with Double Parity',
-            badge: '4 Disks • Dual Parity (P + Q) • 2-Drive Fault Tolerance',
+            badge: '4 Disks • Flat Parity Pool (P + Q) • Any 2 Drives Can Fail',
             volumeLabel: '4 TB RAID 6 Volume',
             failTargets1: [1],
             failTargets2: [1, 3],
             survives1: true,
             survives2: true,
             canRebuild: true,
-            normalCaption: 'Controller writes data plus two independent parity sets (P and Q) across all 4 physical disks.',
-            failCaption1: 'DIRECTION REVERSED (DOUBLE PARITY): Disk 2 failed! Surviving disks stream data + P & Q parity back to the Controller — even a 2nd failure would not lose data.',
-            failCaption2: 'DIRECTION REVERSED (2-DRIVE SURVIVAL!): Disk 2 and Disk 4 both failed, but RAID 6 uses double parity (P + Q) on Disk 1 and Disk 3 to keep Windows online!',
-            rebuildCaption: 'HOT-SWAP REBUILD: Controller reconstructs the replaced drive(s) from surviving data and P/Q parity while keeping full protection.',
+            normalCaption: 'Controller writes data plus two independent parity sets (P and Q) across one shared 4-disk parity pool.',
+            failCaption1: 'P+Q PARITY MATH (1 DRIVE DOWN): Disk 2 failed! All surviving disks stream data + P & Q parity back to the Controller for XOR / Reed-Solomon math.',
+            failCaption2: 'P+Q PARITY MATH (2-DRIVE SURVIVAL!): Disk 2 and Disk 4 both failed, but RAID 6 runs P+Q parity math across Disk 1 and Disk 3 so Windows stays online.',
+            rebuildCaption: 'SLOW PARITY REBUILD: Controller computes missing blocks using P+Q parity math across all surviving drives and writes them to replacement drive(s).',
             drives: [
                 { label: 'Disk 1', blocks: [{ t: 'data 1', k: 'data' }, { t: 'parity P', k: 'parity' }, { t: 'parity Q', k: 'parity' }] },
                 { label: 'Disk 2', blocks: [{ t: 'data 2', k: 'data' }, { t: 'data 4', k: 'data' }, { t: 'parity P', k: 'parity' }] },
@@ -1507,41 +1515,52 @@
         {
             id: 'raid10',
             name: 'RAID 10 — Stripe of Mirrors (1 + 0)',
-            badge: '4 Disks • High Speed + Mirror Pairs • 1 Failure per Pair',
+            badge: '4 Disks • 2 Mirror Pairs (No Parity) • 1 Failure per Pair',
             volumeLabel: '4 TB RAID 10 Volume',
+            isGroupedPairs: true,
             failTargets1: [1],
             failTargets2: [1, 3],
+            failTargetsSamePair: [0, 1],
             survives1: true,
             survives2: true,
             canRebuild: true,
-            normalCaption: 'Controller stripes data across two RAID 1 mirror pairs: Sub-Volume A (Disks 1 & 2) and Sub-Volume B (Disks 3 & 4).',
-            failCaption1: 'DIRECTION REVERSED (PAIR A MIRROR): Disk 2 failed! Pair A reads all blocks back from Disk 1 while Pair B (Disks 3 & 4) keeps operating at full speed.',
-            failCaption2: 'DIRECTION REVERSED (1 FAILURE PER PAIR): Disk 2 (Pair A) and Disk 4 (Pair B) both failed! Because each mirror pair still has 1 healthy drive (Disk 1 & Disk 3), Windows stays online.',
-            rebuildCaption: 'HOT-SWAP REBUILD: Controller clones healthy mirror partners onto the replacement drive(s) without taking the volume offline.',
+            normalCaption: 'Controller stripes data across two separate RAID 1 mirror pairs: Pair A (Disks 1 & 2) and Pair B (Disks 3 & 4) — zero parity math needed.',
+            failCaption1: 'MIRROR CLONE (PAIR A): Disk 2 failed! Pair A reads straight from Disk 1 while Pair B (Disks 3 & 4) keeps running normally in green.',
+            failCaption2: 'SPLIT-PAIR SURVIVAL: Disk 2 (Pair A) and Disk 4 (Pair B) failed! Because each pair still has 1 healthy twin (Disk 1 & Disk 3), Windows stays online.',
+            failCaptionSamePair: 'SAME-PAIR CRASH (DATA LOST): Both Disk 1 and Disk 2 in Pair A failed! Unlike RAID 6, RAID 10 cannot survive losing both drives in the same mirror pair.',
+            rebuildCaption: 'FAST MIRROR CLONE REBUILD: Healthy partner disk clones directly to its replacement inside the same pair — no parity math required.',
             drives: [
-                { label: 'Disk 1 (Pair A)', blocks: [{ t: 'data 1', k: 'data' }, { t: 'data 3', k: 'data' }, { t: 'data 5', k: 'data' }] },
-                { label: 'Disk 2 (Pair A Mirror)', blocks: [{ t: 'data 1', k: 'mirror' }, { t: 'data 3', k: 'mirror' }, { t: 'data 5', k: 'mirror' }] },
-                { label: 'Disk 3 (Pair B)', blocks: [{ t: 'data 2', k: 'data' }, { t: 'data 4', k: 'data' }, { t: 'data 6', k: 'data' }] },
-                { label: 'Disk 4 (Pair B Mirror)', blocks: [{ t: 'data 2', k: 'mirror' }, { t: 'data 4', k: 'mirror' }, { t: 'data 6', k: 'mirror' }] }
+                { label: 'Disk 1 (Pair A)', pair: 0, blocks: [{ t: 'data 1', k: 'data' }, { t: 'data 3', k: 'data' }, { t: 'data 5', k: 'data' }] },
+                { label: 'Disk 2 (Pair A Mirror)', pair: 0, blocks: [{ t: 'data 1', k: 'mirror' }, { t: 'data 3', k: 'mirror' }, { t: 'data 5', k: 'mirror' }] },
+                { label: 'Disk 3 (Pair B)', pair: 1, blocks: [{ t: 'data 2', k: 'data' }, { t: 'data 4', k: 'data' }, { t: 'data 6', k: 'data' }] },
+                { label: 'Disk 4 (Pair B Mirror)', pair: 1, blocks: [{ t: 'data 2', k: 'mirror' }, { t: 'data 4', k: 'mirror' }, { t: 'data 6', k: 'mirror' }] }
             ]
         }
     ];
 
     const raidState = {};
     RAID_MODELS.forEach(m => {
-        raidState[m.id] = { mode: 'normal', lastFailCount: 1 }; // 'normal' | 'failed1' | 'failed2' | 'rebuilding'
+        raidState[m.id] = { mode: 'normal', lastFailCount: 1 }; // 'normal' | 'failed1' | 'failed2' | 'failedSamePair' | 'rebuilding'
     });
 
-    function buildWireSvg(drives, mode, failTargets, survives) {
+    function buildWireSvg(m, mode, failTargets, survives) {
+        const drives = m.drives;
         const n = drives.length;
-        const h = n * 68 + (n - 1) * 8;
+        const groupedYs = [70, 144, 270, 344];
+        const h = m.isGroupedPairs ? 388 : n * 68 + (n - 1) * 8;
         const midY = h / 2;
-        const isFailed = mode === 'failed1' || mode === 'failed2';
-        const paths = drives.map((_, i) => {
+        const isFailed = mode === 'failed1' || mode === 'failed2' || mode === 'failedSamePair';
+
+        const paths = drives.map((drv, i) => {
             const isTarget = failTargets.includes(i);
-            const targetY = i * 76 + 34;
+            const targetY = m.isGroupedPairs ? groupedYs[i] : i * 76 + 34;
             const isDead = isTarget && isFailed;
             const isRebuildingTarget = isTarget && mode === 'rebuilding';
+
+            // For RAID 10, check if this drive's mirror pair actually has a failed/rebuilding drive
+            const pairHasTarget = m.isGroupedPairs
+                ? drives.some((other, oi) => other.pair === drv.pair && failTargets.includes(oi))
+                : true;
 
             let stroke = '#38bdf8';
             let cls = 'raid-wire-fwd';
@@ -1563,6 +1582,21 @@
                     cls = '';
                     label = '✕ HALTED';
                     labelColor = '#fda4af';
+                } else if (m.isGroupedPairs && !pairHasTarget) {
+                    stroke = '#73f54a';
+                    cls = 'raid-wire-fwd';
+                    label = 'DATA ▸';
+                    labelColor = '#73f54a';
+                } else if (m.id === 'raid6') {
+                    stroke = '#f59e0b';
+                    cls = 'raid-wire-rev-slow';
+                    label = '◂ P+Q PARITY MATH';
+                    labelColor = '#fcd34d';
+                } else if (m.id === 'raid10') {
+                    stroke = '#f59e0b';
+                    cls = 'raid-wire-rev';
+                    label = '◂ MIRROR CLONE';
+                    labelColor = '#fcd34d';
                 } else {
                     stroke = '#f59e0b';
                     cls = 'raid-wire-rev';
@@ -1572,13 +1606,18 @@
             } else if (mode === 'rebuilding') {
                 if (isRebuildingTarget) {
                     stroke = '#34d399';
-                    cls = 'raid-wire-fwd';
-                    label = 'REBUILD ▸';
+                    cls = m.id === 'raid6' ? 'raid-wire-slow' : 'raid-wire-fwd';
+                    label = m.id === 'raid6' ? 'PARITY REBUILD ▸' : 'MIRROR CLONE ▸';
                     labelColor = '#6ee7b7';
+                } else if (m.isGroupedPairs && !pairHasTarget) {
+                    stroke = '#73f54a';
+                    cls = 'raid-wire-fwd';
+                    label = 'DATA ▸';
+                    labelColor = '#73f54a';
                 } else {
                     stroke = '#38bdf8';
-                    cls = 'raid-wire-rev';
-                    label = '◂ SOURCE';
+                    cls = m.id === 'raid6' ? 'raid-wire-rev-slow' : 'raid-wire-rev';
+                    label = m.id === 'raid6' ? '◂ P+Q SOURCE' : '◂ SOURCE';
                     labelColor = '#7dd3fc';
                 }
             }
@@ -1588,7 +1627,7 @@
             const textY = targetY < midY ? targetY - 6 : targetY + 13;
             return `
                 <path d="${d}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" class="${cls}" ${dashAttr} opacity="${isDead ? '0.6' : '0.95'}" />
-                <text x="64" y="${textY}" fill="${labelColor}" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">${label}</text>
+                <text x="64" y="${textY}" fill="${labelColor}" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">${label}</text>
             `;
         }).join('');
 
@@ -1603,25 +1642,32 @@
             const st = raidState[m.id];
             const isFailed1 = st.mode === 'failed1';
             const isFailed2 = st.mode === 'failed2';
-            const isFailed = isFailed1 || isFailed2;
+            const isFailedSamePair = st.mode === 'failedSamePair';
+            const isFailed = isFailed1 || isFailed2 || isFailedSamePair;
             const isRebuilding = st.mode === 'rebuilding';
             const activeFailCount = isFailed2 ? 2 : (isFailed1 ? 1 : st.lastFailCount);
-            const activeTargets = activeFailCount === 2 ? m.failTargets2 : m.failTargets1;
-            const survivesCurrent = isFailed2 ? m.survives2 : (isFailed1 ? m.survives1 : true);
+            const activeTargets = isFailedSamePair
+                ? m.failTargetsSamePair
+                : (activeFailCount === 2 ? m.failTargets2 : m.failTargets1);
+            const survivesCurrent = isFailedSamePair
+                ? false
+                : (isFailed2 ? m.survives2 : (isFailed1 ? m.survives1 : true));
             const isLost = isFailed && !survivesCurrent;
-            const activeFailCaption = isFailed2 ? m.failCaption2 : m.failCaption1;
-            const canRebuildCurrent = m.canRebuild && (!isFailed2 || m.survives2);
+            const activeFailCaption = isFailedSamePair
+                ? m.failCaptionSamePair
+                : (isFailed2 ? m.failCaption2 : m.failCaption1);
+            const canRebuildCurrent = m.canRebuild && !isFailedSamePair && (!isFailed2 || m.survives2);
 
             let statusPill = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">&#10003; HEALTHY (NORMAL FLOW)</span>';
             let volBadge = '<span class="text-emerald-300 font-bold">ONLINE</span>';
             let volBorder = 'border-emerald-400/40 bg-emerald-950/30';
 
             if (isRebuilding) {
-                statusPill = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 animate-pulse">&#8635; HOT-SWAP REBUILDING</span>';
+                statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 animate-pulse">&#8635; ${m.id === 'raid6' ? 'P+Q PARITY REBUILDING' : 'HOT-SWAP REBUILDING'}</span>`;
                 volBadge = '<span class="text-sky-300 font-bold">SYNCING</span>';
                 volBorder = 'border-sky-400/40 bg-sky-950/30';
             } else if (isLost) {
-                statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/25 text-rose-300 border border-rose-400/50">&#10007; ARRAY FAILED (${isFailed2 ? '2 DRIVES LOST' : 'DATA LOST'})</span>`;
+                statusPill = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/25 text-rose-300 border border-rose-400/50">&#10007; ARRAY FAILED (${isFailedSamePair ? 'PAIR LOST' : isFailed2 ? '2 DRIVES LOST' : 'DATA LOST'})</span>`;
                 volBadge = '<span class="text-rose-400 font-bold">OFFLINE</span>';
                 volBorder = 'border-rose-500/50 bg-rose-950/40';
             } else if (isFailed) {
@@ -1630,16 +1676,19 @@
                 volBorder = 'border-amber-400/40 bg-amber-950/30';
             }
 
-            const drivesHtml = m.drives.map((d, idx) => {
+            const renderDiskCard = (d, idx) => {
                 const isTarget = activeTargets.includes(idx);
                 const isDead = isFailed && isTarget;
                 const isNewTarget = isRebuilding && isTarget;
+                const pairHasTarget = m.isGroupedPairs
+                    ? m.drives.some((other, oi) => other.pair === d.pair && activeTargets.includes(oi))
+                    : true;
 
                 const diskBorder = isDead
                     ? 'border-rose-500/80 bg-rose-950/50'
                     : isNewTarget
                     ? 'border-emerald-400/80 bg-emerald-950/40'
-                    : isFailed && survivesCurrent
+                    : isFailed && survivesCurrent && (!m.isGroupedPairs || pairHasTarget)
                     ? 'border-amber-400/70 bg-slate-900'
                     : 'border-white/15 bg-slate-900/90';
 
@@ -1679,9 +1728,66 @@
                         <div class="flex flex-wrap justify-end gap-1">${blocksHtml}</div>
                     </div>
                 `;
-            }).join('');
+            };
 
-            const wireSvg = buildWireSvg(m.drives, st.mode, activeTargets, survivesCurrent);
+            let drivesStackHtml = '';
+            if (m.isGroupedPairs) {
+                const pairALost = isFailedSamePair;
+                const pairABorder = pairALost ? 'border-rose-500/60 bg-rose-950/20' : 'border-emerald-400/30 bg-slate-900/45';
+                const pairBBorder = 'border-sky-400/30 bg-slate-900/45';
+                drivesStackHtml = `
+                    <div class="space-y-3">
+                        <div class="p-2.5 rounded-xl border ${pairABorder} space-y-1.5">
+                            <div class="h-[20px] flex items-center justify-between text-[10px] font-mono px-1">
+                                <span class="font-bold ${pairALost ? 'text-rose-300' : 'text-emerald-300'}">SUB-VOLUME A &bull; RAID 1 MIRROR PAIR</span>
+                                <span class="text-slate-400">${pairALost ? 'PAIR OFFLINE' : 'Mirrored Twin'}</span>
+                            </div>
+                            ${renderDiskCard(m.drives[0], 0)}
+                            ${renderDiskCard(m.drives[1], 1)}
+                        </div>
+                        <div class="p-2.5 rounded-xl border ${pairBBorder} space-y-1.5">
+                            <div class="h-[20px] flex items-center justify-between text-[10px] font-mono px-1">
+                                <span class="font-bold text-sky-300">SUB-VOLUME B &bull; RAID 1 MIRROR PAIR</span>
+                                <span class="text-slate-400">Mirrored Twin</span>
+                            </div>
+                            ${renderDiskCard(m.drives[2], 2)}
+                            ${renderDiskCard(m.drives[3], 3)}
+                        </div>
+                    </div>
+                `;
+            } else {
+                drivesStackHtml = `<div class="space-y-2">${m.drives.map((d, idx) => renderDiskCard(d, idx)).join('')}</div>`;
+            }
+
+            const wireSvg = buildWireSvg(m, st.mode, activeTargets, survivesCurrent);
+            const controllerSub = isFailed && survivesCurrent
+                ? (m.id === 'raid6' ? 'P+Q Parity Engine' : m.id === 'raid10' ? 'Direct Mirror Clone' : 'XOR / Mirror Recovery')
+                : isLost
+                ? 'Array Halted'
+                : isRebuilding
+                ? (m.id === 'raid6' ? 'P+Q Parity Rebuild' : 'Direct Mirror Sync')
+                : 'Active Striping';
+
+            const failButtonsHtml = m.isGroupedPairs
+                ? `
+                    <button type="button" onclick="setRaidMode('${m.id}', 'failed1')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailed1 ? 'bg-rose-500 text-white font-black' : 'bg-rose-500/20 text-rose-200 border border-rose-400/40 hover:bg-rose-500/30'}">
+                        &#9889; Fail 1 Drive
+                    </button>
+                    <button type="button" onclick="setRaidMode('${m.id}', 'failed2')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailed2 ? 'bg-amber-500 text-black font-black' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30'}">
+                        &#9889;&#9889; Fail 2 (Split Pairs)
+                    </button>
+                    <button type="button" onclick="setRaidMode('${m.id}', 'failedSamePair')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailedSamePair ? 'bg-rose-600 text-white font-black ring-2 ring-rose-300/60' : 'bg-rose-600/20 text-rose-200 border border-rose-500/40 hover:bg-rose-600/30'}">
+                        &#10007; Fail 2 (Same Pair)
+                    </button>
+                `
+                : `
+                    <button type="button" onclick="setRaidMode('${m.id}', 'failed1')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailed1 ? 'bg-rose-500 text-white font-black' : 'bg-rose-500/20 text-rose-200 border border-rose-400/40 hover:bg-rose-500/30'}">
+                        &#9889; Fail 1 Drive
+                    </button>
+                    <button type="button" onclick="setRaidMode('${m.id}', 'failed2')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailed2 ? 'bg-rose-600 text-white font-black ring-2 ring-rose-300/60' : 'bg-rose-600/20 text-rose-200 border border-rose-500/40 hover:bg-rose-600/30'}">
+                        &#9889;&#9889; Fail 2 Drives
+                    </button>
+                `;
 
             return `
                 <div class="w-full rounded-2xl bg-slate-950/85 border border-white/15 p-5 space-y-4">
@@ -1698,12 +1804,7 @@
                             <button type="button" onclick="setRaidMode('${m.id}', 'normal')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${st.mode === 'normal' ? 'bg-netcom-lime text-netcom-dark font-black' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}">
                                 &#9654; Normal Flow
                             </button>
-                            <button type="button" onclick="setRaidMode('${m.id}', 'failed1')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailed1 ? 'bg-rose-500 text-white font-black' : 'bg-rose-500/20 text-rose-200 border border-rose-400/40 hover:bg-rose-500/30'}">
-                                &#9889; Fail 1 Drive
-                            </button>
-                            <button type="button" onclick="setRaidMode('${m.id}', 'failed2')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailed2 ? 'bg-rose-600 text-white font-black ring-2 ring-rose-300/60' : 'bg-rose-600/20 text-rose-200 border border-rose-500/40 hover:bg-rose-600/30'}">
-                                &#9889;&#9889; Fail 2 Drives
-                            </button>
+                            ${failButtonsHtml}
                             ${canRebuildCurrent ? `
                                 <button type="button" onclick="triggerRaidRebuild('${m.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isRebuilding ? 'bg-emerald-500 text-black font-black' : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/30'}">
                                     &#8635; Hot-Swap &amp; Rebuild
@@ -1727,14 +1828,14 @@
                                 <circle cx="66" cy="34" r="2" fill="#38bdf8"/>
                             </svg>
                             <div class="text-xs font-bold text-white">RAID Controller</div>
-                            <div class="text-[10px] font-mono text-netcom-lime">${isFailed && survivesCurrent ? 'XOR / Mirror Recovery' : isLost ? 'Array Halted' : isRebuilding ? 'Hot-Swap Sync' : 'Active Striping'}</div>
+                            <div class="text-[10px] font-mono text-netcom-lime">${controllerSub}</div>
                         </div>
 
                     <!-- 2. Glowing Data-Flow Lines (2 cols on desktop, exact disk-stack height) -->
                         <div class="hidden lg:flex lg:col-span-2 items-center">${wireSvg}</div>
 
                         <!-- 3. Stacked Physical Disks (5 cols) -->
-                        <div class="lg:col-span-5 space-y-2">${drivesHtml}</div>
+                        <div class="lg:col-span-5">${drivesStackHtml}</div>
 
                         <!-- 4. Logical OS Volume Cylinder (3 cols) -->
                         <div class="lg:col-span-3 p-4 rounded-xl border ${volBorder} flex flex-col items-center text-center space-y-2">
