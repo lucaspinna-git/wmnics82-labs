@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+    <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+    <meta name="GPTBot" content="noindex, nofollow">
+    <meta name="ChatGPT-User" content="noindex, nofollow">
+    <meta name="anthropic-ai" content="noindex, nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Lesson 11: Cables, Connectors, Motherboards, Power &amp; Storage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        netcom: {
+                            dark: '#1b0b41',
+                            surface: '#261259',
+                            card: '#181033',
+                            'card-elevated': '#1f1442',
+                            hover: '#321872',
+                            lime: '#73f54a',
+                            'lime-hover': '#89ff65',
+                            'lime-dark': '#58cc33',
+                            lavender: '#ebdffa',
+                            accent: '#a855f7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0c061a;
+            color: #f8fafc;
+        }
+        code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #0f0721; }
+        ::-webkit-scrollbar-thumb { background: #3b1e7c; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #73f54a; }
+        a:focus-visible, button:focus-visible { outline: 2px solid #73f54a; outline-offset: 2px; }
+        .glass-panel {
+            background: rgba(27, 11, 65, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .nav-link.active {
+            background: rgba(115, 245, 74, 0.14);
+            color: #73f54a;
+            border-left-color: #73f54a;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-netcom-lime selection:text-netcom-dark">
+<div class="flex flex-col lg:flex-row min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-50 bg-[#0c061a]/95 backdrop-blur border-b border-netcom-lime/20 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-netcom-lime shadow-[0_0_8px_#73f54a]"></span>
+            <span class="font-extrabold text-sm tracking-wide text-white">NETCOM</span>
+            <span class="text-[11px] text-netcom-lime bg-netcom-lime/10 px-2 py-0.5 rounded border border-netcom-lime/30 font-bold">WMNICS82</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 w-72 bg-[#0f0721] p-5 border-r border-white/10 overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs">N</div>
+                    <span class="font-black text-white text-sm">Lesson 11 Menu</span>
+                </div>
+                <button id="closeMobileDrawer" class="text-slate-400 hover:text-white p-1" aria-label="Close Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-2 text-xs">
+                <a href="#lo-11-0" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">11.0 Problem Solving &amp; PC Basics</a>
+                <a href="#lo-11-1" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">11.1 Cables &amp; Connectors</a>
+                <a href="#lo-11-2" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">11.2 Motherboards</a>
+                <a href="#lo-11-3" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">11.3 Power Supplies &amp; Cooling</a>
+                <a href="#lo-11-4" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">11.4 Storage Devices</a>
+                <a href="index.html" class="block p-2 rounded bg-white/5 text-netcom-lavender hover:text-white mt-4">&larr; Back to Lab Hub</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-[260px] min-w-[260px] bg-[#0f0721] border-r border-white/10 sticky top-0 h-screen overflow-y-auto shrink-0 z-40 transition-all duration-300">
+        <!-- Brand Capsule -->
+        <div class="p-4 border-b border-white/10 bg-gradient-to-b from-netcom-surface/50 to-transparent">
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs shadow-[0_0_8px_rgba(115,245,74,0.3)]">
+                    N
+                </div>
+                <div>
+                    <div class="text-xs font-black tracking-wide text-white leading-none">Netcom <span class="text-netcom-lime">Training</span></div>
+                    <div class="text-[10px] text-netcom-lime font-bold tracking-wider uppercase mt-0.5">WMNICS82 &bull; Unit 2</div>
+                </div>
+            </div>
+            <div class="text-[11px] text-netcom-lavender font-medium mt-2">Lesson 11 &bull; CompTIA A+ Core 1</div>
+        </div>
+
+        <!-- Navigation Links Tree -->
+        <nav class="flex-1 px-2.5 py-3 space-y-1" id="navLinks">
+            <div class="px-2 pb-2 text-[10px] font-extrabold tracking-wider text-netcom-lavender/50 uppercase">Learning Outcomes</div>
+
+            <!-- 11.0 -->
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-11-0" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">11.0</span>
+                        <span class="truncate font-bold">PC Basics &amp; Mindset</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- 11.1 -->
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-11-1" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">11.1</span>
+                        <span class="truncate font-bold">Cables &amp; Connectors</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo11-1-usb" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">USB</span>
+                        <span class="truncate">USB Types &amp; Standards</span>
+                    </a>
+                    <a href="#lo11-1-display" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">VID</span>
+                        <span class="truncate">Displays, HDMI &amp; DP</span>
+                    </a>
+                    <a href="#lo11-1-internal" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">PWR</span>
+                        <span class="truncate">SATA, Molex &amp; eSATA</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 11.2 -->
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-11-2" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">11.2</span>
+                        <span class="truncate font-bold">Motherboards</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo11-2-esd" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-amber-300 font-semibold shrink-0">ESD</span>
+                        <span class="truncate">Electrical Safety &amp; ESD</span>
+                    </a>
+                    <a href="#lo11-2-slots" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">BUS</span>
+                        <span class="truncate">Sockets, M.2 &amp; PCIe</span>
+                    </a>
+                    <a href="#lo11-2-cards" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">ADD</span>
+                        <span class="truncate">ATX/ITX &amp; Expansion Cards</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 11.3 -->
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-11-3" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">11.3</span>
+                        <span class="truncate font-bold">PSU &amp; Cooling</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo11-3-psu" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">PSU</span>
+                        <span class="truncate">Wattage, Rails &amp; 24-Pin</span>
+                    </a>
+                    <a href="#lo11-3-cooling" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">FAN</span>
+                        <span class="truncate">Heatsinks, Paste &amp; Liquid</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 11.4 -->
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-11-4" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">11.4</span>
+                        <span class="truncate font-bold">Storage Devices</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo11-4-drives" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">SSD</span>
+                        <span class="truncate">SSD vs HDD &amp; NVMe</span>
+                    </a>
+                    <a href="#lo11-4-raid" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">RAID</span>
+                        <span class="truncate">RAID 0, 1, 5, 6 &amp; 10</span>
+                    </a>
+                    <a href="#lo-11-4-sim" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-sky-300 font-semibold shrink-0">SIM</span>
+                        <span class="truncate">RAID Data-Flow Lab</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="p-3 border-t border-white/10 space-y-2 bg-black/20">
+            <a href="index.html" class="w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-netcom-lavender hover:text-white text-xs font-semibold flex items-center justify-center gap-2 transition border border-white/10">
+                <span>&larr; Back to Lab Hub</span>
+            </a>
+            <div class="text-[10px] text-center text-slate-500 font-mono">
+                CompTIA A+ Core 1 &bull; Click Photos to Zoom
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Hero Banner -->
+        <div class="glass-panel rounded-2xl p-6 sm:p-8 border border-netcom-lime/25 shadow-[0_0_30px_rgba(115,245,74,0.08)] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-netcom-lime text-netcom-dark tracking-wide uppercase shadow-[0_0_12px_rgba(115,245,74,0.4)]">Lesson 11</span>
+                    <span class="text-xs font-mono text-netcom-lavender bg-white/5 px-3 py-1 rounded-full border border-white/10">Unit 2: Day 1 &bull; CompTIA A+ Core 1</span>
+                </div>
+                <span class="text-xs font-mono text-sky-300 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-400/30">Click Any Hardware Photo to Zoom</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">
+                Cables, Connectors, Motherboards, Power &amp; Storage
+            </h1>
+            <p class="text-sm text-slate-300 leading-relaxed max-w-3xl">
+                Welcome to <strong class="text-netcom-lime">CompTIA A+ Core 1</strong>. Today we step inside the PC case to learn how external cables, internal connectors, motherboards, power supplies, cooling systems, and storage drives fit and work together.
+            </p>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 11.0: The Hero of Problem Solving & Personal Computers        -->
+        <!-- ===================================================================== -->
+        <section id="lo-11-0" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">11.0</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Module 1.1 &amp; 2.1.1</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">The Hero of Problem Solving &amp; Opening a PC</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Slides 6–10</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs text-slate-300 leading-relaxed">
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-netcom-lime/30 space-y-2">
+                    <h3 class="text-sm font-bold text-netcom-lime">Hero of Problem Solving Mindset</h3>
+                    <ul class="space-y-1.5 list-disc list-inside">
+                        <li><strong class="text-white">Stay Calm &amp; Structured:</strong> Follow a step-by-step method instead of guessing.</li>
+                        <li><strong class="text-white">Curious &amp; Methodical:</strong> Ask clear questions, check documentation, and verify every fix.</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">External Peripherals vs. Internal Parts</h3>
+                    <ul class="space-y-1.5 list-disc list-inside">
+                        <li><strong class="text-white">Peripherals:</strong> User-handled devices outside the case — input (keyboard, mouse, mic), output (monitor, speakers), and external drives.</li>
+                        <li><strong class="text-white">Internal Components:</strong> Housed inside the case — motherboard, CPU, RAM, adapter cards, storage drives, and PSU.</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">Opening a Desktop Case Safely</h3>
+                    <ul class="space-y-1.5 list-disc list-inside">
+                        <li><strong class="text-white">Side Cover:</strong> Slides off for access to internal parts and cabling.</li>
+                        <li><strong class="text-white">Front &amp; Rear Panels:</strong> Front holds power button and LEDs; rear exposes PSU mains socket and I/O ports.</li>
+                        <li><strong class="text-white">Golden Rule:</strong> Always check manufacturer documentation before opening a case.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Labeled Case Front & Back Panels -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_case_front_panel.png', 'Desktop PC Front Panel Components', 'Labeled front view of a tower PC case showing optical drive bay, front USB/audio ports, power button, and activity LEDs.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_case_front_panel.png" alt="Labeled desktop PC front panel" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3.5 text-xs text-slate-300"><strong class="text-white">Front Panel:</strong> Quick access to power switch, status LEDs, front USB/audio, and media bays.</div>
+                </div>
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_case_back_panel.png', 'Desktop PC Rear Panel Components', 'Labeled rear view of a tower PC case showing PSU AC mains socket, rear exhaust fan, motherboard I/O shield, and PCIe expansion brackets.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_case_back_panel.png" alt="Labeled desktop PC rear panel" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3.5 text-xs text-slate-300"><strong class="text-white">Rear Panel:</strong> Houses the PSU mains socket, rear exhaust fan, motherboard I/O ports, and expansion card slots.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 11.1: Cables and Connectors                                   -->
+        <!-- ===================================================================== -->
+        <section id="lo-11-1" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">11.1</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Learning Outcome 11.1</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Cables and Connectors</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Slides 11–22</span>
+            </div>
+
+            <!-- Ports vs Connectors -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-center">
+                <div class="lg:col-span-2 p-4 rounded-xl bg-slate-900/75 border border-white/10 text-xs text-slate-300 leading-relaxed space-y-2">
+                    <p><strong class="text-white">Port vs. Connector:</strong> A <strong class="text-netcom-lime">hardware port</strong> is the socket on the PC or device that links to an internal bus. A <strong class="text-sky-300">connector</strong> is the plug on the end of a cable shaped to fit that matching port.</p>
+                    <p><strong class="text-amber-300">USB Cable Length Limits:</strong> Standard copper USB cables support up to <strong class="text-white">3 metres</strong> for LowSpeed, <strong class="text-white">5 metres</strong> for Full/HighSpeed (USB 2.0), and up to <strong class="text-white">3 metres recommended</strong> for SuperSpeed (USB 3.x) before signals weaken.</p>
+                </div>
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden">
+                    <button type="button" onclick="openLightbox('images/c1_motherboard_io_ports.jpg', 'Labeled Motherboard Rear I/O Ports', 'Rear motherboard I/O panel showing labeled USB, video, RJ-45 Ethernet network, and 3.5mm audio jacks.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_motherboard_io_ports.jpg" alt="Motherboard rear I/O ports labeled" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 11.1.1 USB -->
+            <div id="lo11-1-usb" class="space-y-4 scroll-mt-24">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-netcom-lime/15 text-netcom-lime font-mono border border-netcom-lime/30">USB</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Universal Serial Bus (USB) Connectors &amp; Standards</h3>
+                </div>
+
+                <!-- USB Standards Table (Above Example Images) -->
+                <div class="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/70">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-300 border-b border-white/10 uppercase tracking-wider text-[10px]">
+                                <th class="p-3">Standard</th>
+                                <th class="p-3">Year</th>
+                                <th class="p-3">Max Speed</th>
+                                <th class="p-3">Key Connectors &amp; Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-slate-300">
+                            <tr><td class="p-2.5 font-bold text-white">USB 1.0 / 1.1</td><td class="p-2.5 font-mono">1996 / 98</td><td class="p-2.5 font-mono">1.5 / 12 Mbps</td><td class="p-2.5">Original Type-A &amp; Type-B</td></tr>
+                            <tr><td class="p-2.5 font-bold text-white">USB 2.0</td><td class="p-2.5 font-mono">2000</td><td class="p-2.5 font-mono">480 Mbps</td><td class="p-2.5">Added Mini-A/B and Micro-A/B</td></tr>
+                            <tr><td class="p-2.5 font-bold text-sky-300">USB 3.0 (3.1 Gen 1)</td><td class="p-2.5 font-mono">2008</td><td class="p-2.5 font-mono">5 Gbps</td><td class="p-2.5">SuperSpeed; blue Type-A &amp; Micro-B</td></tr>
+                            <tr><td class="p-2.5 font-bold text-sky-300">USB 3.1 (Gen 2)</td><td class="p-2.5 font-mono">2013</td><td class="p-2.5 font-mono">10 Gbps</td><td class="p-2.5">SuperSpeed+; introduced reversible Type-C</td></tr>
+                            <tr><td class="p-2.5 font-bold text-netcom-lime">USB 3.2</td><td class="p-2.5 font-mono">2017</td><td class="p-2.5 font-mono">Up to 20 Gbps</td><td class="p-2.5">Gen 1 (5), Gen 2 (10), Gen 2x2 (20 Gbps)</td></tr>
+                            <tr><td class="p-2.5 font-bold text-netcom-lime">USB4</td><td class="p-2.5 font-mono">2019</td><td class="p-2.5 font-mono">Up to 40 Gbps</td><td class="p-2.5">Type-C only; unified with Thunderbolt 3</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- Visual Spec Card: USB-C & Card -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/usb_connectors.jpg', 'USB Type-C Cable &amp; USB 3.1 Ports', 'Reversible USB Type-C plug next to a PCIe card featuring USB 3.1 Type-A and Type-C ports.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/usb_connectors.jpg" alt="USB Type-C cable and USB 3.1 Type-A and Type-C ports" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-2 text-xs flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">USB Type-C &amp; Host Ports</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">Host &amp; Peripherals</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li><strong class="text-white">Type-A:</strong> Flat rectangle for PCs, keyboards, mice, flash drives.</li>
+                                <li><strong class="text-white">Type-B:</strong> Square plug for printers and scanners.</li>
+                                <li><strong class="text-white">Mini-B / Micro-B:</strong> Smaller plugs for older cameras and phones.</li>
+                                <li><strong class="text-netcom-lime">Type-C:</strong> Reversible plug for fast data, video, and power (Watts).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: CompTIA USB 2.0 Diagram -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_usb2_connectors.png', 'USB 2.0 Ports &amp; Connectors', 'USB 2.0 connector family: Type-A, Type-B, Type-B Mini, and Type-B Micro ports and plugs.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-3 overflow-hidden text-left">
+                            <img src="images/c1_usb2_connectors.png" alt="USB 2.0 Type-A, Type-B, Mini-B and Micro-B ports and connectors" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">USB 2.0 Connectors</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-700 text-slate-200 border border-white/15">Up to 480 Mbps</span>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed">Includes Type-A, square Type-B, Mini-B, and flat Micro-B. USB 2.0 Type-A plugs still fit into USB 3.x Type-A ports.</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: CompTIA USB 3.0 / 3.1 Diagram -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_usb3_connectors.png', 'USB 3.0 &amp; 3.1 Ports &amp; Connectors (Including Type-C)', 'Blue SuperSpeed USB 3.0 Type-A, Type-B, and Micro-B alongside reversible USB 3.1 Type-C.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-3 overflow-hidden text-left">
+                            <img src="images/c1_usb3_connectors.png" alt="USB 3.0 and 3.1 Type-A, Type-B, Micro-B, and Type-C ports and connectors" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">USB 3.0 &amp; 3.1 (Type-C)</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/30">5–40 Gbps</span>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed">Blue tabs mark SuperSpeed USB 3.0 connectors with extra pins. USB 3.1 introduced the reversible <strong class="text-netcom-lime">Type-C</strong> plug.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11.1.2 Display Types & Video Connectors -->
+            <div id="lo11-1-display" class="space-y-4 scroll-mt-24 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-sky-400/15 text-sky-400 font-mono border border-sky-400/30">Video</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Display Technologies, HDMI, DisplayPort, Thunderbolt &amp; Lightning</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- Visual Spec Card: HDMI & DisplayPort & DVI -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/hdmi_displayport.jpg', 'DisplayPort, HDMI &amp; DVI-D Ports', 'Rear graphics card bracket showing three DisplayPort sockets (left), one HDMI port (bottom right), and one legacy DVI-D port (top right).')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/hdmi_displayport.jpg" alt="DisplayPort, HDMI and DVI-D video ports on a graphics card" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-2 text-xs flex-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">Video Output Ports</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">Monitors &amp; TVs</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li><strong class="text-white">HDMI:</strong> Single cable for HD/4K video + audio (TVs, monitors, consoles).</li>
+                                <li><strong class="text-netcom-lime">DisplayPort (DP):</strong> High refresh rates, G-Sync/FreeSync, and <strong class="text-white">MST</strong> (daisy-chaining multiple screens).</li>
+                                <li><strong class="text-amber-300">Thunderbolt 1–5:</strong> Up to 40+ Gbps; TB 1–2 used MiniDP, TB 3–5 use USB-C.</li>
+                                <li><strong class="text-slate-400">Lightning:</strong> Older Apple mobile plug, now phased out for USB-C.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Display Panel Types -->
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300">IPS (In-Plane Switching) LCD</div>
+                            <p class="text-slate-300"><strong class="text-white">Pros:</strong> Best colour accuracy &amp; wide viewing angles. <strong class="text-slate-400">Con:</strong> Slower response than TN.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300">TN (Twisted Nematic) LCD</div>
+                            <p class="text-slate-300"><strong class="text-white">Pros:</strong> Fastest response time &amp; high refresh rates. <strong class="text-slate-400">Con:</strong> Poorer colours &amp; narrow angles.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300">VA (Vertical Alignment) LCD</div>
+                            <p class="text-slate-300"><strong class="text-white">Pros:</strong> Strong contrast, better angles than TN. <strong class="text-slate-400">Con:</strong> Can show colour shifting.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime">OLED &amp; Mini-LED</div>
+                            <p class="text-slate-300"><strong class="text-white">OLED:</strong> Self-lit pixels, true blacks, risk of burn-in. <strong class="text-white">Mini-LED:</strong> Thousands of tiny backlight LEDs, very bright.</p>
+                        </div>
+                        <div class="sm:col-span-2 p-3 rounded-xl bg-slate-950/80 border border-white/10 text-slate-300">
+                            <strong class="text-white">Older LCD Note:</strong> Legacy LCD screens used an <strong class="text-amber-300">inverter</strong> to convert DC power to AC for the fluorescent backlight. Modern screens use LED backlights or OLED pixels.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legacy Video, Serial & High-Speed Interfaces -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_dvi_types.jpg', 'DVI Connector Pin Variants', 'Comparison of DVI-A (Analogue), DVI-D Single/Dual Link (Digital), and DVI-I Single/Dual Link (Integrated analogue + digital).')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_dvi_types.jpg" alt="DVI-A, DVI-D, and DVI-I connector pinouts" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3 text-xs text-slate-300"><strong class="text-white">DVI (A / D / I):</strong> Digital Visual Interface — <strong class="text-sky-300">DVI-D</strong> is digital only; <strong class="text-amber-300">DVI-I</strong> carries both digital &amp; analogue.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_vga_15pin.png', '15-Pin 3-Row VGA Connector', 'Blue DE-15 VGA plug and port with 15 pins arranged in 3 rows for legacy analogue video.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_vga_15pin.png" alt="15-pin 3-row VGA connector and port" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3 text-xs text-slate-300"><strong class="text-white">VGA (DE-15):</strong> Legacy blue 15-pin (3-row) <strong class="text-amber-300">analogue</strong> video port still found on older projectors.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_thunderbolt_usbc.jpg', 'Thunderbolt over USB-C', 'USB Type-C connector marked with the Thunderbolt lightning-bolt symbol, supporting up to 40+ Gbps data and daisy-chained displays.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_thunderbolt_usbc.jpg" alt="Thunderbolt USB-C connector with lightning bolt icon" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3 text-xs text-slate-300"><strong class="text-white">Thunderbolt 3–5:</strong> Uses the USB-C port with a <strong class="text-netcom-lime">bolt icon</strong> for 40+ Gbps &amp; monitor daisy-chaining.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_lightning.png', 'Apple Lightning Connector', '8-pin reversible Apple Lightning plug and port, now being replaced by USB-C.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_lightning.png" alt="Apple Lightning connector and port" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3 text-xs text-slate-300"><strong class="text-white">Lightning:</strong> Proprietary Apple 8-pin plug (needs USB-A/C cable for PCs); phased out in favour of USB-C.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_serial_db9.png', 'Legacy 9-Pin Serial (DB-9) Connector', 'DE-9 / DB-9 serial connector and port with 9 pins arranged in 2 rows, still used for network switch console cables and till hardware.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_serial_db9.png" alt="9-pin 2-row Serial DB-9 connector and port" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3 text-xs text-slate-300"><strong class="text-white">Serial (DB-9):</strong> Legacy 9-pin (2-row) RS-232 plug still used on switch console ports and industrial tills.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11.1.3 Internal Storage & Power Connectors -->
+            <div id="lo11-1-internal" class="space-y-4 scroll-mt-24 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-amber-400/15 text-amber-300 font-mono border border-amber-400/30">Internal</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">SATA, eSATA &amp; 4-Pin Molex Connectors</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Visual Spec Card: SATA -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_sata_cables.png', 'SATA 7-Pin Data Cable &amp; 15-Pin Power Cable', 'Red L-shaped 7-pin SATA data cable (left) and multicoloured 15-pin SATA power cable (right) shown alongside their matching ports.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_sata_cables.png" alt="SATA 7-pin red data cable and 15-pin power cable with ports" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">SATA &amp; eSATA</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Storage Drives</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li><strong class="text-white">SATA Data:</strong> L-shaped <strong class="text-netcom-lime">7-pin</strong> cable up to <strong class="text-white">1 metre</strong> long.</li>
+                                <li><strong class="text-white">SATA Power:</strong> Wider <strong class="text-netcom-lime">15-pin</strong> connector from the PSU.</li>
+                                <li><strong class="text-white">eSATA:</strong> External SATA port supporting shielded cables up to <strong class="text-white">2 metres</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: Molex -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/molex_4pin.jpg', 'Legacy 4-Pin Molex Power Connector', '4-pin Molex power plug showing Red (+5V DC), Black (Ground), and Yellow (+12V DC) wire insulation.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/molex_4pin.jpg" alt="4-pin Molex power connector with red, black, and yellow wires" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">4-Pin Molex (Legacy Power)</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">Legacy Drives &amp; Fans</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li>Connects older optical drives, IDE drives, or case fans to the PSU.</li>
+                                <li><strong class="text-rose-400">Red Wire:</strong> +5V DC &bull; <strong class="text-amber-300">Yellow Wire:</strong> +12V DC &bull; <strong class="text-white">Black Wires:</strong> Ground.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 11.2: Motherboards                                            -->
+        <!-- ===================================================================== -->
+        <section id="lo-11-2" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">11.2</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Learning Outcome 11.2</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Motherboards, Safety &amp; Expansion Cards</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Slides 26–38</span>
+            </div>
+
+            <!-- Functions + Hero Photo -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/asus_tuf_gaming_b860m_plus_motherboard.jpg', 'Modern Micro-ATX Motherboard Layout', 'ASUS TUF B860M-PLUS showing CPU socket, 4x RAM DIMM slots, PCIe x16 &amp; x1 expansion slots, M.2 slots, SATA ports, and 24-pin ATX power header.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/asus_tuf_gaming_b860m_plus_motherboard.jpg" alt="Modern Micro-ATX motherboard showing CPU socket, RAM slots, PCIe and M.2 slots" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1.5 text-xs">
+                        <div class="font-bold text-white text-sm">Motherboard Anatomy</div>
+                        <p class="text-slate-300 leading-relaxed">Click the photo to zoom in and spot the CPU socket, RAM slots, PCIe slots, M.2 bays, and 24-pin power socket.</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_bus_dataflow.png', '1. Central Data Hub (System Buses)', 'Data flow hierarchy moving along motherboard buses between CPU, Cache, RAM, Mass Storage, and Removable Storage.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_bus_dataflow.png" alt="Data flow between CPU, cache, RAM, mass storage, and removable storage" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 space-y-1">
+                            <div class="font-bold text-netcom-lime">1. Central Data Hub</div>
+                            <p class="text-slate-300 leading-relaxed">Uses internal <strong class="text-white">buses</strong> (data pathways) to move signals between CPU, RAM, storage, and ports.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_atx_24pin.png', '2. Motherboard Power Distribution (24-Pin ATX)', '24-pin ATX main power connector and socket distributing regulated +3.3V, +5V, and +12V DC across the motherboard.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_atx_24pin.png" alt="24-pin ATX motherboard power connector and socket" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 space-y-1">
+                            <div class="font-bold text-sky-300">2. Power Distribution</div>
+                            <p class="text-slate-300 leading-relaxed">Receives DC power from the PSU and routes the exact voltage to every installed chip and fan.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_mobo_anatomy.png', '3. Expansion Slots &amp; Onboard Connectors', 'Labeled motherboard showing CPU socket, memory slots, M.2, SATA, PCIe adapter card slots, USB headers, and rear I/O ports.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_mobo_anatomy.png" alt="Labeled motherboard showing expansion slots, memory slots, and I/O ports" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 space-y-1">
+                            <div class="font-bold text-purple-300">3. Expansion &amp; Ports</div>
+                            <p class="text-slate-300 leading-relaxed">Includes built-in USB/audio/LAN ports plus <strong class="text-white">PCIe</strong> slots to add new cards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11.2.1 Electrical Safety & ESD -->
+            <div id="lo11-2-esd" class="space-y-4 scroll-mt-24 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-amber-400/15 text-amber-300 font-mono border border-amber-400/30">Safety</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Electrical Safety &amp; Electrostatic Discharge (ESD)</h3>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs text-slate-300">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_esd_wrist_strap.jpg', 'Anti-ESD Wrist Strap &amp; Mat', 'An electrostatic discharge (ESD) wrist strap with coiled grounding lead clipped to an anti-static mat before touching motherboard parts.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_esd_wrist_strap.jpg" alt="Anti-ESD wrist strap on an electrostatic discharge mat" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5"><strong class="text-white">ESD Wrist Strap:</strong> Safely drains static charge from your body before you touch sensitive chips.</div>
+                    </div>
+                    <div class="rounded-xl bg-rose-500/[0.06] border border-rose-400/30 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/pc_power_button.jpg', 'PC Front-Panel Power Button', 'Hold the PC power button for a few seconds after unplugging the mains lead to discharge stored capacitor power.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/pc_power_button.jpg" alt="PC front-panel power button and ports" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5">
+                            <div class="font-bold text-rose-300 text-sm">Electrical Safety First</div>
+                            <ul class="space-y-1 list-disc list-inside leading-relaxed">
+                                <li>Switch off and <strong class="text-white">unplug the mains cable</strong> before opening the PC case.</li>
+                                <li>Hold the <strong class="text-white">power button for a few seconds</strong> to drain stored charge from capacitors.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-amber-500/[0.06] border border-amber-400/30 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/anti_static_bags.jpg', 'Anti-Static &amp; Static-Shielding Bags', 'Pink anti-static bag (left) and silver static-shielding bag (right) used to store and transport sensitive motherboard, RAM, and GPU components safely.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/anti_static_bags.jpg" alt="Pink anti-static bag and silver static-shielding bag for PC components" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5">
+                            <div class="font-bold text-amber-300 text-sm">Preventing ESD Damage</div>
+                            <ul class="space-y-1 list-disc list-inside leading-relaxed">
+                                <li>Static electricity from your body can silently fry delicate microchips.</li>
+                                <li>Wear an <strong class="text-white">anti-ESD wrist strap</strong> clipped to bare metal on the chassis and store spare parts in <strong class="text-white">anti-static bags</strong>.</li>
+                                <li>Always hold boards and RAM by their <strong class="text-white">plastic edges</strong>, never touch gold pins.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11.2.2 Sockets, Storage & PCIe vs PCI -->
+            <div id="lo11-2-slots" class="space-y-4 scroll-mt-24 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-sky-400/15 text-sky-400 font-mono border border-sky-400/30">Slots &amp; Buses</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">CPU Sockets, RAM, Storage &amp; PCIe Expansion Slots</h3>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs text-slate-300">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_pcie_pci_slots.png', 'Labeled PCIe (x16, x8, x1) &amp; Legacy PCI Slots', 'Close-up of a motherboard showing labeled PCIe x16, PCIe x8, PCIe x1 expansion slots alongside a legacy white PCI slot.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_pcie_pci_slots.png" alt="Motherboard PCIe x16, x8, x1 and legacy PCI expansion slots labeled" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5"><strong class="text-white">Spot the Slots:</strong> Longer <strong class="text-sky-300">x16</strong> slots fit GPUs; shorter <strong class="text-sky-300">x1</strong> slots fit Wi-Fi or sound cards.</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                        <div class="font-bold text-white text-sm">CPU, RAM &amp; Storage Connectors</div>
+                        <ul class="space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-netcom-lime">CPU Socket:</strong> Supports only a specific family of processors.</li>
+                            <li><strong class="text-netcom-lime">RAM Slots (DIMM):</strong> Volatile memory — loses data when power is switched off.</li>
+                            <li><strong class="text-netcom-lime">M.2 Slot:</strong> Compact motherboard slot for fast SSDs; draws power straight from the bus (no extra cable).</li>
+                            <li><strong class="text-netcom-lime">SATA &amp; eSATA:</strong> SATA ports connect internal drives; eSATA supports external drives up to 2 metres.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                        <div class="font-bold text-white text-sm">PCIe vs. Legacy PCI</div>
+                        <ul class="space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li><strong class="text-sky-300">PCIe (PCI Express):</strong> Modern point-to-point <strong class="text-white">serial</strong> bus using 1, 4, 8, or 16 lanes (<code class="text-sky-300">x1, x4, x8, x16</code>). All PCIe versions are backward compatible.</li>
+                            <li><strong class="text-slate-400">Legacy PCI:</strong> Older <strong class="text-white">parallel</strong> bus now superseded by PCIe.</li>
+                            <li><strong class="text-rose-300">Compatibility Rule:</strong> PCI cards cannot be fitted into PCIe slots.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11.2.3 Form Factors, Installation & Expansion Cards -->
+            <div id="lo11-2-cards" class="space-y-4 scroll-mt-24 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-purple-400/15 text-purple-300 font-mono border border-purple-400/30">Build &amp; Cards</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Form Factors, Installation Steps, Headers &amp; Expansion Cards</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-netcom-lime text-sm">ATX vs. ITX</div>
+                        <p><strong class="text-white">ATX:</strong> Standard desktop size with up to <strong class="text-white">7 expansion slots</strong>.</p>
+                        <p><strong class="text-white">Mini-ITX:</strong> Small form factor for compact home PCs and mini servers.</p>
+                        <div class="pt-2 border-t border-white/10">
+                            <strong class="text-sky-300">Case Headers:</strong> Front power button, HDD activity LED, front USB, front audio, and fan connectors.
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-sky-300 text-sm">7-Step Installation Order</div>
+                        <ol class="space-y-1 list-decimal list-inside">
+                            <li>Read motherboard manual</li>
+                            <li>Fit rear I/O shield into case</li>
+                            <li>Screw in brass standoffs</li>
+                            <li>Pre-install CPU &amp; RAM on board</li>
+                            <li>Align &amp; screw board onto standoffs</li>
+                            <li>Connect PSU, drives &amp; cards</li>
+                            <li>Tidy cable management</li>
+                        </ol>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-purple-300 text-sm">Common Expansion Cards</div>
+                        <ul class="space-y-1 list-disc list-inside">
+                            <li><strong class="text-white">Video Card (GPU):</strong> Renders display output; has GPU, VRAM, and video ports.</li>
+                            <li><strong class="text-white">Capture Card:</strong> Records video input (internal PCIe = low latency; external USB/TB = portable).</li>
+                            <li><strong class="text-white">Sound Card:</strong> Audio playback &amp; mic input via jacks.</li>
+                            <li><strong class="text-white">NIC:</strong> Adds copper, fibre optic, bonded, or cellular networking.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Labeled Motherboard Headers + Case Form Factors -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_mobo_headers.jpg', 'Labeled Motherboard Front-Panel, USB &amp; Audio Headers', 'Close-up of a motherboard showing where case front-panel power/LED pins, 9-pin USB headers, and front audio headers plug in.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_mobo_headers.jpg" alt="Labeled motherboard front panel, 9-pin USB, and audio headers" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-amber-300">Case Headers:</strong> Pin blocks for front power button, HDD LED, 9-pin USB, and audio.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/case_atx.jpg', 'ATX Tower PC Case', 'Full-size ATX desktop chassis with 7+ expansion card slots, ample drive bays, and room for large coolers.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/case_atx.jpg" alt="ATX desktop tower PC case interior" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-netcom-lime">ATX Case:</strong> Standard full/mid-tower for ATX boards (up to 7 expansion slots &amp; high airflow).</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/case_itx.jpg', 'Mini-ITX Compact Case', 'Compact Mini-ITX chassis designed for small home PCs and mini servers where desk space is tight.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/case_itx.jpg" alt="Mini-ITX compact computer case" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-sky-300">Mini-ITX Case:</strong> Ultra-compact cube/slim case built for single-slot Mini-ITX motherboards.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/case_sff.jpg', 'Small Form Factor (SFF) Office PC', 'Slim business Small Form Factor (SFF) desktop designed to sit upright or flat under a monitor in offices.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/case_sff.jpg" alt="Small Form Factor SFF office desktop PC" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-purple-300">SFF Case:</strong> Slim office chassis using low-profile expansion cards and custom compact PSUs.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 11.3: Power Supplies and Cooling                              -->
+        <!-- ===================================================================== -->
+        <section id="lo-11-3" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">11.3</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Learning Outcome 11.3</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Power Supplies (PSU) and Cooling Systems</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Slides 42–52</span>
+            </div>
+
+            <!-- 11.3.1 PSU Basics, Wattage & Connectors -->
+            <div id="lo11-3-psu" class="space-y-4 scroll-mt-24">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-netcom-lime/15 text-netcom-lime font-mono border border-netcom-lime/30">PSU</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Power Supply Units, Wattage, 80 PLUS &amp; Connectors</h3>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- Visual Spec Card: ATX PSU inside Chassis -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/atx_psu.jpg', 'Desktop Chassis with ATX Power Supply &amp; Cabling', 'Top-mounted ATX PSU feeding 24-pin main power, CPU 4/8-pin power, SATA drives, and cooling fans inside a desktop case.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/atx_psu.jpg" alt="Desktop PC interior showing ATX power supply unit and cabling" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="font-bold text-white text-sm">ATX PSU &amp; Internal Cabling</div>
+                            <p class="text-slate-300 leading-relaxed">Converts mains AC into regulated <strong class="text-netcom-lime">+3.3V</strong>, <strong class="text-rose-300">+5V</strong>, and <strong class="text-amber-300">+12V</strong> DC power. Most PSUs auto-switch input voltage, though older units have a manual switch.</p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-300">
+                        <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                            <button type="button" onclick="openLightbox('images/c1_atx_24pin.png', '24-Pin ATX Main Motherboard Power Connector', '24-pin ATX P1 plug and matching motherboard socket showing colour-coded +3.3V (orange), +5V (red), +12V (yellow), and ground (black) wires.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                                <img src="images/c1_atx_24pin.png" alt="24-pin ATX main power connector and socket" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                            </button>
+                            <div class="p-3.5 space-y-1">
+                                <div class="font-bold text-sky-300">20-Pin vs. 24-Pin ATX P1 &amp; Rails</div>
+                                <p><strong class="text-orange-300">Orange:</strong> +3.3V &bull; <strong class="text-rose-400">Red:</strong> +5V &bull; <strong class="text-amber-300">Yellow:</strong> +12V &bull; <strong class="text-white">Black:</strong> Ground. Modern boards use 24-pin (20-pin adapters exist).</p>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                            <button type="button" onclick="openLightbox('images/c1_modular_psu.png', 'Modular Power Supply Unit (PSU)', 'Modular PSU showing labeled detachable sockets for motherboard, CPU, PCIe GPU, and SATA cables to reduce case clutter.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                                <img src="images/c1_modular_psu.png" alt="Modular power supply unit with labeled detachable cable ports" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                            </button>
+                            <div class="p-3.5 space-y-1">
+                                <div class="font-bold text-emerald-300">Modular vs. Redundant PSUs</div>
+                                <p><strong class="text-white">Modular:</strong> Detachable cables improve airflow. <strong class="text-white">Redundant:</strong> Dual hot-swappable PSUs keep servers running if one fails.</p>
+                            </div>
+                        </div>
+                        <div class="sm:col-span-2 p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime">Wattage Rating, 80 PLUS &amp; UK 230V Mains Safety</div>
+                            <p class="leading-relaxed"><strong class="text-white">Power Formula:</strong> Watts = Voltage &times; Current (<code class="text-sky-300">W = V &times; I</code>). Standard office desktops use <strong class="text-white">400W–500W</strong> PSUs, and <strong class="text-white">80 PLUS</strong> certifies high efficiency (less wasted heat).</p>
+                            <p class="leading-relaxed text-amber-200"><strong class="text-amber-300">UK Mains Warning:</strong> Modern PSUs auto-switch between 115V and 230V, but older PSUs have a red manual switch. Never plug a PSU set to <strong class="text-white">115V</strong> into a UK <strong class="text-white">230V</strong> wall socket.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11.3.2 Cooling Systems -->
+            <div id="lo11-3-cooling" class="space-y-4 scroll-mt-24 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-sky-400/15 text-sky-400 font-mono border border-sky-400/30">Cooling</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Heat Sinks, Thermal Paste, Case Fans &amp; Liquid Cooling</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 1. Heat Sink -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/cpu_heatsink.jpg', 'Heat Sink &amp; Copper Heatpipes', 'Copper heatpipes and aluminium cooling fins increase surface area to draw heat away from the CPU.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/cpu_heatsink.jpg" alt="Copper heatpipe and cooling fins assembly" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs flex-1">
+                            <div class="font-bold text-amber-300 text-sm">Heat Sinks</div>
+                            <p class="text-slate-300 leading-relaxed">Copper or aluminium blocks with fins that increase surface area to shed processor heat quickly.</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Thermal Paste -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/thermal_paste.jpg', 'Thermal Paste Syringe &amp; Applicator', 'Modern thermal compound syringe and spreader used to fill microscopic air gaps between a CPU and its heat sink.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/thermal_paste.jpg" alt="Modern thermal paste syringe and spreader" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs flex-1">
+                            <div class="font-bold text-amber-300 text-sm">Thermal Paste &amp; Pads</div>
+                            <p class="text-slate-300 leading-relaxed">Fills tiny air gaps between the CPU chip and heat sink so heat transfers smoothly without hotspots.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Case Fans -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/case_fan.jpg', '120mm PC Case Cooling Fan', 'Chassis cooling fan used to pull cool air into the case and push hot air out through exhaust vents.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/case_fan.jpg" alt="120mm desktop computer case cooling fan" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs flex-1">
+                            <div class="font-bold text-sky-300 text-sm">Case &amp; PSU Fans</div>
+                            <p class="text-slate-300 leading-relaxed">Drive airflow across components and out exhaust vents. Clean dust regularly with a <strong class="text-white">soft brush or PC-approved vacuum</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Liquid Cooling -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/liquid_cooling.jpg', 'Liquid Cooling Water Block &amp; Tubing', 'Copper CPU water block, flow indicator, and coolant pipes inside a liquid-cooled workstation.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/liquid_cooling.jpg" alt="Liquid cooling water block and copper tubing inside a PC" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs flex-1">
+                            <div class="font-bold text-netcom-lime text-sm">Liquid Cooling Systems</div>
+                            <p class="text-slate-300 leading-relaxed">Quieter cooling for gaming and workstation PCs using a <strong class="text-white">water block, pump, tubing, radiator &amp; fans</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exploded CPU Fan, Heat Sink & Socket Stack -->
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden grid grid-cols-1 md:grid-cols-3 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_cpu_heatsink_exploded.png', 'How the CPU Fan, Heat Sink, CPU &amp; Socket Stack', 'Exploded diagram showing the CPU Fan mounted on top of the Heat Sink, resting on thermal paste over the CPU inside its motherboard socket.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_cpu_heatsink_exploded.png" alt="Exploded diagram of CPU fan, heat sink, CPU, and CPU socket" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="md:col-span-2 p-4 space-y-1.5 text-xs text-slate-300">
+                        <div class="font-bold text-white text-sm">How They Stack Together</div>
+                        <p class="leading-relaxed">The <strong class="text-white">CPU</strong> locks into the motherboard socket, a thin layer of <strong class="text-amber-300">thermal paste</strong> sits on top, the <strong class="text-white">heat sink</strong> absorbs that heat into metal fins, and the <strong class="text-sky-300">CPU fan</strong> blows the warm air away.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 11.4: Storage Devices                                         -->
+        <!-- ===================================================================== -->
+        <section id="lo-11-4" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-8 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">11.4</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Learning Outcome 11.4</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Mass Storage Devices &amp; RAID</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Slides 55–63</span>
+            </div>
+
+            <!-- 11.4.1 SSD vs HDD -->
+            <div id="lo11-4-drives" class="space-y-4 scroll-mt-24">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-netcom-lime/15 text-netcom-lime font-mono border border-netcom-lime/30">Drives</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Non-Volatile Storage: SSD vs. HDD, Removable &amp; Optical</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Visual Spec Card: HDD Photo -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/hdd_platters.jpg', '3.5-Inch Hard Disk Drive (HDD) Platters &amp; Read/Write Heads', 'Exposed mechanical HDD showing spinning magnetic platters, central spindle motor, and moving read/write actuator arms.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/hdd_platters.jpg" alt="Open hard disk drive showing spinning magnetic platters and read/write heads" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">Hard Disk Drive (HDD)</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">Magnetic</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li>Stores data magnetically on spinning metal or glass platters.</li>
+                                <li>Speed depends on <strong class="text-white">spindle speed (RPM)</strong>; moving parts can wear if dropped.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: Labeled HDD Internal Parts -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_hdd_parts_labeled.png', 'Labeled Internal HDD Parts', 'Labeled hard disk drive showing the Actuator, Platters, Spindle, and Read/Write Heads.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_hdd_parts_labeled.png" alt="Labeled hard drive internal parts: actuator, platters, spindle, read/write heads" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="font-bold text-amber-300 text-sm">Inside an HDD (Labeled)</div>
+                            <p class="text-slate-300 leading-relaxed">The <strong class="text-white">spindle</strong> spins the <strong class="text-white">platters</strong> while the <strong class="text-white">actuator</strong> swings the <strong class="text-white">read/write heads</strong> across both sides.</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: 2.5" SATA SSD -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_sata_ssd.png', '2.5-Inch SATA Solid-State Drive (SSD)', '2.5-inch SATA SSD showing the 7-pin data and 15-pin power connectors; uses the AHCI protocol up to ~550–600 MB/s.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_sata_ssd.png" alt="2.5-inch SATA Solid-State Drive with SATA connectors" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">2.5" SATA SSD (AHCI)</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">500–600 MB/s</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li>Uses flash memory over the older SATA bus (capping around <strong class="text-white">550 MB/s</strong> real-world).</li>
+                                <li>Ideal for reviving older PCs or affordable bulk storage.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: NVMe M.2 SSD -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_m2_ssd_install.jpg', 'M.2 NVMe Solid-State Drive Installation', 'High-speed Samsung 970 EVO M.2 NVMe SSD being slotted directly into a motherboard PCIe M.2 slot with zero cables.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_m2_ssd_install.jpg" alt="Installing an M.2 NVMe SSD into a motherboard slot" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-sm">M.2 NVMe SSD (PCIe)</span>
+                                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">3,500+ MB/s</span>
+                            </div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside leading-relaxed">
+                                <li>Talks directly over <strong class="text-netcom-lime">PCIe lanes</strong> (<strong class="text-white">3,500–14,000 MB/s</strong>) with parallel queues.</li>
+                                <li><strong class="text-amber-300">M.2 is a shape, not a speed:</strong> M.2 sticks can be SATA or NVMe — check slot specs!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SATA vs NVMe Quick Comparison -->
+                <div class="p-4 rounded-xl bg-slate-950/80 border border-white/10 text-xs text-slate-300 leading-relaxed">
+                    <strong class="text-sky-300">Real-World Tip:</strong> Choose <strong class="text-white">NVMe</strong> for modern boot drives, heavy video editing, or gaming. Choose <strong class="text-white">SATA</strong> when upgrading older PCs without an NVMe M.2 slot or adding affordable bulk storage.
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Visual Spec Card: Removable Storage & Enclosures -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/removable_enclosure.jpg', 'External USB Drive Enclosure', 'Protective external drive enclosure housing an internal hard drive or SSD and connecting to any PC via USB without opening the case.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/removable_enclosure.jpg" alt="External USB hard drive enclosure" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="font-bold text-sky-300 text-sm">Drive Enclosures</div>
+                            <p class="text-slate-300 leading-relaxed">Wrap an internal HDD or SSD in a protective <strong class="text-white">USB or eSATA shell</strong> so you can move drives between PCs without opening the case.</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: USB Flash & SD Cards -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_flash_sd.jpg', 'USB Flash Drive &amp; High-Speed SD Card', 'Portable solid-state flash media: a USB thumb drive and a 64 GB SD memory card.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_flash_sd.jpg" alt="USB thumb drive and 64 GB SD memory card" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="font-bold text-netcom-lime text-sm">USB Flash Drives &amp; Memory Cards</div>
+                            <p class="text-slate-300 leading-relaxed">Compact solid-state flash drives (thumb/pen drives) and SD memory cards for quick portable transfers and cameras.</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Spec Card: Optical Drives -->
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/optical_drive.jpg', 'Internal 5.25-Inch Optical Drive', 'Internal desktop CD/DVD optical drive using a laser to read and write data onto optical discs.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/optical_drive.jpg" alt="Internal 5.25-inch optical CD/DVD drive" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-4 space-y-1.5 text-xs">
+                            <div class="font-bold text-purple-300 text-sm">Optical Drives</div>
+                            <p class="text-slate-300 leading-relaxed">Use a <strong class="text-white">laser</strong> to read/write CD, DVD, or Blu-ray discs in recordable, multisession, or rewritable formats (internal SATA or external USB).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11.4.2 RAID Levels (Expanded Teaching Section) -->
+            <div id="lo11-4-raid" class="space-y-6 scroll-mt-24 pt-4 border-t border-white/10">
+                <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+                    <span class="px-2.5 py-1 rounded text-xs font-extrabold bg-purple-400/15 text-purple-300 font-mono border border-purple-400/30">RAID</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Redundant Array of Independent Disks (RAID 0, 1, 5, 6 &amp; 10)</h3>
+                </div>
+
+                <!-- Teaching Overview + Critical "Not a Backup" Rule -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs text-slate-300">
+                    <div class="lg:col-span-2 p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2 leading-relaxed">
+                        <div class="font-bold text-white text-sm">Why Organisations Use RAID</div>
+                        <p>RAID combines multiple physical hard drives or SSDs so the operating system sees them as <strong class="text-netcom-lime">one logical volume</strong>. Depending on the RAID level, this boosts <strong class="text-white">read/write speed</strong>, provides <strong class="text-sky-300">fault tolerance</strong> (the system stays online if a drive dies), or both.</p>
+                        <p>Servers use <strong class="text-white">hot-swap drive bays</strong> so a technician can pull out a failed drive and slide in a fresh replacement without shutting the server down.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/40 space-y-1.5 leading-relaxed">
+                        <div class="font-bold text-amber-300 text-sm">Golden Rule: RAID Is Not a Backup!</div>
+                        <p class="text-amber-100">RAID protects against <strong class="text-white">hardware drive failure</strong> (uptime). If someone accidentally deletes a file, or ransomware encrypts the server, that change is immediately copied across the RAID array — you still need separate <strong class="text-white">3-2-1 backups</strong>.</p>
+                    </div>
+                </div>
+
+                <!-- Real-World Server Bay Photo Card -->
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden grid grid-cols-1 md:grid-cols-2 items-center">
+                    <button type="button" onclick="openLightbox('images/raid_array_server.jpg', 'Real-World Server Hot-Swap RAID Drive Array', 'Multi-bay server storage chassis showing individual hard drives mounted in pull-out hot-swap caddies connected to a shared RAID backplane.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/raid_array_server.jpg" alt="Server hot-swap RAID drive bay array with pull-out drive caddies" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-5 space-y-2 text-xs">
+                        <div class="font-bold text-white text-sm">Real-World Hot-Swap RAID Drive Bays</div>
+                        <p class="text-slate-300 leading-relaxed">In a server or NAS, multiple drives sit side-by-side in slide-out caddies. If a drive fails in RAID 1, 5, 6, or 10, a blinking amber LED identifies the faulty bay so you can hot-swap it live.</p>
+                    </div>
+                </div>
+
+                <!-- Expanded RAID Comparison Table -->
+                <div class="overflow-x-auto rounded-xl border border-white/10 bg-slate-900/70">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950 text-slate-300 border-b border-white/10 uppercase tracking-wider text-[10px]">
+                                <th class="p-3">RAID Level</th>
+                                <th class="p-3">Min. Disks</th>
+                                <th class="p-3">Usable Capacity</th>
+                                <th class="p-3">Fault Tolerance</th>
+                                <th class="p-3">Real-World Workplace Example</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-slate-300">
+                            <tr>
+                                <td class="p-3 font-bold text-amber-300 font-mono">RAID 0 (Stripe)</td>
+                                <td class="p-3 font-mono">2+</td>
+                                <td class="p-3 font-mono text-white">100% (All disks)</td>
+                                <td class="p-3 text-rose-300 font-semibold">None (0 disks)</td>
+                                <td class="p-3">Temporary 4K video-editing scratch disk where raw speed matters and files are backed up elsewhere.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-emerald-300 font-mono">RAID 1 (Mirror)</td>
+                                <td class="p-3 font-mono">2</td>
+                                <td class="p-3 font-mono text-white">50% (1 disk size)</td>
+                                <td class="p-3 text-emerald-300 font-semibold">1 disk failure</td>
+                                <td class="p-3">Small office server OS boot drive or 2-bay home/office NAS needing simple, reliable protection.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-sky-300 font-mono">RAID 5 (Parity)</td>
+                                <td class="p-3 font-mono">3+</td>
+                                <td class="p-3 font-mono text-white">N - 1 disks</td>
+                                <td class="p-3 text-emerald-300 font-semibold">1 disk failure</td>
+                                <td class="p-3">Departmental file server sharing documents across teams (good balance of cost, speed, and safety).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-sky-300 font-mono">RAID 6 (2x Parity)</td>
+                                <td class="p-3 font-mono">4+</td>
+                                <td class="p-3 font-mono text-white">N - 2 disks</td>
+                                <td class="p-3 text-netcom-lime font-semibold">2 simultaneous disks</td>
+                                <td class="p-3">Large CCTV archive or enterprise NAS with huge drives where rebuilding a failed disk takes many hours.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-purple-300 font-mono">RAID 10 (1+0)</td>
+                                <td class="p-3 font-mono">4+ (even)</td>
+                                <td class="p-3 font-mono text-white">50% (Half of disks)</td>
+                                <td class="p-3 text-netcom-lime font-semibold">1 disk per mirror</td>
+                                <td class="p-3">Busy e-commerce or SQL database server needing both very fast writes and fast recovery.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Visual RAID Topology Diagrams + Real-World Context Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_raid_0.png', 'RAID 0 — Striping (No Parity)', 'Data blocks split across disks for maximum speed, with zero fault tolerance if any drive fails.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-1.5 overflow-hidden">
+                            <img src="images/c1_raid_0.png" alt="RAID 0 striping diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        </button>
+                        <div class="p-3 space-y-1 text-xs">
+                            <div class="font-bold text-amber-300 font-mono">RAID 0 &bull; Striping</div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-white">Use Case:</strong> Video scratch / gaming cache. Fast, but 1 dead drive loses everything.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_raid_1.png', 'RAID 1 — Mirroring', 'Identical data written to two disks simultaneously so either drive can fail safely.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-1.5 overflow-hidden">
+                            <img src="images/c1_raid_1.png" alt="RAID 1 mirroring diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        </button>
+                        <div class="p-3 space-y-1 text-xs">
+                            <div class="font-bold text-emerald-300 font-mono">RAID 1 &bull; Mirroring</div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-white">Use Case:</strong> OS boot drives &amp; small NAS. Exact twin copy on 2 disks (50% usable space).</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_raid_5.png', 'RAID 5 — Striping + Distributed Parity', 'Data and parity blocks spread across 3+ disks; survives 1 drive failure.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-1.5 overflow-hidden">
+                            <img src="images/c1_raid_5.png" alt="RAID 5 distributed parity diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        </button>
+                        <div class="p-3 space-y-1 text-xs">
+                            <div class="font-bold text-sky-300 font-mono">RAID 5 &bull; Parity</div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-white">Use Case:</strong> Office file servers. Rebuilds a dead drive from parity spread across 3+ disks.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_raid_6.png', 'RAID 6 — Double Parity', 'Two sets of parity distributed across 4+ disks; survives 2 simultaneous drive failures.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-1.5 overflow-hidden">
+                            <img src="images/c1_raid_6.png" alt="RAID 6 double parity diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        </button>
+                        <div class="p-3 space-y-1 text-xs">
+                            <div class="font-bold text-sky-300 font-mono">RAID 6 &bull; 2x Parity</div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-white">Use Case:</strong> Large backups &amp; CCTV archives. Survives 2 drives failing during a long rebuild.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col sm:col-span-2 lg:col-span-1">
+                        <button type="button" onclick="openLightbox('images/c1_raid_10.png', 'RAID 10 — Stripe of Mirrors (1+0)', 'Combines RAID 1 mirrored pairs into a fast RAID 0 stripe across 4+ disks.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-1.5 overflow-hidden">
+                            <img src="images/c1_raid_10.png" alt="RAID 10 stripe of mirrors diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        </button>
+                        <div class="p-3 space-y-1 text-xs">
+                            <div class="font-bold text-purple-300 font-mono">RAID 10 &bull; 1 + 0</div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed"><strong class="text-white">Use Case:</strong> Busy SQL databases. Combines mirror safety with stripe speed (4+ disks).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 11.4.3: Full-Width Animated RAID Data-Flow Simulator          -->
+        <!-- ===================================================================== -->
+        <section id="lo-11-4-sim" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/25 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">LAB 11.4</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Interactive Teaching Simulator</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">RAID Data-Flow &amp; Failure Recovery Simulator</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Controller &harr; Physical Disks &harr; Logical Volume</span>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Each full-width model below mirrors the CompTIA RAID diagrams: a <strong class="text-netcom-lime">PCIe RAID Controller</strong> on the left, <strong class="text-white">Physical Disks</strong> in the middle, and the single <strong class="text-sky-300">Logical Volume</strong> seen by Windows on the right. Click <strong class="text-rose-300">Simulate Drive Failure</strong> to watch how the glowing data lines <strong class="text-amber-300">change direction</strong> to read from mirrors or rebuild missing blocks using parity.
+            </p>
+
+            <!-- Key RAID Terms & Video Walkthrough Intro -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="lg:col-span-2 p-4 sm:p-5 rounded-xl bg-slate-900/80 border border-sky-400/25 space-y-2.5 text-xs text-slate-300">
+                    <div class="font-bold text-sky-300 text-sm">Key RAID Terms to Know</div>
+                    <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+                        <li><strong class="text-netcom-lime">Striping:</strong> Splitting data into blocks and spreading them across multiple drives for faster read/write speed.</li>
+                        <li><strong class="text-emerald-300">Mirroring:</strong> Writing an exact twin copy of every block onto a second drive for instant redundancy.</li>
+                        <li><strong class="text-amber-300">Parity (XOR):</strong> Extra mathematical check data stored across drives so the controller can rebuild missing blocks if 1 drive dies.</li>
+                        <li><strong class="text-sky-300">Double Parity (P + Q):</strong> Two independent sets of parity data (used in RAID 6) allowing up to 2 simultaneous drive failures.</li>
+                        <li><strong class="text-white">Hot-Swap:</strong> Pulling out a failed drive and sliding in a fresh replacement without turning the server off.</li>
+                        <li><strong class="text-purple-300">Fault Tolerance:</strong> How many physical drives can fail at once without losing data or taking the volume offline.</li>
+                    </ul>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-xl bg-slate-900/85 border border-netcom-lime/30 flex flex-col justify-between space-y-3 text-xs">
+                    <div class="space-y-1.5">
+                        <div class="inline-block px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30 font-mono text-[10px] font-bold uppercase">Video Walkthrough</div>
+                        <div class="font-bold text-white text-sm">Raid Types Explained (SpaceRex)</div>
+                        <p class="text-slate-300 leading-relaxed">Watch this short walkthrough to see how striping, mirroring, and parity behave across real drives before testing each failure mode below.</p>
+                    </div>
+                    <a href="https://youtu.be/_FKil9_aTQI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-netcom-lime text-netcom-dark font-black text-xs hover:bg-netcom-lime-hover transition">
+                        Watch on YouTube &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <style>
+                @keyframes flowForward {
+                    from { stroke-dashoffset: 24; }
+                    to { stroke-dashoffset: 0; }
+                }
+                @keyframes flowReverse {
+                    from { stroke-dashoffset: 0; }
+                    to { stroke-dashoffset: 24; }
+                }
+                .raid-wire-fwd {
+                    stroke-dasharray: 8 4;
+                    animation: flowForward 0.8s linear infinite;
+                }
+                .raid-wire-rev {
+                    stroke-dasharray: 8 4;
+                    animation: flowReverse 0.7s linear infinite;
+                }
+            </style>
+
+            <!-- Stacked Full-Width RAID Simulator Rows (RAID 0 -> 1 -> 5 -> 6 -> 10) -->
+            <div id="raidSimContainer" class="space-y-6"></div>
+        </section>
+
+        <footer class="pt-6 pb-10 border-t border-white/10 text-center text-xs text-slate-500">
+            Netcom Training &bull; WMNICS82 Unit 2 &bull; CompTIA A+ Core 1 &bull; Lesson 11 Interactive Explainer
+        </footer>
+    </main>
+</div>
+
+<!-- Click-to-Zoom Hardware Lightbox Modal -->
+<div id="imgLightbox" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="relative max-w-4xl w-full bg-[#12092a] border border-netcom-lime/40 rounded-2xl overflow-hidden shadow-2xl">
+        <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-black/40">
+            <h3 id="lightboxTitle" class="text-sm sm:text-base font-bold text-white"></h3>
+            <button id="closeLightboxBtn" type="button" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-netcom-lime hover:text-black text-xs font-bold text-white transition" aria-label="Close Zoomed Image">Close (Esc)</button>
+        </div>
+        <div class="p-4 bg-slate-950 flex items-center justify-center max-h-[72vh] overflow-auto">
+            <img id="lightboxImg" src="" alt="" class="max-h-[66vh] w-auto rounded-lg object-contain">
+        </div>
+        <div class="px-5 py-3 border-t border-white/10 bg-black/40">
+            <p id="lightboxCaption" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mobile Drawer Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+    if (mobileMenuBtn && mobileDrawer) mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+    if (closeMobileDrawer && mobileDrawer) closeMobileDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => mobileDrawer && mobileDrawer.classList.add('hidden'));
+    });
+
+    // Active Sidebar Section Highlighting
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-lo-link');
+    if (sections.length && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    const active = document.querySelector(`.nav-lo-link[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        sections.forEach(s => observer.observe(s));
+    }
+
+    // Lightbox Zoom Controls
+    const lightbox = document.getElementById('imgLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+    window.openLightbox = function(src, title, caption) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+        if (lightboxTitle) lightboxTitle.textContent = title;
+        if (lightboxCaption) lightboxCaption.textContent = caption;
+        lightbox.classList.remove('hidden');
+    };
+
+    function closeLightbox() {
+        if (lightbox) lightbox.classList.add('hidden');
+    }
+
+    if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+    if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+    });
+
+
+
+    // =====================================================================
+    // COMPTIA-INSPIRED ANIMATED SVG RAID DATA-FLOW & FAILURE SIMULATOR
+    // =====================================================================
+    const RAID_MODELS = [
+        {
+            id: 'raid0',
+            name: 'RAID 0 — Striping (No Parity)',
+            badge: '2 Disks • Max Speed • 0 Fault Tolerance',
+            volumeLabel: '4 TB RAID 0 Volume',
+            failTarget: 1,
+            canRebuild: false,
+            normalCaption: 'Controller stripes blocks (data 1, 2, 3, 4) evenly forward across both physical disks at full speed.',
+            failCaption: 'ARRAY FAILED (DATA LOST): Disk 2 died. Without a mirror or parity, data 2 & data 4 are gone and the logical volume goes offline.',
+            rebuildCaption: '',
+            drives: [
+                { label: 'Disk 1', blocks: [{ t: 'data 1', k: 'data' }, { t: 'data 3', k: 'data' }, { t: 'data 5', k: 'data' }] },
+                { label: 'Disk 2', blocks: [{ t: 'data 2', k: 'data' }, { t: 'data 4', k: 'data' }, { t: 'data 6', k: 'data' }] }
+            ]
+        },
+        {
+            id: 'raid1',
+            name: 'RAID 1 — Mirroring',
+            badge: '2 Disks • Exact Twin Copy • 1-Drive Fault Tolerance',
+            volumeLabel: '2 TB RAID 1 Volume',
+            failTarget: 1,
+            canRebuild: true,
+            normalCaption: 'Controller writes identical data blocks (data 1-2, 3-4, 5-6) simultaneously to both physical disks.',
+            failCaption: 'DIRECTION REVERSED (MIRROR READ): Disk 2 failed! Glowing amber lines flow back from Disk 1 to the Controller so Windows stays online without interruption.',
+            rebuildCaption: 'HOT-SWAP REBUILD: Controller reads all blocks from Disk 1 and streams a fresh mirror clone back onto replacement Disk 2.',
+            drives: [
+                { label: 'Disk 1 (Primary)', blocks: [{ t: 'data 1-2', k: 'data' }, { t: 'data 3-4', k: 'data' }, { t: 'data 5-6', k: 'data' }] },
+                { label: 'Disk 2 (Mirror)', blocks: [{ t: 'data 1-2', k: 'mirror' }, { t: 'data 3-4', k: 'mirror' }, { t: 'data 5-6', k: 'mirror' }] }
+            ]
+        },
+        {
+            id: 'raid5',
+            name: 'RAID 5 — Striping with Distributed Parity',
+            badge: '3 Disks • Balanced Speed & Safety • 1-Drive Fault Tolerance',
+            volumeLabel: '4 TB RAID 5 Volume',
+            failTarget: 1,
+            canRebuild: true,
+            normalCaption: 'Controller stripes data and rotates XOR parity blocks (parity 1-2, 3-4, 5-6) forward across all 3 physical disks.',
+            failCaption: 'DIRECTION REVERSED (XOR PARITY RECONSTRUCTION): Disk 2 failed! Surviving Disk 1 and Disk 3 send data + parity back to the Controller to rebuild data 2 and data 5 live.',
+            rebuildCaption: 'HOT-SWAP REBUILD: Controller computes missing blocks from Disk 1 + Disk 3 parity and writes them onto replacement Disk 2.',
+            drives: [
+                { label: 'Disk 1', blocks: [{ t: 'data 1', k: 'data' }, { t: 'data 3', k: 'data' }, { t: 'parity 5-6', k: 'parity' }] },
+                { label: 'Disk 2', blocks: [{ t: 'data 2', k: 'data' }, { t: 'parity 3-4', k: 'parity' }, { t: 'data 5', k: 'data' }] },
+                { label: 'Disk 3', blocks: [{ t: 'parity 1-2', k: 'parity' }, { t: 'data 4', k: 'data' }, { t: 'data 6', k: 'data' }] }
+            ]
+        },
+        {
+            id: 'raid6',
+            name: 'RAID 6 — Striping with Double Parity',
+            badge: '4 Disks • Dual Parity (P + Q) • 2-Drive Fault Tolerance',
+            volumeLabel: '4 TB RAID 6 Volume',
+            failTarget: 1,
+            canRebuild: true,
+            normalCaption: 'Controller writes data plus two independent parity sets (P and Q) across all 4 physical disks.',
+            failCaption: 'DIRECTION REVERSED (DOUBLE PARITY): Disk 2 failed! Surviving disks stream data + P & Q parity back to the Controller — even a 2nd failure would not lose data.',
+            rebuildCaption: 'HOT-SWAP REBUILD: Controller reconstructs Disk 2 from surviving data and P/Q parity while keeping full protection.',
+            drives: [
+                { label: 'Disk 1', blocks: [{ t: 'data 1', k: 'data' }, { t: 'parity P', k: 'parity' }, { t: 'parity Q', k: 'parity' }] },
+                { label: 'Disk 2', blocks: [{ t: 'data 2', k: 'data' }, { t: 'data 4', k: 'data' }, { t: 'parity P', k: 'parity' }] },
+                { label: 'Disk 3', blocks: [{ t: 'parity P', k: 'parity' }, { t: 'data 3', k: 'data' }, { t: 'parity Q', k: 'parity' }] },
+                { label: 'Disk 4', blocks: [{ t: 'parity Q', k: 'parity' }, { t: 'data 5', k: 'data' }, { t: 'data 6', k: 'data' }] }
+            ]
+        },
+        {
+            id: 'raid10',
+            name: 'RAID 10 — Stripe of Mirrors (1 + 0)',
+            badge: '4 Disks • High Speed + Mirror Pairs • 1 Failure per Pair',
+            volumeLabel: '4 TB RAID 10 Volume',
+            failTarget: 1,
+            canRebuild: true,
+            normalCaption: 'Controller stripes data across two RAID 1 mirror pairs: Sub-Volume A (Disks 1 & 2) and Sub-Volume B (Disks 3 & 4).',
+            failCaption: 'DIRECTION REVERSED (PAIR A MIRROR): Disk 2 failed! Pair A reads all blocks back from Disk 1 while Pair B (Disks 3 & 4) keeps operating at full speed.',
+            rebuildCaption: 'HOT-SWAP REBUILD: Controller clones Disk 1 straight onto replacement Disk 2 while Pair B stays undisturbed.',
+            drives: [
+                { label: 'Disk 1 (Pair A)', blocks: [{ t: 'data 1', k: 'data' }, { t: 'data 3', k: 'data' }, { t: 'data 5', k: 'data' }] },
+                { label: 'Disk 2 (Pair A Mirror)', blocks: [{ t: 'data 1', k: 'mirror' }, { t: 'data 3', k: 'mirror' }, { t: 'data 5', k: 'mirror' }] },
+                { label: 'Disk 3 (Pair B)', blocks: [{ t: 'data 2', k: 'data' }, { t: 'data 4', k: 'data' }, { t: 'data 6', k: 'data' }] },
+                { label: 'Disk 4 (Pair B Mirror)', blocks: [{ t: 'data 2', k: 'mirror' }, { t: 'data 4', k: 'mirror' }, { t: 'data 6', k: 'mirror' }] }
+            ]
+        }
+    ];
+
+    const raidState = {};
+    RAID_MODELS.forEach(m => {
+        raidState[m.id] = { mode: 'normal' }; // 'normal' | 'failed' | 'rebuilding'
+    });
+
+    function buildWireSvg(drives, mode, failTarget, canRebuild) {
+        const n = drives.length;
+        const h = n * 68 + (n - 1) * 8;
+        const midY = h / 2;
+        const paths = drives.map((_, i) => {
+            const targetY = i * 76 + 34;
+            const isDead = (i === failTarget) && mode === 'failed';
+            const isRebuildingTarget = (i === failTarget) && mode === 'rebuilding';
+
+            let stroke = '#38bdf8';
+            let cls = 'raid-wire-fwd';
+            let label = 'WRITE ▸';
+            let labelColor = '#73f54a';
+
+            if (mode === 'normal') {
+                stroke = '#73f54a';
+                cls = 'raid-wire-fwd';
+                label = 'DATA ▸';
+            } else if (mode === 'failed') {
+                if (isDead) {
+                    stroke = '#f43f5e';
+                    cls = '';
+                    label = '✕ LINK DOWN';
+                    labelColor = '#fda4af';
+                } else if (!canRebuild) {
+                    stroke = '#f43f5e';
+                    cls = '';
+                    label = '✕ HALTED';
+                    labelColor = '#fda4af';
+                } else {
+                    stroke = '#f59e0b';
+                    cls = 'raid-wire-rev';
+                    label = '◂ RECOVER';
+                    labelColor = '#fcd34d';
+                }
+            } else if (mode === 'rebuilding') {
+                if (isRebuildingTarget) {
+                    stroke = '#34d399';
+                    cls = 'raid-wire-fwd';
+                    label = 'REBUILD ▸';
+                    labelColor = '#6ee7b7';
+                } else {
+                    stroke = '#38bdf8';
+                    cls = 'raid-wire-rev';
+                    label = '◂ SOURCE';
+                    labelColor = '#7dd3fc';
+                }
+            }
+
+            const d = `M 4 ${midY} C 55 ${midY}, 55 ${targetY}, 116 ${targetY}`;
+            const dashAttr = isDead || (!canRebuild && mode === 'failed') ? 'stroke-dasharray="4 4"' : '';
+            const textY = targetY < midY ? targetY - 6 : targetY + 13;
+            return `
+                <path d="${d}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" class="${cls}" ${dashAttr} opacity="${isDead ? '0.6' : '0.95'}" />
+                <text x="64" y="${textY}" fill="${labelColor}" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">${label}</text>
+            `;
+        }).join('');
+
+        return `<svg viewBox="0 0 120 ${h}" style="height:${h}px" class="w-full block" preserveAspectRatio="none">${paths}</svg>`;
+    }
+
+    function renderRaidSim() {
+        const root = document.getElementById('raidSimContainer');
+        if (!root) return;
+
+        root.innerHTML = RAID_MODELS.map(m => {
+            const st = raidState[m.id];
+            const isFailed = st.mode === 'failed';
+            const isRebuilding = st.mode === 'rebuilding';
+            const isLost = isFailed && !m.canRebuild;
+
+            let statusPill = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">&#10003; HEALTHY (NORMAL FLOW)</span>';
+            let caption = m.normalCaption;
+            let volBadge = '<span class="text-emerald-300 font-bold">ONLINE</span>';
+            let volBorder = 'border-emerald-400/40 bg-emerald-950/30';
+
+            if (isRebuilding) {
+                statusPill = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/40 animate-pulse">&#8635; HOT-SWAP REBUILDING</span>';
+                caption = m.rebuildCaption;
+                volBadge = '<span class="text-sky-300 font-bold">SYNCING</span>';
+                volBorder = 'border-sky-400/40 bg-sky-950/30';
+            } else if (isLost) {
+                statusPill = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/25 text-rose-300 border border-rose-400/50">&#10007; ARRAY FAILED (DATA LOST)</span>';
+                caption = m.failCaption;
+                volBadge = '<span class="text-rose-400 font-bold">OFFLINE</span>';
+                volBorder = 'border-rose-500/50 bg-rose-950/40';
+            } else if (isFailed) {
+                statusPill = '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">&#9888; DEGRADED (FLOW REVERSED)</span>';
+                caption = m.failCaption;
+                volBadge = '<span class="text-amber-300 font-bold">ONLINE (DEGRADED)</span>';
+                volBorder = 'border-amber-400/40 bg-amber-950/30';
+            }
+
+            const drivesHtml = m.drives.map((d, idx) => {
+                const isDead = isFailed && idx === m.failTarget;
+                const isNewTarget = isRebuilding && idx === m.failTarget;
+
+                const diskBorder = isDead
+                    ? 'border-rose-500/80 bg-rose-950/50'
+                    : isNewTarget
+                    ? 'border-emerald-400/80 bg-emerald-950/40'
+                    : isFailed && m.canRebuild
+                    ? 'border-amber-400/70 bg-slate-900'
+                    : 'border-white/15 bg-slate-900/90';
+
+                const ledColor = isDead ? 'bg-rose-500 shadow-[0_0_8px_#f43f5e]' : (isNewTarget ? 'bg-sky-400 animate-ping' : 'bg-emerald-400 shadow-[0_0_6px_#34d399]');
+
+                const blocksHtml = d.blocks.map(b => {
+                    if (isDead) {
+                        return `<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 font-mono text-[10px] line-through">${b.t}</span>`;
+                    }
+                    const bClass = b.k === 'parity'
+                        ? 'bg-amber-500/20 text-amber-300 border-amber-400/40'
+                        : b.k === 'mirror'
+                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
+                        : 'bg-sky-500/20 text-sky-300 border-sky-400/40';
+                    return `<span class="px-2 py-0.5 rounded border font-mono text-[10px] font-bold ${bClass}">${b.t}</span>`;
+                }).join('');
+
+                return `
+                    <div class="h-[68px] px-3.5 py-2 rounded-xl border flex items-center justify-between gap-3 transition ${diskBorder}">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <!-- Physical Disk Cylinder Icon -->
+                            <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                                <ellipse cx="18" cy="9" rx="13" ry="4.5" fill="${isDead ? '#4c0519' : '#334155'}" stroke="${isDead ? '#f43f5e' : '#94a3b8'}" stroke-width="1.5"/>
+                                <path d="M5 9v18c0 2.5 5.8 4.5 13 4.5s13-2 13-4.5V9" fill="${isDead ? '#4c0519' : '#1e293b'}" stroke="${isDead ? '#f43f5e' : '#94a3b8'}" stroke-width="1.5"/>
+                                <ellipse cx="18" cy="9" rx="5" ry="1.8" fill="${isDead ? '#f43f5e' : '#73f54a'}" opacity="0.75"/>
+                            </svg>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full ${ledColor}"></span>
+                                    <span class="font-bold text-white text-xs truncate">${d.label}</span>
+                                </div>
+                                <div class="text-[10px] font-mono ${isDead ? 'text-rose-300 font-bold' : isNewTarget ? 'text-emerald-300 font-bold' : 'text-slate-400'}">
+                                    ${isDead ? 'OFFLINE / FAILED' : isNewTarget ? 'NEW HOT-SWAP SYNCING' : 'SPINNING / HEALTHY'}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap justify-end gap-1">${blocksHtml}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const wireSvg = buildWireSvg(m.drives, st.mode, m.failTarget, m.canRebuild);
+
+            return `
+                <div class="w-full rounded-2xl bg-slate-950/85 border border-white/15 p-5 space-y-4">
+                    <!-- Header & Controls -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+                        <div class="space-y-0.5">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h3 class="text-base sm:text-lg font-extrabold text-white">${m.name}</h3>
+                                ${statusPill}
+                            </div>
+                            <div class="text-[11px] font-mono text-slate-400">${m.badge}</div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="setRaidMode('${m.id}', 'normal')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${st.mode === 'normal' ? 'bg-netcom-lime text-netcom-dark font-black' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}">
+                                &#9654; Normal Flow
+                            </button>
+                            <button type="button" onclick="setRaidMode('${m.id}', 'failed')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isFailed ? 'bg-rose-500 text-white font-black' : 'bg-rose-500/20 text-rose-200 border border-rose-400/40 hover:bg-rose-500/30'}">
+                                &#9889; Simulate Drive Failure
+                            </button>
+                            ${m.canRebuild ? `
+                                <button type="button" onclick="triggerRaidRebuild('${m.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${isRebuilding ? 'bg-emerald-500 text-black font-black' : 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/30'}">
+                                    &#8635; Hot-Swap &amp; Rebuild
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Horizontal CompTIA-Style Diagram: Server/Controller -> Glowing Wires -> Disks -> Logical Volume -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+                        <!-- 1. Server & PCIe RAID Controller (2 cols) -->
+                        <div class="lg:col-span-2 p-3 rounded-xl bg-slate-900/90 border border-sky-400/30 flex flex-col items-center text-center space-y-1.5">
+                            <svg class="w-16 h-14" viewBox="0 0 80 64" fill="none">
+                                <rect x="8" y="8" width="34" height="48" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+                                <line x1="14" y1="18" x2="36" y2="18" stroke="#475569" stroke-width="2"/>
+                                <line x1="14" y1="24" x2="36" y2="24" stroke="#475569" stroke-width="2"/>
+                                <circle cx="16" cy="48" r="2.5" fill="#73f54a"/>
+                                <!-- PCIe RAID Card sticking out -->
+                                <rect x="34" y="26" width="38" height="16" rx="2" fill="#166534" stroke="#73f54a" stroke-width="1.5"/>
+                                <rect x="44" y="30" width="12" height="8" rx="1" fill="#0f172a"/>
+                                <circle cx="66" cy="34" r="2" fill="#38bdf8"/>
+                            </svg>
+                            <div class="text-xs font-bold text-white">RAID Controller</div>
+                            <div class="text-[10px] font-mono text-netcom-lime">${isFailed && m.canRebuild ? 'XOR / Mirror Recovery' : isLost ? 'Array Halted' : 'Active Striping'}</div>
+                        </div>
+
+                    <!-- 2. Glowing Data-Flow Lines (2 cols on desktop, exact disk-stack height) -->
+                        <div class="hidden lg:flex lg:col-span-2 items-center">${wireSvg}</div>
+
+                        <!-- 3. Stacked Physical Disks (5 cols) -->
+                        <div class="lg:col-span-5 space-y-2">${drivesHtml}</div>
+
+                        <!-- 4. Logical OS Volume Cylinder (3 cols) -->
+                        <div class="lg:col-span-3 p-4 rounded-xl border ${volBorder} flex flex-col items-center text-center space-y-2">
+                            <svg class="w-14 h-12" viewBox="0 0 64 52" fill="none">
+                                <ellipse cx="32" cy="12" rx="22" ry="7" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+                                <path d="M10 12v26c0 3.9 9.8 7 22 7s22-3.1 22-7V12" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+                            </svg>
+                            <div class="text-xs font-bold text-white">${m.volumeLabel}</div>
+                            <div class="text-[11px] font-mono">Drive C: &bull; ${volBadge}</div>
+                        </div>
+                    </div>
+
+                    <!-- Simple Two-Part Explainer: How It Works + What Happens on Failure -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed">
+                        <div class="p-3.5 rounded-xl bg-slate-900/75 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime">How It Works Normally</div>
+                            <p class="text-slate-300">${m.normalCaption}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border space-y-1 ${isLost ? 'bg-rose-950/60 border-rose-500/50 text-rose-200' : isFailed ? 'bg-amber-500/10 border-amber-400/40 text-amber-100' : isRebuilding ? 'bg-sky-500/10 border-sky-400/40 text-sky-100' : 'bg-slate-900/75 border-white/10 text-slate-300'}">
+                            <div class="font-bold ${isLost ? 'text-rose-300' : isFailed ? 'text-amber-300' : isRebuilding ? 'text-sky-300' : 'text-white'}">${isRebuilding ? 'Rebuilding Replacement Drive' : 'What Happens on Drive Failure'}</div>
+                            <p>${isRebuilding ? m.rebuildCaption : m.failCaption}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    window.setRaidMode = function(id, mode) {
+        raidState[id].mode = mode;
+        renderRaidSim();
+    };
+
+    window.triggerRaidRebuild = function(id) {
+        raidState[id].mode = 'rebuilding';
+        renderRaidSim();
+    };
+
+    renderRaidSim();
+
+</script>
+</body>
+</html>
