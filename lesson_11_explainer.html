@@ -558,6 +558,51 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Top Tip: Legacy Internal Data Cables -->
+                <div class="rounded-xl bg-slate-900/85 border border-amber-400/35 p-4 sm:p-5 space-y-4">
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[10px] font-bold uppercase">Top Tip</span>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Legacy Internal Data Cables You May Still See</h4>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Before thin <strong class="text-netcom-lime">SATA</strong> cables took over, internal drives used wide flat <strong class="text-white">ribbon cables</strong>. Look for the <strong class="text-rose-300">red stripe</strong> along one edge &mdash; it always marks <strong class="text-white">Pin 1</strong> for correct alignment.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="rounded-lg bg-slate-950/90 border border-white/10 overflow-hidden flex flex-col">
+                            <button type="button" onclick="openLightbox('images/ide_pata_cable.jpg', 'IDE / PATA Ribbon Cables (80-Wire vs. 40-Wire)', '40-pin IDE (PATA) ribbon cables: 80-wire UDMA cable (left, blue motherboard plug) and older 40-wire cable (right).')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                                <img src="images/ide_pata_cable.jpg" alt="40-pin IDE PATA 80-wire and 40-wire ribbon cables" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                            </button>
+                            <div class="p-3 space-y-1 text-xs">
+                                <div class="font-bold text-white">IDE / PATA (40-Pin)</div>
+                                <p class="text-slate-300 leading-relaxed">Connected older hard drives and DVD drives. Uses a <strong class="text-white">40-pin</strong> plug (blue end = motherboard, black = Master, grey = Slave).</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg bg-slate-950/90 border border-white/10 overflow-hidden flex flex-col">
+                            <button type="button" onclick="openLightbox('images/floppy_ribbon_cable.jpg', 'Floppy Disk Drive (FDD) 34-Pin Ribbon Cable', '34-pin floppy ribbon cable showing the red Pin 1 stripe and the twist before the Drive A connector.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                                <img src="images/floppy_ribbon_cable.jpg" alt="34-pin floppy disk drive ribbon cable with wire twist" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                            </button>
+                            <div class="p-3 space-y-1 text-xs">
+                                <div class="font-bold text-white">Floppy Cable (34-Pin)</div>
+                                <p class="text-slate-300 leading-relaxed">Narrower <strong class="text-white">34-pin</strong> ribbon for floppy drives. Easily spotted by the small <strong class="text-amber-300">twist</strong> in the wires near the end.</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg bg-slate-950/90 border border-white/10 overflow-hidden flex flex-col">
+                            <button type="button" onclick="openLightbox('images/scsi_ribbon_cable.jpg', 'Internal SCSI Ribbon Cable (50-Pin)', '50-pin internal parallel SCSI ribbon cable used to daisy-chain older server hard drives and scanners.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                                <img src="images/scsi_ribbon_cable.jpg" alt="50-pin internal parallel SCSI ribbon cable" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                                <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                            </button>
+                            <div class="p-3 space-y-1 text-xs">
+                                <div class="font-bold text-white">Internal SCSI (50 / 68-Pin)</div>
+                                <p class="text-slate-300 leading-relaxed">Used in older servers to daisy-chain multiple drives on one ribbon (later replaced by <strong class="text-sky-300">SAS</strong> and SATA).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- History Bite: Harald Bluetooth -->
