@@ -725,6 +725,37 @@
                 <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">PSU Tester &bull; POST &bull; BSOD &bull; Disk Health</span>
             </div>
 
+            <!-- POST (Power-On Self-Test) Intro Explainer -->
+            <div class="rounded-xl bg-slate-900/85 border border-netcom-lime/30 p-5 space-y-4 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 font-mono text-[10px] font-bold uppercase">Startup Check</span>
+                        <h3 class="font-bold text-white text-sm sm:text-base">What Is POST (Power-On Self-Test) &amp; Why Does It Matter?</h3>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400">Power On &rarr; POST Roll-Call &rarr; Boot OS</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="p-3.5 rounded-lg bg-slate-950/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-netcom-lime">1. What POST Actually Is</div>
+                        <p class="text-slate-300 leading-relaxed">
+                            Every time you press the power button, the BIOS/UEFI runs a quick hardware roll-call called <strong class="text-white">POST</strong> before Windows loads. It checks the <strong class="text-sky-300">CPU &rarr; RAM &rarr; Graphics &rarr; Storage</strong> in order.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-lg bg-slate-950/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-sky-300">2. How POST Talks to You</div>
+                        <p class="text-slate-300 leading-relaxed">
+                            If the screen is still black, POST uses <strong class="text-white">beep codes</strong>, motherboard <strong class="text-amber-300">diagnostic LEDs</strong> (<code class="text-white">CPU / DRAM / VGA / BOOT</code>), or 2-digit hex codes to tell you which part failed.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-lg bg-slate-950/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-amber-300">3. Why Technicians Need It</div>
+                        <p class="text-slate-300 leading-relaxed">
+                            POST splits <strong class="text-white">hardware faults</strong> from <strong class="text-white">Windows faults</strong>. If a PC stops during POST, look at physical parts; if it gives one short pass beep and crashes later, look at the SSD or OS.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
                     <button type="button" onclick="openLightbox('images/c1_psu_tester.jpg', 'Digital Power Supply (PSU) Tester', 'Checks whether +3.3V, +5V, and +12V DC rails from the PSU are within safe limits before replacing the motherboard.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
