@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 12: Memory, CPUs, BIOS/UEFI, Hardware &amp; Network Troubleshooting | Netcom Training (WMNICS82)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        'netcom-dark': '#110826',
+                        'netcom-surface': '#1b0e36',
+                        'netcom-card': '#1f133b',
+                        'netcom-lime': '#73f54a',
+                        'netcom-lime-hover': '#5fe038',
+                        'netcom-lavender': '#d8b4fe',
+                        'sn-dark': '#141a21',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #110826; }
+        ::-webkit-scrollbar-thumb { background: #3b226b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #73f54a; }
+        .nav-link.active {
+            background: rgba(115, 245, 74, 0.14);
+            color: #73f54a;
+            border-left-color: #73f54a;
+        }
+        .glass-panel {
+            background: rgba(31, 19, 59, 0.72);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-netcom-dark text-slate-200 font-sans antialiased selection:bg-netcom-lime selection:text-netcom-dark min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-50 bg-[#0c061a]/95 backdrop-blur border-b border-netcom-lime/20 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-netcom-lime shadow-[0_0_8px_#73f54a]"></span>
+            <span class="font-extrabold text-sm tracking-wide text-white">NETCOM</span>
+            <span class="text-[11px] text-netcom-lime bg-netcom-lime/10 px-2 py-0.5 rounded border border-netcom-lime/30 font-bold">WMNICS82</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 w-72 bg-[#0f0721] p-5 border-r border-white/10 overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs">N</div>
+                    <span class="font-black text-white text-sm">Lesson 12 Menu</span>
+                </div>
+                <button id="closeMobileDrawer" class="text-slate-400 hover:text-white p-1" aria-label="Close Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-2 text-xs">
+                <a href="#lo-12-1" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">12.1 System Memory</a>
+                <a href="#lo-12-2" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">12.2 CPUs &amp; Sockets</a>
+                <a href="#lo-12-kb" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-sky-300">ITSM Knowledge Libraries</a>
+                <a href="#sn-lab-1" class="mobile-nav-link block p-2 rounded bg-netcom-lime/10 text-netcom-lime font-bold">Lab 1: RAM &amp; CPU Queue</a>
+                <a href="#lo-12-3" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">12.3 BIOS &amp; UEFI</a>
+                <a href="#lo-12-4" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">12.4 Power &amp; Disk Issues</a>
+                <a href="#lo-12-5" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">12.5 System &amp; Display Issues</a>
+                <a href="#sn-lab-2" class="mobile-nav-link block p-2 rounded bg-netcom-lime/10 text-netcom-lime font-bold">Lab 2: Boot, Power &amp; Display</a>
+                <a href="#lo-12-6" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">12.6 Network Types</a>
+                <a href="#lo-12-7" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-300 hover:text-netcom-lime">12.7 Network Hardware</a>
+                <a href="#sn-lab-3" class="mobile-nav-link block p-2 rounded bg-netcom-lime/10 text-netcom-lime font-bold">Lab 3: Networking Queue</a>
+                <a href="index.html" class="block p-2 rounded bg-white/5 text-netcom-lavender hover:text-white mt-4">&larr; Back to Lab Hub</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-[260px] min-w-[260px] bg-[#0f0721] border-r border-white/10 sticky top-0 h-screen overflow-y-auto shrink-0 z-40 transition-all duration-300">
+        <div class="p-4 border-b border-white/10 bg-gradient-to-b from-netcom-surface/50 to-transparent">
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs shadow-[0_0_8px_rgba(115,245,74,0.3)]">
+                    N
+                </div>
+                <div>
+                    <div class="text-xs font-black tracking-wide text-white leading-none">Netcom <span class="text-netcom-lime">Training</span></div>
+                    <div class="text-[10px] text-netcom-lime font-bold tracking-wider uppercase mt-0.5">WMNICS82 &bull; Unit 2</div>
+                </div>
+            </div>
+            <div class="text-[11px] text-netcom-lavender font-medium mt-2">Lesson 12 &bull; CompTIA A+ Core 1</div>
+        </div>
+
+        <nav class="flex-1 px-2.5 py-3 space-y-1" id="navLinks">
+            <div class="px-2 pb-2 text-[10px] font-extrabold tracking-wider text-netcom-lavender/50 uppercase">Learning Outcomes</div>
+
+            <a href="#lo-12-1" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">12.1</span>
+                    <span class="truncate font-bold">System Memory</span>
+                </div>
+            </a>
+
+            <a href="#lo-12-2" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">12.2</span>
+                    <span class="truncate font-bold">CPUs &amp; Sockets</span>
+                </div>
+            </a>
+
+            <a href="#lo-12-kb" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 shrink-0">ITSM</span>
+                    <span class="truncate font-bold">Knowledge Libraries</span>
+                </div>
+            </a>
+
+            <a href="#sn-lab-1" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-netcom-lime bg-netcom-lime/10 hover:bg-netcom-lime/20 transition border-l-2 border-netcom-lime/60 mb-2">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded bg-netcom-lime text-netcom-dark shrink-0">LAB 1</span>
+                    <span class="truncate font-bold">RAM &amp; CPU Tickets</span>
+                </div>
+            </a>
+
+            <a href="#lo-12-3" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">12.3</span>
+                    <span class="truncate font-bold">BIOS &amp; UEFI</span>
+                </div>
+            </a>
+
+            <a href="#lo-12-4" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">12.4</span>
+                    <span class="truncate font-bold">Power &amp; Disk Issues</span>
+                </div>
+            </a>
+
+            <a href="#lo-12-5" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">12.5</span>
+                    <span class="truncate font-bold">System &amp; Display</span>
+                </div>
+            </a>
+
+            <a href="#sn-lab-2" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-netcom-lime bg-netcom-lime/10 hover:bg-netcom-lime/20 transition border-l-2 border-netcom-lime/60 mb-2">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded bg-netcom-lime text-netcom-dark shrink-0">LAB 2</span>
+                    <span class="truncate font-bold">Boot, Power &amp; Display</span>
+                </div>
+            </a>
+
+            <a href="#lo-12-6" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">12.6</span>
+                    <span class="truncate font-bold">Network Types</span>
+                </div>
+            </a>
+
+            <a href="#lo-12-7" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">12.7</span>
+                    <span class="truncate font-bold">Network Hardware</span>
+                </div>
+            </a>
+
+            <a href="#sn-lab-3" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-netcom-lime bg-netcom-lime/10 hover:bg-netcom-lime/20 transition border-l-2 border-netcom-lime/60">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded bg-netcom-lime text-netcom-dark shrink-0">LAB 3</span>
+                    <span class="truncate font-bold">Networking Tickets</span>
+                </div>
+            </a>
+        </nav>
+
+        <div class="p-3 border-t border-white/10">
+            <a href="index.html" class="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 text-netcom-lavender hover:text-white text-xs font-semibold transition border border-white/5">
+                &larr; Back to Lab Hub
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Hero Banner -->
+        <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-netcom-surface via-[#24124a] to-[#110826] border border-netcom-lime/30 p-7 sm:p-10 shadow-2xl">
+            <div class="absolute -top-24 -right-24 w-72 h-72 bg-netcom-lime/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 space-y-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="px-3 py-1 rounded-full text-xs font-black bg-netcom-lime text-netcom-dark tracking-wide uppercase">Unit 2: Day 2</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-netcom-lavender border border-white/15 font-mono">CompTIA A+ Core 1 (220-1201)</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-400/30 font-mono">3 ServiceNow Checkpoints</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                    Lesson 12: <span class="text-netcom-lime">Memory, CPUs, BIOS/UEFI</span> &amp; Hardware/Network Triage
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+                    Master system RAM, CPU architectures and sockets, BIOS/UEFI firmware, power/disk/display faults, and local networking hardware &mdash; breaking up the day with three 5-incident ServiceNow triage queues.
+                </p>
+            </div>
+        </header>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 12.1: System Memory (RAM, Virtual Memory, Modules & ECC)      -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-1" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">12.1</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Memory Architecture</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">System RAM, Virtual Memory &amp; Modules</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">DIMM &bull; SODIMM &bull; Dual-Channel &bull; ECC</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                    <h3 class="text-sm font-bold text-netcom-lime">Volatile RAM vs. Storage</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        <strong class="text-white">System RAM</strong> is much faster than an SSD or HDD, but it is <strong class="text-amber-300">volatile</strong> &mdash; all data in RAM disappears as soon as the PC turns off.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                    <h3 class="text-sm font-bold text-sky-300">Virtual Memory (Page File)</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        When physical RAM fills up, Windows borrows space on the SSD or HDD as <strong class="text-white">virtual memory</strong>. Heavy paging slows the PC down &mdash; adding more RAM fixes it.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                    <h3 class="text-sm font-bold text-purple-300">ECC RAM (Servers)</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        <strong class="text-white">Error-Correcting Code (ECC)</strong> RAM detects and fixes single-bit memory errors automatically. Used in servers to prevent crashes; requires a matching CPU and motherboard.
+                    </p>
+                </div>
+            </div>
+
+            <!-- RAM Images: DIMM, SODIMM, Dual-Channel -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_ram_dimm.png', 'Desktop DIMM Memory Modules', 'Standard Dual Inline Memory Modules (DIMMs) used in desktop PCs. DDR4 uses 288 pins; DDR5 also uses 288 pins with a different key notch so they cannot be mixed.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_ram_dimm.png" alt="Desktop DDR SDRAM DIMM memory modules" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-white text-sm">DIMM (Desktops)</div>
+                        <p class="text-slate-300 leading-relaxed">Full-length sticks with a <strong class="text-netcom-lime">key notch</strong> so DDR4 and DDR5 modules cannot be forced into the wrong slot.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_ram_sodimm.png', 'Laptop SODIMM Memory Module', 'Small Outline DIMM (SODIMM) module used in laptops, mini PCs, and compact devices.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_ram_sodimm.png" alt="Compact SODIMM laptop RAM module" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-white text-sm">SODIMM (Laptops)</div>
+                        <p class="text-slate-300 leading-relaxed">About half the width of a desktop DIMM, built for laptops and Small Form Factor (SFF) systems.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_ram_dual_channel.png', 'Dual-Channel Memory Slot Pairing', 'Motherboard showing Channel A (A1/A2) and Channel B (B1/B2). Installing two matching sticks in matching-colour slots doubles bandwidth from 64-bit to 128-bit.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_ram_dual_channel.png" alt="Motherboard dual-channel DIMM slot pairing diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-white text-sm">Dual-Channel Pairing</div>
+                        <p class="text-slate-300 leading-relaxed">Fit matching sticks in the <strong class="text-sky-300">same-colour slots</strong> (e.g. A2 + B2) to double bandwidth from 64-bit to 128-bit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 12.2: CPUs, Architectures & Socket Types                      -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-2" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">12.2</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Processors &amp; Sockets</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">CPUs, Architectures (x86 / x64 / ARM) &amp; Sockets</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">LGA &bull; PGA &bull; ZIF &bull; Cores &amp; Cache</span>
+            </div>
+
+            <!-- 32-bit vs 64-bit + ARM -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <button type="button" onclick="openLightbox('images/c1_ram_32_64bit.png', '32-Bit (x86) vs. 64-Bit (x64) Data &amp; Address Pathways', 'Comparison showing how 64-bit CPUs handle wider data pathways and far more than the 4 GB RAM limit of 32-bit systems.')" class="lg:col-span-5 group relative block w-full aspect-video bg-[#f1f5f9] rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                    <img src="images/c1_ram_32_64bit.png" alt="Comparison of 32-bit x86 and 64-bit x64 CPU data and address pathways" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                    <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                </button>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-amber-300 text-sm">x86 (32-Bit)</div>
+                        <p class="text-slate-300 leading-relaxed">Older desktop standard capped at <strong class="text-white">4 GB RAM</strong>. Uses complex CISC instructions.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-netcom-lime text-sm">x64 (64-Bit)</div>
+                        <p class="text-slate-300 leading-relaxed">Modern PCs &amp; servers. Supports huge RAM sizes and runs both 32-bit and 64-bit apps.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-sky-300 text-sm">ARM (RISC)</div>
+                        <p class="text-slate-300 leading-relaxed">Low-power System-on-Chip (SoC) for phones, tablets, and Apple Silicon; usually soldered on.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CPU Sockets & Key Features -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_cpu_intel_lga.png', 'LGA (Land Grid Array) CPU Socket', 'Motherboard with an LGA socket where delicate spring pins sit on the motherboard and flat gold pads sit on the CPU.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_cpu_intel_lga.png" alt="Intel LGA CPU socket on motherboard" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-white text-sm">LGA (Land Grid Array)</div>
+                        <p class="text-slate-300 leading-relaxed">Pins sit inside the <strong class="text-sky-300">motherboard socket</strong> (used by Intel &amp; newer AMD AM5). Never touch socket pins!</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_cpu_amd_socket.png', 'PGA / ZIF (Zero Insertion Force) Socket', 'Motherboard socket with a ZIF lever that locks the CPU in place without pushing down hard.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_cpu_amd_socket.png" alt="AMD CPU socket with ZIF lever on motherboard" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-white text-sm">PGA &amp; ZIF Lever</div>
+                        <p class="text-slate-300 leading-relaxed">Older AMD AM4 uses <strong class="text-amber-300">PGA</strong> (pins on the CPU). A <strong class="text-white">ZIF lever</strong> drops the chip in with zero downward force.</p>
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2.5 text-xs flex flex-col justify-center">
+                    <div class="font-bold text-netcom-lime text-sm">CPU Performance &amp; Compatibility</div>
+                    <ul class="text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">Cores &amp; Threads:</strong> More cores handle more tasks at once; SMT/Hyper-Threading splits each core into 2 threads.</li>
+                        <li><strong class="text-white">L1 / L2 / L3 Cache:</strong> Ultra-fast memory built inside the CPU for frequent data.</li>
+                        <li><strong class="text-white">Virtualisation (VT-x / AMD-V):</strong> Hardware support for running virtual machines.</li>
+                        <li><strong class="text-amber-300">Compatibility Check:</strong> Socket, chipset, BIOS version, and cooler TDP must all match.</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <!-- Interactive 32-Bit vs 64-Bit Memory Address Counter -->
+            <div id="bitCounterWidget" class="rounded-2xl bg-slate-950/90 border border-sky-400/30 p-5 sm:p-6 space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono text-[10px] font-bold uppercase">Interactive Address Counter</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white">Why 32-Bit Stops at 4 GB &mdash; While 64-Bit Keeps Going</h3>
+                        </div>
+                        <p class="text-xs text-slate-300 max-w-3xl leading-relaxed">
+                            Each binary bit is either <strong class="text-white">0</strong> or <strong class="text-netcom-lime">1</strong> (2 choices). Every unique binary pattern acts as a street address on the CPU pointing to <strong class="text-sky-300">1 byte of physical RAM</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="bcPlayBtn" onclick="bcTogglePlay()" class="px-3 py-1.5 rounded-lg bg-netcom-lime text-netcom-dark font-black text-xs hover:bg-netcom-lime-hover transition">&#9654; Play</button>
+                        <button type="button" onclick="bcStep()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">+1 Byte</button>
+                        <button type="button" onclick="bcJump4GB()" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 hover:bg-amber-500/30 text-xs font-bold transition">Jump to 4 GB Limit</button>
+                        <button type="button" onclick="bcReset()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 text-xs font-bold transition">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Maths Summary Cards (Plain Text Only) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-amber-400/25 space-y-1">
+                        <div class="font-bold text-amber-300">32-Bit CPU Address Space</div>
+                        <p class="text-slate-300 leading-relaxed">
+                            <strong class="text-white">2^32 = 4,294,967,296</strong> unique binary patterns = <strong class="text-white">4,294,967,296 bytes</strong> (&asymp; 4.3 billion bytes = <strong class="text-amber-300">4 GB RAM max</strong>).
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-netcom-lime/25 space-y-1">
+                        <div class="font-bold text-netcom-lime">64-Bit CPU Address Space</div>
+                        <p class="text-slate-300 leading-relaxed">
+                            <strong class="text-white">2^64 = 18,446,744,073,709,551,616</strong> unique patterns (&asymp; 18.4 quintillion bytes = <strong class="text-netcom-lime">16 Exabytes theoretical max</strong>).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Stacked Live Counters -->
+                <div class="space-y-4">
+                    <!-- 32-Bit Counter -->
+                    <div id="bc32Card" class="p-4 rounded-xl bg-slate-900/90 border border-white/15 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30 font-mono font-bold">32-BIT ADDRESS</span>
+                                <span id="bc32Status" class="font-mono text-slate-300">CPU Pointer &rarr; RAM Byte #0</span>
+                            </div>
+                            <span id="bc32Note" class="text-[11px] font-mono text-slate-400">Range: 0 to 4,294,967,295</span>
+                        </div>
+                        <div id="bc32Bits" class="flex flex-wrap gap-1.5 font-mono text-[11px]"></div>
+                    </div>
+
+                    <!-- 64-Bit Counter -->
+                    <div id="bc64Card" class="p-4 rounded-xl bg-slate-900/90 border border-netcom-lime/25 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/30 font-mono font-bold">64-BIT ADDRESS</span>
+                                <span id="bc64Status" class="font-mono text-netcom-lime">CPU Pointer &rarr; RAM Byte #0</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-slate-400">32 extra bits on the left keep counting past 4 GB</span>
+                        </div>
+                        <div id="bc64Bits" class="flex flex-wrap gap-1.5 font-mono text-[10px] sm:text-[11px]"></div>
+                    </div>
+
+                    <!-- Single Info Bar Under Both Counters (Appears Once Play Is Clicked) -->
+                    <div id="bcTimeInfoBar" class="hidden p-4 rounded-xl bg-slate-900/95 border border-sky-400/30 space-y-3 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-slate-200 font-semibold">
+                                &#9201; <strong class="text-sky-300">Think About Scale:</strong> How long do you think it would take to reach the limit of unique addresses on each counter going at this rate (0.55 s per byte)?
+                            </span>
+                            <button type="button" onclick="bcToggleFact('bcTimeAnswer')" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/40 font-bold text-xs transition shrink-0">
+                                Reveal Answer
+                            </button>
+                        </div>
+                        <div id="bcTimeAnswer" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-white/10">
+                            <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-400/30 text-amber-100 leading-relaxed">
+                                <strong class="text-amber-300">32-Bit Limit (~75 Years):</strong> Counting all 4,294,967,296 addresses at this pace takes roughly <strong class="text-white">one full human lifetime</strong> &mdash; if you started on the day a baby was born, they would be a retired grandparent before it hit 4 GB!
+                            </div>
+                            <div class="p-3 rounded-lg bg-netcom-lime/10 border border-netcom-lime/30 text-slate-200 leading-relaxed">
+                                <strong class="text-netcom-lime">64-Bit Limit (~321.5 Billion Years):</strong> The entire Universe is only ~13.8 billion years old &mdash; so maxing out 64-bit at this speed would take <strong class="text-white">more than 23 times the age of the Universe</strong>!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- History Bite: Intel 80386 (i386) -->
+            <div class="rounded-xl bg-slate-900/85 border border-amber-400/30 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5">
+                <button type="button" onclick="openLightbox('images/intel_80386.jpg', 'Intel 80386 (i386) Processor Pins (October 1985)', 'Underside of an Intel 80386 PGA processor showing its gold pins. Released in October 1985, it was Intel&rsquo;s first 32-bit x86 CPU.')" class="group relative block w-36 sm:w-44 h-36 shrink-0 rounded-lg border border-white/10 bg-slate-950 p-1.5 overflow-hidden text-left">
+                    <img src="images/intel_80386.jpg" alt="Close-up of Intel 80386 PGA processor gold pins" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                    <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                </button>
+                <div class="flex-1 space-y-2 text-xs">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[10px] font-bold uppercase">History Bite &bull; October 1985</span>
+                        <h4 class="font-bold text-white text-sm sm:text-base">The Intel 80386 (i386) &mdash; The Chip That Launched Modern PCs</h4>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Before October 1985, PCs used 16-bit chips limited to 16 MB of RAM and one program at a time. Packed with <strong class="text-white">275,000 transistors</strong>, the <strong class="text-netcom-lime">Intel 80386 (i386)</strong> changed computing forever by introducing Intel&rsquo;s first <strong class="text-white">32-bit x86 architecture</strong> &mdash; jumping straight to a <strong class="text-amber-300">4 GB memory limit</strong>.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        It introduced <strong class="text-white">Protected Mode</strong> and <strong class="text-white">Virtual 8086 Mode</strong>, letting early Windows run multiple legacy DOS apps side by side in separate virtual boxes without crashing the whole PC. In September 1986, the <strong class="text-sky-300">Compaq Deskpro 386</strong> beat IBM to market as the first 386 PC &mdash; proving that PC standards were no longer controlled by IBM alone, and laying the foundation for modern Windows and Linux.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Trusted Platform Module (TPM) Hardware Security Chip -->
+            <div class="rounded-xl bg-slate-900/85 border border-sky-400/30 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5">
+                <button type="button" onclick="openLightbox('images/tpm_chip_motherboard.jpg', 'Physical Trusted Platform Module (TPM) Chip on Motherboard', 'Close-up of an Infineon TPM security chip soldered onto a motherboard. Modern CPUs also build this function directly inside the processor (fTPM / Intel PTT).')" class="group relative block w-36 sm:w-44 h-36 shrink-0 rounded-lg border border-white/10 bg-slate-950 p-1.5 overflow-hidden text-left">
+                    <img src="images/tpm_chip_motherboard.jpg" alt="Close-up of an Infineon Trusted Platform Module TPM chip on a motherboard" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                    <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                </button>
+                <div class="flex-1 space-y-2 text-xs">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono text-[10px] font-bold uppercase">CPU &amp; Hardware Security</span>
+                        <h4 class="font-bold text-white text-sm sm:text-base">Trusted Platform Module (TPM 2.0)</h4>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">
+                        A <strong class="text-netcom-lime">TPM</strong> is a dedicated hardware security processor &mdash; either a physical chip on the motherboard or built straight into modern CPUs (<strong class="text-white">Intel PTT / AMD fTPM</strong>). It acts like a tiny locked vault for encryption keys.
+                    </p>
+                    <ul class="space-y-1 text-slate-300 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">BitLocker &amp; Windows Hello:</strong> Stores disk encryption keys and PIN/fingerprint keys safely away from malware in system RAM.</li>
+                        <li><strong class="text-amber-300">Technician Tip:</strong> <strong class="text-white">TPM 2.0</strong> is required for Windows 11. If you swap a motherboard or CPU on an encrypted PC, keep the <strong class="text-netcom-lime">BitLocker recovery key</strong> handy!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- KNOWLEDGE LIBRARIES & PLANNING A FIX (After 12.2)                     -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-kb" class="scroll-mt-12 bg-netcom-card border border-sky-400/30 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-sky-400 text-netcom-dark font-mono">ITSM</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Planning &amp; Service Management</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Using Knowledge Libraries When Planning a Fix</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">ITIL Knowledge Management &bull; KB Articles</span>
+            </div>
+
+            <div class="rounded-xl bg-slate-900/85 border border-white/15 p-4 sm:p-5 flex flex-col md:flex-row items-center gap-5">
+                <button type="button" onclick="openLightbox('images/itil_knowledge_management.jpg', 'ITIL Knowledge Management in IT Service Management', 'Knowledge Management sits at the centre of IT Service Management: collecting lessons from every team and feeding proven fixes back into Service Operation and Continual Improvement.')" class="group relative block w-full md:w-80 lg:w-96 aspect-video shrink-0 rounded-lg border border-white/10 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                    <img src="images/itil_knowledge_management.jpg" alt="ITIL Knowledge Management diagram showing central knowledge hub feeding IT Service Management processes" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                    <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                </button>
+                <div class="flex-1 space-y-2.5 text-xs">
+                    <p class="text-slate-300 leading-relaxed">
+                        Before jumping straight into a repair, experienced IT technicians check their team&rsquo;s <strong class="text-netcom-lime">Knowledge Library (Knowledge Base)</strong>. In <strong class="text-white">IT Service Management (ITSM)</strong>, Knowledge Management connects every part of the organisation so proven fixes are shared instead of reinvented.
+                    </p>
+                    <ul class="space-y-1.5 text-slate-300 list-disc list-inside leading-relaxed">
+                        <li><strong class="text-white">Build a Safer Plan:</strong> Check tested steps, known hardware quirks, and rollback warnings before touching a live PC.</li>
+                        <li><strong class="text-sky-300">Save Time &amp; Avoid Guesswork:</strong> A 30-second search for a POST beep code or stop error often reveals the exact root cause.</li>
+                        <li><strong class="text-amber-300">Know When to Redirect:</strong> Knowledge articles clearly state when a fault is safe for 1st-line repair or must go to a specialist team.</li>
+                        <li><strong class="text-netcom-lime">Continual Improvement:</strong> Every ticket you solve adds new notes back into the library for the next technician.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Where to Search (Priority Order) & AI Policy Warning -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-netcom-lime/30 space-y-1.5">
+                    <div class="font-bold text-netcom-lime">1. Organisational Libraries</div>
+                    <p class="text-slate-300 leading-relaxed">Always check your company&rsquo;s own internal Knowledge Base first. It holds approved fixes tailored to your exact network, software, and hardware.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-sky-400/30 space-y-1.5">
+                    <div class="font-bold text-sky-300">2. Manufacturer Docs</div>
+                    <p class="text-slate-300 leading-relaxed">Check official vendor manuals, BIOS release notes, and support pages (Dell, Lenovo, HP, Intel, AMD) for exact beep codes and compatibility.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-purple-400/30 space-y-1.5">
+                    <div class="font-bold text-purple-300">3. Specialist Forums</div>
+                    <p class="text-slate-300 leading-relaxed">Search trusted IT communities where working technicians share real-world fixes for unusual errors and hardware quirks.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-amber-500/[0.08] border border-amber-400/40 space-y-1.5">
+                    <div class="font-bold text-amber-300">4. AI Tools (Use With Caution)</div>
+                    <p class="text-slate-200 leading-relaxed">Use AI only <em>after</em> exhausting internal and vendor research. AI can make mistakes and does not know your internal systems &mdash; always verify every step and follow your organisational AI policy.</p>
+                </div>
+            </div>
+
+            <!-- Community Forums & Spiceworks Individual Task -->
+            <div class="rounded-xl bg-slate-900/90 border border-netcom-lime/35 p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
+                <div class="space-y-1.5 max-w-3xl">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 font-mono text-[10px] font-bold uppercase">Community Forums &bull; Individual Task</span>
+                        <h3 class="font-bold text-white text-sm sm:text-base">Explore the Spiceworks IT Community</h3>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Many IT support professionals use <strong class="text-white">Spiceworks Community</strong> to research error codes, compare hardware, and learn from other technicians. <strong class="text-netcom-lime">Your Task:</strong> Create a free Spiceworks Community account, browse a category of your choice, and find <strong class="text-white">one interesting post</strong> ready to share with the group.
+                    </p>
+                </div>
+                <a href="https://community.spiceworks.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg bg-netcom-lime text-netcom-dark font-black text-xs hover:bg-netcom-lime-hover transition shrink-0">
+                    Open Spiceworks Community &rarr;
+                </a>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SERVICENOW CHECKPOINT: CHECKPOINT 1                                        -->
+        <!-- ===================================================================== -->
+        <section id="sn-lab-1" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/30 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">CHECKPOINT 1</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">ServiceNow 1st-Line Queue</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Queue: RAM &amp; CPU Triage (5 Incidents)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Review caller details, inspect all 7 Live Diagnostics tabs, set Domain, Priority (P1&ndash;P5), and choose Resolve or Redirect.</p>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">5 Incidents &bull; 3 Resolve &bull; 2 Redirect</span>
+            </div>
+
+            <div id="sn-lab-1-console" class="rounded-2xl border-2 border-slate-700 bg-sn-dark shadow-2xl overflow-hidden font-sans">
+                <!-- ServiceNow Banner -->
+                <div class="bg-[#1b2430] border-b border-slate-700 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">1st-Line Triage</span>
+                        <span class="text-[11px] font-mono text-slate-300">CHECKPOINT 1</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="sn-lab-1-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 5 Triaged</span>
+                        <button type="button" onclick="snResetQueue('sn-lab-1')" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
+                        <button type="button" onclick="snValidateQueue('sn-lab-1')" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:bg-netcom-lime-hover transition shadow-[0_0_10px_rgba(115,245,74,0.3)]">Validate &amp; Score</button>
+                    </div>
+                </div>
+
+                <!-- Queue Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#111827] text-slate-400 font-mono uppercase text-[10px] border-b border-slate-700">
+                            <tr>
+                                <th class="px-4 py-2.5">Number</th>
+                                <th class="px-4 py-2.5">Short Description</th>
+                                <th class="px-4 py-2.5">Caller &amp; Channel</th>
+                                <th class="px-4 py-2.5">Domain</th>
+                                <th class="px-4 py-2.5">Priority</th>
+                                <th class="px-4 py-2.5">Routing</th>
+                                <th class="px-4 py-2.5">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sn-lab-1-tbody" class="divide-y divide-slate-800 text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Result Box -->
+                <div id="sn-lab-1-validation" class="hidden p-4 border-t border-slate-700 text-xs leading-relaxed"></div>
+
+                <!-- Active Record Container -->
+                <div id="sn-lab-1-detail" class="p-5 bg-sn-dark border-t border-slate-700 space-y-5"></div>
+            </div>
+        </section>
+    
+        <!-- ===================================================================== -->
+        <!-- SECTION 12.3: BIOS and UEFI                                           -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-3" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">12.3</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">System Firmware</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">BIOS, UEFI, Boot Options &amp; Security</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">POST &bull; Boot Order &bull; Secure Boot &bull; TPM</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_bios_legacy.jpg', 'Legacy BIOS Setup Screen', 'Text-based Legacy BIOS menu navigated only with keyboard arrow keys. Limited to MBR disks (up to 2 TB) and 16-bit startup mode.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_bios_legacy.jpg" alt="Legacy text-based BIOS setup utility screen" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-amber-300 text-sm">Legacy BIOS</div>
+                        <p class="text-slate-300 leading-relaxed">Keyboard-only text menu. Uses <strong class="text-white">MBR</strong> partitions (2 TB max per disk) and lacks modern Secure Boot protection.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_uefi_ez_mode.jpg', 'Modern UEFI Firmware Utility (EZ Mode)', 'Graphical UEFI setup supporting mouse control, GPT disks over 2 TB, fan curves, and Secure Boot.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_uefi_ez_mode.jpg" alt="Modern graphical UEFI EZ Mode setup screen" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-netcom-lime text-sm">UEFI (Modern Replacement)</div>
+                        <p class="text-slate-300 leading-relaxed">Graphical mouse-friendly interface. Supports <strong class="text-white">GPT</strong> drives over 2 TB, faster booting, and <strong class="text-sky-300">Secure Boot</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boot Order, USB Permissions, Security & TPM -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_bios_boot_order.jpg', 'Boot Sequence / Boot Order', 'Controls which drive (SSD, USB, or Network PXE) the firmware checks first for an operating system.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_bios_boot_order.jpg" alt="BIOS boot sequence priority order screen" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">Boot Order:</strong> Sets whether the PC tries USB, DVD, or the internal SSD first.</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_uefi_usb_perms.jpg', 'UEFI USB &amp; Port Permissions', 'Admins can disable front or rear USB ports in UEFI to stop unauthorised USB sticks or data theft.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_uefi_usb_perms.jpg" alt="UEFI USB port permissions screen" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">USB Permissions:</strong> Lock down USB ports in firmware to block unknown flash drives.</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_bios_security.jpg', 'BIOS Passwords &amp; Secure Boot', 'Supervisor passwords stop users changing BIOS settings; Secure Boot blocks unsigned bootloaders and rootkits.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_bios_security.jpg" alt="BIOS system security and password settings" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">Secure Boot &amp; Passwords:</strong> Blocks unsigned malware at startup and locks firmware menus.</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_bios_tpm.png', 'Trusted Platform Module (TPM)', 'Dedicated hardware security chip storing cryptographic keys for BitLocker drive encryption and Windows 11.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_bios_tpm.png" alt="BIOS Trusted Platform Module TPM configuration" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">TPM 2.0:</strong> Hardware security chip used by BitLocker encryption and Windows 11.</div>
+                </div>
+            </div>
+
+            <!-- Interactive Lenovo ThinkCentre Graphical BIOS Simulator -->
+            <div class="rounded-2xl bg-slate-900/90 border border-sky-400/35 overflow-hidden">
+                <div class="px-5 py-3.5 bg-slate-950/90 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono text-[10px] font-bold uppercase">Hands-On Simulator</span>
+                            <h3 class="text-sm sm:text-base font-bold text-white">Lenovo ThinkCentre UEFI / BIOS Graphical Simulator</h3>
+                        </div>
+                        <p class="text-xs text-slate-300">Explore real firmware menus (Main, Devices, Security, Boot Order, and Exit) directly inside the page.</p>
+                    </div>
+                    <a href="https://download.lenovo.com/bsco/index.html#/graphicalsimulator/ThinkCentre%20X%20Tower%20(13K4,13LD,13LE,13LF,13ME,13MF)" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/40 text-xs font-bold transition">
+                        Open Fullscreen in New Tab &rarr;
+                    </a>
+                </div>
+                <div class="w-full h-[640px] bg-black">
+                    <iframe
+                        src="https://download.lenovo.com/bsco/index.html#/graphicalsimulator/ThinkCentre%20X%20Tower%20(13K4,13LD,13LE,13LF,13ME,13MF)"
+                        title="Lenovo ThinkCentre Graphical BIOS Simulator"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 12.4: Power and Disk Issues                                   -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-4" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">12.4</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Hardware Diagnostics</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Troubleshooting Power, POST &amp; Disk Issues</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">PSU Tester &bull; POST &bull; BSOD &bull; Disk Health</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_psu_tester.jpg', 'Digital Power Supply (PSU) Tester', 'Checks whether +3.3V, +5V, and +12V DC rails from the PSU are within safe limits before replacing the motherboard.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_psu_tester.jpg" alt="Technician testing PC power supply with digital PSU tester" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3.5 space-y-1 text-xs">
+                        <div class="font-bold text-rose-300">No Power / Random Shutdowns</div>
+                        <p class="text-slate-300 leading-relaxed">Check wall socket, PSU rear rocker switch, and test <strong class="text-white">+3.3V / +5V / +12V</strong> rails with a PSU tester.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_win_bsod.png', 'Windows Stop Error (BSOD)', 'Blue Screen of Death caused by faulty drivers, failing RAM, overheating, or disk corruption.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_win_bsod.png" alt="Windows 10 Blue Screen of Death stop error" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3.5 space-y-1 text-xs">
+                        <div class="font-bold text-sky-300">POST Beeps &amp; BSOD Crashes</div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">POST beep codes</strong> point to RAM/GPU faults before video loads. <strong class="text-white">BSOD stop codes</strong> help trace bad drivers or RAM.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/win11_disk_management.jpg', 'Windows 11 Disk Management (diskmgmt.msc)', 'Shows healthy partitions alongside Disk 2 flagged as At Risk / Unallocated &mdash; helping spot failing or uninitialised drives.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-1 overflow-hidden text-left">
+                        <img src="images/win11_disk_management.jpg" alt="Windows 11 Disk Management showing healthy drives and an At Risk disk" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3.5 space-y-1 text-xs">
+                        <div class="font-bold text-amber-300">Slow or Failing Disk Issues</div>
+                        <p class="text-slate-300 leading-relaxed">Clicking noises, slow file loading, or <strong class="text-white">At Risk</strong> warnings in Disk Management mean back up data immediately and replace the disk.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/modern_raid_manager_gui.jpg', 'Modern Storage Manager RAID GUI', 'Web-based RAID Manager showing Storage Pool 1 (RAID 5) Degraded with Drive 2 Failed/Offline and Drive 4 rebuilding from Hot Spare.')" class="group relative block w-full aspect-video bg-slate-950 p-1 overflow-hidden text-left">
+                        <img src="images/modern_raid_manager_gui.jpg" alt="Modern Storage Manager RAID 5 GUI showing degraded drive and rebuild progress" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3.5 space-y-1 text-xs">
+                        <div class="font-bold text-netcom-lime">RAID &amp; Boot Sector Faults</div>
+                        <p class="text-slate-300 leading-relaxed">Check for unplugged USB sticks causing <code class="text-white">No Bootable Device</code>, or swap degraded RAID disks to rebuild.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CompTIA 6-Step Troubleshooting Applied to Section 12.4 Issues -->
+            <div class="rounded-xl bg-slate-900/85 border border-sky-400/25 p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div>
+                        <div class="font-bold text-sky-300 text-sm sm:text-base">CompTIA Troubleshooting Steps in Action (Power, POST &amp; Disk)</div>
+                        <p class="text-xs text-slate-300">How a technician follows the 6 CompTIA steps for each hardware issue above:</p>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400">Identify &rarr; Theory &rarr; Test &rarr; Plan &amp; Fix &rarr; Verify &rarr; Document</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10 text-slate-400 font-mono text-[10px] uppercase">
+                                <th class="py-2 pr-3">Issue Type</th>
+                                <th class="py-2 px-3">1. Identify &amp; 2. Theory</th>
+                                <th class="py-2 px-3">3. Test &amp; 4. Plan / Fix</th>
+                                <th class="py-2 pl-3">5. Verify &amp; 6. Document</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-slate-300">
+                            <tr>
+                                <td class="py-2.5 pr-3 font-bold text-rose-300 whitespace-nowrap">No Power / Shutdowns</td>
+                                <td class="py-2.5 px-3">Ask if mains or breaker tripped; suspect wall socket, cable, or PSU.</td>
+                                <td class="py-2.5 px-3">Test outlet &amp; swap kettle lead; check PSU rails with a PSU tester; replace faulty PSU.</td>
+                                <td class="py-2.5 pl-3">Confirm stable boot under load; log PSU test &amp; serial in ticket.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 pr-3 font-bold text-sky-300 whitespace-nowrap">POST Beeps &amp; BSOD</td>
+                                <td class="py-2.5 px-3">Count beep codes or note BSOD stop code; suspect loose RAM or bad driver.</td>
+                                <td class="py-2.5 px-3">Reseat RAM DIMMs or boot Safe Mode to roll back the recent driver update.</td>
+                                <td class="py-2.5 pl-3">Confirm single short POST beep &amp; clean Windows boot; update KB.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 pr-3 font-bold text-amber-300 whitespace-nowrap">Slow / Failing Disk</td>
+                                <td class="py-2.5 px-3">Listen for clicks &amp; check slow load times; suspect failing HDD/SSD.</td>
+                                <td class="py-2.5 px-3"><strong class="text-white">Back up user data first!</strong> Run drive health check; clone or replace bad disk.</td>
+                                <td class="py-2.5 pl-3">Verify OS speed &amp; files intact; record old drive disposal/RMA.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 pr-3 font-bold text-netcom-lime whitespace-nowrap">RAID &amp; Boot Faults</td>
+                                <td class="py-2.5 px-3">Read <code class="text-white">No Bootable Device</code> or RAID alert; check for new USB drives.</td>
+                                <td class="py-2.5 px-3">Unplug USB sticks, fix UEFI Boot Order, or hot-swap failed RAID drive to rebuild.</td>
+                                <td class="py-2.5 pl-3">Verify Windows boots &amp; RAID shows Healthy; document boot fix.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 12.5: System and Display Issues                               -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-5" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">12.5</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">System &amp; Video Faults</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Overheating, CMOS Clock &amp; Display Troubleshooting</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Thermal &bull; RTC/CMOS &bull; Input Source &bull; Backlight</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_cmos_battery.jpg', 'Motherboard CMOS / RTC Coin-Cell Battery (CR2032)', 'Powers the Real-Time Clock (RTC) and keeps BIOS settings when mains power is unplugged.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_cmos_battery.jpg" alt="Motherboard CR2032 CMOS RTC coin cell battery" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-amber-300 text-sm">Wrong Date / Time (CMOS)</div>
+                        <p class="text-slate-300 leading-relaxed">If the clock resets to 1970/2000 every reboot, replace the flat <strong class="text-white">CR2032 CMOS battery</strong> on the motherboard.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/modern_monitor_no_signal.jpg', 'Modern Display: HDMI 1 No Signal Warning', 'Widescreen monitor displaying HDMI 1: NO SIGNAL — Check video cable or switch Input Source.')" class="group relative block w-full aspect-video bg-slate-950 p-1 overflow-hidden text-left">
+                        <img src="images/modern_monitor_no_signal.jpg" alt="Modern widescreen monitor displaying HDMI 1 No Signal warning" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-sky-300 text-sm">No Video / Wrong Input</div>
+                        <p class="text-slate-300 leading-relaxed">Check power LED, cable seated in the <strong class="text-white">GPU (not motherboard)</strong>, and the monitor&rsquo;s <strong class="text-netcom-lime">Input Source</strong> button.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_display_calib.png', 'Display Colour &amp; Brightness Calibration', 'Adjust brightness, contrast, gamma, or inspect for a dim failing backlight and dead pixels.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_display_calib.png" alt="Windows Display Colour Calibration gamma screen" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1 text-xs">
+                        <div class="font-bold text-purple-300 text-sm">Dim Image &amp; Overheating</div>
+                        <p class="text-slate-300 leading-relaxed">A very faint image on screen usually means a <strong class="text-white">failing backlight</strong>. Loud fans or sudden throttling point to dust or dried thermal paste.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SERVICENOW CHECKPOINT: CHECKPOINT 2                                        -->
+        <!-- ===================================================================== -->
+        <section id="sn-lab-2" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/30 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">CHECKPOINT 2</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">ServiceNow 1st-Line Queue</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Queue: BIOS, Power, Disk &amp; Display (5 Incidents)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Use the 7 Live Diagnostics tabs to distinguish 1st-line fixes from Facilities or Warranty redirects.</p>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">5 Incidents &bull; 3 Resolve &bull; 2 Redirect</span>
+            </div>
+
+            <div id="sn-lab-2-console" class="rounded-2xl border-2 border-slate-700 bg-sn-dark shadow-2xl overflow-hidden font-sans">
+                <!-- ServiceNow Banner -->
+                <div class="bg-[#1b2430] border-b border-slate-700 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">1st-Line Triage</span>
+                        <span class="text-[11px] font-mono text-slate-300">CHECKPOINT 2</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="sn-lab-2-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 5 Triaged</span>
+                        <button type="button" onclick="snResetQueue('sn-lab-2')" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
+                        <button type="button" onclick="snValidateQueue('sn-lab-2')" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:bg-netcom-lime-hover transition shadow-[0_0_10px_rgba(115,245,74,0.3)]">Validate &amp; Score</button>
+                    </div>
+                </div>
+
+                <!-- Queue Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#111827] text-slate-400 font-mono uppercase text-[10px] border-b border-slate-700">
+                            <tr>
+                                <th class="px-4 py-2.5">Number</th>
+                                <th class="px-4 py-2.5">Short Description</th>
+                                <th class="px-4 py-2.5">Caller &amp; Channel</th>
+                                <th class="px-4 py-2.5">Domain</th>
+                                <th class="px-4 py-2.5">Priority</th>
+                                <th class="px-4 py-2.5">Routing</th>
+                                <th class="px-4 py-2.5">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sn-lab-2-tbody" class="divide-y divide-slate-800 text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Result Box -->
+                <div id="sn-lab-2-validation" class="hidden p-4 border-t border-slate-700 text-xs leading-relaxed"></div>
+
+                <!-- Active Record Container -->
+                <div id="sn-lab-2-detail" class="p-5 bg-sn-dark border-t border-slate-700 space-y-5"></div>
+            </div>
+        </section>
+    
+        <!-- ===================================================================== -->
+        <!-- SECTION 12.6: Network Types                                           -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-6" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">12.6</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Network Scope</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Network Types: LAN, WAN, SOHO &amp; Enterprise</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">LAN &bull; WAN &bull; SOHO &bull; Datacentre</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_soho_network.png', 'SOHO (Small Office / Home Office) Network Layout', 'A single all-in-one router/modem/switch/AP appliance connecting home or small office PCs, laptops, and printers to the ISP.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_soho_network.png" alt="SOHO small office home office network layout diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1.5 text-xs">
+                        <div class="font-bold text-netcom-lime text-sm">LAN vs. WAN &amp; SOHO</div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">LAN (Local Area Network):</strong> Devices in one building or room. <strong class="text-white">WAN (Wide Area Network):</strong> Links sites over the internet or ISP lines. <strong class="text-sky-300">SOHO</strong> uses one combined router/switch/Wi-Fi box.</p>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_enterprise_network.png', 'Enterprise Network &amp; Datacentre Architecture', 'Large networks separate each role into dedicated firewalls, core switches, access switches, servers, and wireless APs.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_enterprise_network.png" alt="Enterprise network component positioning diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-4 space-y-1.5 text-xs">
+                        <div class="font-bold text-sky-300 text-sm">Enterprise &amp; Datacentres</div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">Enterprise networks</strong> use separate dedicated devices (firewall, router, rack switches). <strong class="text-white">Datacentres</strong> house racks of servers with redundant power, cooling, and high-speed links.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 12.7: Network Hardware                                        -->
+        <!-- ===================================================================== -->
+        <section id="lo-12-7" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">12.7</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Wired Infrastructure</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">NICs, Patch Panels, Switches &amp; PoE</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">MAC / OUI &bull; 110 IDC &bull; Managed &bull; 802.3af/at</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-netcom-lime text-sm">NICs &amp; MAC Addresses</div>
+                    <p class="text-slate-300 leading-relaxed">A <strong class="text-white">Network Interface Card (NIC)</strong> has a unique 48-bit <strong class="text-white">MAC address</strong>. The first half is the <strong class="text-sky-300">OUI</strong> (manufacturer ID).</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-sky-300 text-sm">Unmanaged vs. Managed Switches</div>
+                    <p class="text-slate-300 leading-relaxed"><strong class="text-white">Unmanaged:</strong> Plug-and-play, no config. <strong class="text-white">Managed:</strong> Supports VLANs, port security, SNMP, and speed/duplex tuning.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-amber-300 text-sm">Power over Ethernet (PoE)</div>
+                    <p class="text-slate-300 leading-relaxed">Sends data + DC power over one Ethernet cable to IP phones, cameras, and APs: <strong class="text-white">802.3af</strong> (up to 15.4 W / 13 W) and <strong class="text-white">802.3at PoE+</strong> (up to 30 W / 25 W).</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_patch_110_idc.jpg', '110 Block IDC Rear of a Patch Panel', 'Solid-core wall cables punch down into colour-coded 110 IDC slots on the rear of the patch panel.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_patch_110_idc.jpg" alt="Patch panel rear 110 IDC punch-down block" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">Patch Panel (Rear):</strong> Wall cables terminate on <strong class="text-amber-300">110 IDC</strong> slots.</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_patch_panel_rack.jpg', 'Patch Panel Front Ports in Rack', 'Short RJ45 patch leads connect the front of the patch panel cleanly to the network switch.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/c1_patch_panel_rack.jpg" alt="Network rack with patch panels and patch cables" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">Patch Panel (Front):</strong> Tidy RJ45 sockets patched into the switch.</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/c1_switch_operation.png', 'How a Switch Learns MAC Addresses', 'A switch records each device MAC address against its port number so frames are forwarded only to the destination port.')" class="group relative block w-full aspect-video bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                        <img src="images/c1_switch_operation.png" alt="Diagram showing switch MAC address table forwarding" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">Switch MAC Table:</strong> Sends traffic only to the matching port, reducing collisions.</div>
+                </div>
+
+                <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                    <button type="button" onclick="openLightbox('images/managed_switch_rack.jpg', 'Rackmounted Cisco Catalyst Managed Switches', 'Enterprise managed switches mounted in a comms rack, supporting VLANs, PoE, port security, and link diagnostics.')" class="group relative block w-full aspect-video bg-slate-950 p-2 overflow-hidden text-left">
+                        <img src="images/managed_switch_rack.jpg" alt="Rackmounted Cisco Catalyst managed network switches with patch cables" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="p-3 text-xs text-slate-300"><strong class="text-white">Managed Switch:</strong> Supports VLANs, port security, and link diagnostics.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SERVICENOW CHECKPOINT: CHECKPOINT 3                                        -->
+        <!-- ===================================================================== -->
+        <section id="sn-lab-3" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/30 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono shadow-[0_0_10px_rgba(115,245,74,0.3)]">CHECKPOINT 3</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">ServiceNow 1st-Line Queue</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Queue: Network Types &amp; Hardware (5 Incidents)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Inspect live ipconfig, ping, NIC LEDs, and Switch/PoE tabs alongside hardware tools to triage 5 network incidents.</p>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">5 Incidents &bull; 3 Resolve &bull; 2 Redirect</span>
+            </div>
+
+            <div id="sn-lab-3-console" class="rounded-2xl border-2 border-slate-700 bg-sn-dark shadow-2xl overflow-hidden font-sans">
+                <!-- ServiceNow Banner -->
+                <div class="bg-[#1b2430] border-b border-slate-700 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">1st-Line Triage</span>
+                        <span class="text-[11px] font-mono text-slate-300">CHECKPOINT 3</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span id="sn-lab-3-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 5 Triaged</span>
+                        <button type="button" onclick="snResetQueue('sn-lab-3')" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
+                        <button type="button" onclick="snValidateQueue('sn-lab-3')" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:bg-netcom-lime-hover transition shadow-[0_0_10px_rgba(115,245,74,0.3)]">Validate &amp; Score</button>
+                    </div>
+                </div>
+
+                <!-- Queue Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#111827] text-slate-400 font-mono uppercase text-[10px] border-b border-slate-700">
+                            <tr>
+                                <th class="px-4 py-2.5">Number</th>
+                                <th class="px-4 py-2.5">Short Description</th>
+                                <th class="px-4 py-2.5">Caller &amp; Channel</th>
+                                <th class="px-4 py-2.5">Domain</th>
+                                <th class="px-4 py-2.5">Priority</th>
+                                <th class="px-4 py-2.5">Routing</th>
+                                <th class="px-4 py-2.5">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sn-lab-3-tbody" class="divide-y divide-slate-800 text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Result Box -->
+                <div id="sn-lab-3-validation" class="hidden p-4 border-t border-slate-700 text-xs leading-relaxed"></div>
+
+                <!-- Active Record Container -->
+                <div id="sn-lab-3-detail" class="p-5 bg-sn-dark border-t border-slate-700 space-y-5"></div>
+            </div>
+        </section>
+    
+    </main>
+
+    <!-- Click-to-Zoom Lightbox Modal -->
+    <div id="imgLightbox" class="fixed inset-0 z-[100] hidden bg-black/90 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" onclick="if(event.target===this) closeLightbox()">
+        <div class="relative max-w-5xl w-full bg-[#13092a] border border-netcom-lime/40 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-[#0d061e]">
+                <div>
+                    <div id="lightboxTitle" class="text-sm sm:text-base font-bold text-white"></div>
+                    <div id="lightboxCaption" class="text-xs text-slate-300 mt-0.5"></div>
+                </div>
+                <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-netcom-lime hover:text-netcom-dark text-white text-xs font-bold transition">Close (Esc)</button>
+            </div>
+            <div class="p-4 sm:p-6 bg-slate-950 flex items-center justify-center max-h-[80vh]">
+                <img id="lightboxImg" src="" alt="" class="max-h-[72vh] w-auto object-contain rounded-lg">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Drawer Controls
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+        if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+            if (closeMobileDrawer) closeMobileDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            mobileDrawer.addEventListener('click', (e) => { if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden'); });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            });
+        }
+
+        // Lightbox Controls
+        function openLightbox(src, title, caption) {
+            const modal = document.getElementById('imgLightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = title || '';
+            document.getElementById('lightboxCaption').textContent = caption || '';
+            modal.classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('imgLightbox').classList.add('hidden');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Sidebar Active Link Highlighting
+        const navLinks = document.querySelectorAll('.nav-lo-link');
+        const sections = document.querySelectorAll('main section[id]');
+        if (typeof IntersectionObserver !== 'undefined' && sections.length) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-20% 0px -65% 0px' });
+            sections.forEach(sec => observer.observe(sec));
+        }
+
+
+    // =====================================================================
+    // LESSON 12 SERVICENOW CONSOLE (LESSON 10 FORMAT + 7 UNIFIED TOOLS)
+    // =====================================================================
+    function buildL12Tools(overrides = {}, systemBoots = true) {
+        const offlineMsg = (toolLabel) => `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 font-mono text-[11px] text-rose-300">
+            <div>[${toolLabel} Unavailable] &mdash; Operating system did not start or system has no power.</div>
+        </div>`;
+
+        const defaults = {
+            devmgr: {
+                name: 'Device Manager',
+                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 font-mono text-[11px] text-slate-300">
+                    <div>Display adapters: NVIDIA / Intel Graphics &mdash; Working properly</div>
+                    <div>Network adapters: Intel Ethernet Connection I219-LM &mdash; Working properly</div>
+                    <div>Disk drives: Samsung NVMe SSD 512 GB &mdash; Working properly</div>
+                    <div>Processors: Intel Core i5 / AMD Ryzen 5 (64-bit) &mdash; Working properly</div>
+                </div>` : offlineMsg('Device Manager')
+            },
+            taskmgr: {
+                name: 'Task Manager',
+                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                    <div>Overall CPU: 14% (3.6 GHz) &bull; Temp: 52 C &bull; Memory: 41% (6.5 / 16 GB Dual-Channel)</div>
+                    <div>Disk 0 (NVMe SSD): Active Time 4% &bull; Page File Commit: Normal</div>
+                    <div>Ethernet: Send 0 Kbps / Receive 0 Kbps (Idle)</div>
+                </div>` : offlineMsg('Task Manager')
+            },
+            eventvwr: {
+                name: 'Event Viewer',
+                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                    <div>Event ID 4624: Workstation logon succeeded (Normal)</div>
+                    <div>Event ID 7036: Windows services running normally</div>
+                    <div>WHEA-Logger: 0 hardware memory or CPU errors recorded</div>
+                </div>` : offlineMsg('Event Viewer')
+            },
+            bios: {
+                name: 'BIOS / POST & CMOS',
+                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                    <div>POST Status: Single short beep (PASS) &bull; Secure Boot: Enabled &bull; TPM 2.0: Active</div>
+                    <div>Boot Order #1: Windows Boot Manager (NVMe SSD)</div>
+                    <div>CMOS / RTC Battery (VBAT): 3.04 V (Healthy) &bull; Clock: Accurate</div>
+                </div>`
+            },
+            disk: {
+                name: 'Disk & Drive Health',
+                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                    <div>Drive 0: NVMe SSD 512 GB &bull; Drive Health Status: 98% Healthy</div>
+                    <div>Reallocated Sectors: 0 &bull; Drive Temp: 36 C</div>
+                    <div>RAID Controller: Not applicable (Single OS volume)</div>
+                </div>`
+            },
+            powerdisp: {
+                name: 'Power & Display',
+                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                    <div>Wall Outlet: 230 V AC (Live) &bull; PSU Rails: +12V=12.02V, +5V=5.01V, +3.3V=3.31V (PASS)</div>
+                    <div>Display Output: GPU DisplayPort active &bull; Monitor Input: Matched</div>
+                    <div>Panel Condition: Backlight normal, no physical cracks</div>
+                </div>`
+            },
+            network: {
+                name: 'Network (ipconfig / Switch)',
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
+                    <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
+                    <div class="text-slate-400">Ethernet adapter Ethernet:</div>
+                    <div>&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)</div>
+                    <div>&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
+                    <div>&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
+                    <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                    <div>&nbsp;&nbsp;Packets: Sent = 4, Received = 4, Lost = 0 (Average = 11ms)</div>
+                    <div class="text-emerald-300">NIC Link LED: Solid Green (1 Gbps) &bull; Switch Port: Healthy</div>
+                </div>` : offlineMsg('Network CLI')
+            }
+        };
+
+        const merged = {};
+        Object.keys(defaults).forEach(k => {
+            merged[k] = overrides[k] ? overrides[k] : defaults[k];
+        });
+        return merged;
+    }
+
+    const SN_QUEUES = {
+        'sn-lab-1': [
+            {
+                id: 'INC-1201',
+                opened: '08:20',
+                channel: 'Phone Call',
+                department: 'Operations',
+                caller: 'Amina Patel',
+                callerRole: 'Operations Coordinator',
+                callerEmail: 'a.patel@netcom-demo.org.uk',
+                shortDesc: 'PC turns on with 3 long beeps and black screen',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Phone Call Intake &mdash; 08:20]</div><p>&ldquo;I only used a can of compressed air to blow the dust out of my tower, and now it won&rsquo;t turn on properly! The fans spin, the monitor is completely black, and it just keeps doing 3 long beeps. I&rsquo;ve got a lot to get through this morning &mdash; can someone look at this ASAP?&rdquo;</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Reseat DIMM RAM sticks firmly in slots',
+                targets: [
+                    { value: 'Reseat DIMM RAM sticks firmly in slots', text: 'Resolve: Reseat DIMM RAM sticks firmly in motherboard slots' },
+                    { value: 'Warranty / Hardware RMA', text: 'Redirect -> Warranty / Hardware RMA (Faulty Motherboard)' },
+                    { value: 'Server / Infrastructure Team', text: 'Redirect -> Server / Infrastructure Team' },
+                    { value: 'Upgrade Windows driver', text: 'Resolve: Reinstall GPU display driver in Safe Mode' }
+                ],
+                tools: buildL12Tools({
+                    bios: {
+                        name: 'BIOS / POST & CMOS',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                            <div>POST Audio Monitor: 3 long repeating beeps (Memory detection failure)</div>
+                            <div>Diagnostic LED: DRAM amber LED lit on motherboard</div>
+                            <div>CMOS Battery: 3.02 V (Healthy)</div>
+                        </div>`
+                    }
+                }, false),
+                rationale: '3 long POST beeps with the DRAM LED lit after cleaning inside the case indicates a loose DIMM. Reseating the RAM resolves it at 1st-line (P4 single user).'
+            },
+            {
+                id: 'INC-1202',
+                opened: '09:05',
+                channel: 'Web Portal',
+                department: 'CAD & Design',
+                caller: 'Sam Jenkins',
+                callerRole: 'Junior CAD Technician',
+                callerEmail: 's.jenkins@netcom-demo.org.uk',
+                shortDesc: 'Newly upgraded 32 GB RAM running in Single-Channel mode',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400 bg-slate-950/70 px-2.5 py-1 rounded border border-slate-800">Web Self-Service Form &bull; User-Reported Impact: Medium</div><p>&ldquo;Had a second 16 GB stick of RAM put in yesterday to speed up my CAD renders. Windows shows 32 GB, so I thought it was sorted, but my models still feel sluggish and CPU-Z says Single-Channel (64-bit). Bit frustrating after waiting for the upgrade &mdash; could you check if it was fitted right?&rdquo;</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Move second DIMM to matching slot (A2 + B2)',
+                targets: [
+                    { value: 'Move second DIMM to matching slot (A2 + B2)', text: 'Resolve: Move second DIMM to matching-colour Dual-Channel slot (A2 + B2)' },
+                    { value: 'Warranty / Hardware RMA', text: 'Redirect -> Warranty / Hardware RMA' },
+                    { value: 'Replace CPU', text: 'Resolve: Replace CPU with x64 model' },
+                    { value: 'Server / Infrastructure Team', text: 'Redirect -> Server / Infrastructure Team' }
+                ],
+                tools: buildL12Tools({
+                    taskmgr: {
+                        name: 'Task Manager',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200">
+                            <div>Memory: 32.0 GB DDR4-3200 &bull; Slots Used: 2 of 4</div>
+                            <div class="text-amber-300">Channel Mode: Single-Channel (64-bit) &mdash; DIMM_A1 &amp; DIMM_A2 populated</div>
+                            <div>DIMM_B1: Empty &bull; DIMM_B2: Empty &bull; CPU: 18%</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'Both DIMMs were placed in Channel A (A1 + A2). Moving them into matching Channel A/B slots (A2 + B2) enables 128-bit Dual-Channel mode.'
+            },
+            {
+                id: 'INC-1203',
+                opened: '09:42',
+                channel: 'Email',
+                department: 'Administration',
+                caller: 'Megan Reed',
+                callerRole: 'Office Administrator',
+                callerEmail: 'm.reed@netcom-demo.org.uk',
+                shortDesc: 'Laptop freezes for 10 seconds when switching between apps',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400 bg-slate-950/70 px-2.5 py-1 rounded border border-slate-800">From: m.reed@netcom-demo.org.uk &bull; Subject: Laptop painfully slow today</div><p>Hi IT, sorry to chase, but my 8 GB work laptop is driving me mad this morning. Whenever I have Outlook, Excel, and my browser tabs open, the whole thing freezes for 10 seconds and the disk light stays solid. Can anything be done? &mdash; Megan</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Upgrade laptop SODIMM RAM (8 GB to 16 GB)',
+                targets: [
+                    { value: 'Upgrade laptop SODIMM RAM (8 GB to 16 GB)', text: 'Resolve: Upgrade laptop SODIMM RAM from 8 GB to 16 GB' },
+                    { value: 'Fit desktop DIMM', text: 'Resolve: Install spare desktop 288-pin DIMM into laptop' },
+                    { value: 'Server / Infrastructure Team', text: 'Redirect -> Server / Infrastructure Team' },
+                    { value: 'Warranty / Hardware RMA', text: 'Redirect -> Warranty / Hardware RMA' }
+                ],
+                tools: buildL12Tools({
+                    taskmgr: {
+                        name: 'Task Manager',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200">
+                            <div class="text-amber-300">Memory: 7.8 / 8.0 GB (98% Used) &bull; Virtual Memory Commit: 14.4 GB</div>
+                            <div class="text-amber-300">Disk 0 (NVMe SSD): Active Time 99% (Heavy Page File swapping)</div>
+                            <div>CPU: 22% &bull; Temp: 56 C (No thermal throttling)</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'Physical RAM is saturated at 98%, forcing heavy Virtual Memory paging to the SSD. Upgrading the laptop SODIMM module to 16 GB fixes it.'
+            },
+            {
+                id: 'INC-1204',
+                opened: '10:15',
+                channel: 'Walk-Up Desk',
+                department: 'IT Workshop',
+                caller: 'Bench Tech 2',
+                callerRole: 'Build Technician',
+                callerEmail: 'workshop@netcom-demo.org.uk',
+                shortDesc: '4 bent gold pins spotted inside new LGA CPU socket',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Walk-Up Bench Handover &mdash; 10:15]</div><p>&ldquo;Just unboxed this brand-new motherboard for the new starter build and spotted 4 crushed gold pins inside the LGA-1700 CPU socket before even dropping the chip in. Not great timing as we needed this machine built today &mdash; left it unplugged on Bench 2.&rdquo;</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P3',
+                idealRouting: 'Redirect',
+                idealTarget: 'Warranty / Hardware RMA',
+                targets: [
+                    { value: 'Warranty / Hardware RMA', text: 'Redirect -> Warranty / Hardware RMA (Damaged LGA Motherboard)' },
+                    { value: 'Force CPU with ZIF lever', text: 'Resolve: Clamp CPU down with ZIF lever to flatten pins' },
+                    { value: 'Reseat DIMM RAM sticks firmly in slots', text: 'Resolve: Reseat DIMM RAM sticks firmly in slots' },
+                    { value: 'Facilities / Electrical Team', text: 'Redirect -> Facilities / Electrical Team' }
+                ],
+                tools: buildL12Tools({
+                    bios: {
+                        name: 'BIOS / POST & CMOS',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-rose-300">
+                            <div>Inspection Log: LGA-1700 socket pins D12-D15 visibly bent at 45 degrees</div>
+                            <div>Power Status: Kept unplugged to prevent CPU short circuit</div>
+                        </div>`
+                    },
+                    powerdisp: {
+                        name: 'Power & Display',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                            <div>Bench PSU Tester: +12V=12.04V, +5V=5.01V, +3.3V=3.31V (PASS)</div>
+                            <div>Note: Board not powered on due to socket pin damage</div>
+                        </div>`
+                    }
+                }, false),
+                rationale: 'Crushed LGA socket pins on a new board cannot be repaired at 1st-line and risk shorting the CPU. Redirect to Warranty / Hardware RMA.'
+            },
+            {
+                id: 'INC-1205',
+                opened: '10:50',
+                channel: 'Automated Alert',
+                department: 'Finance Infrastructure',
+                caller: 'PRTG Monitor (FIN-SRV01)',
+                callerRole: 'Server Monitoring System',
+                callerEmail: 'alerts@netcom-demo.org.uk',
+                shortDesc: 'Production Finance Server logging uncorrectable ECC RAM errors',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-rose-300/90 bg-rose-950/30 px-2.5 py-1 rounded border border-rose-500/30">Automated PRTG Alert &bull; Host: FIN-SRV01 (Rack B2)</div><p>CRITICAL HARDWARE EVENT: Repeated uncorrectable multi-bit ECC memory errors detected on DIMM_C1. System still online; urgent maintenance recommended before memory failure.</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P2',
+                idealRouting: 'Redirect',
+                idealTarget: 'Server / Infrastructure Team',
+                targets: [
+                    { value: 'Server / Infrastructure Team', text: 'Redirect -> Server / Infrastructure Team (Production ECC Swap)' },
+                    { value: 'Install non-ECC RAM', text: 'Resolve: Swap in standard non-ECC desktop RAM' },
+                    { value: 'Warranty / Hardware RMA', text: 'Redirect -> Warranty / Hardware RMA' },
+                    { value: 'Clear CMOS', text: 'Resolve: Pull CMOS battery on live finance server' }
+                ],
+                tools: buildL12Tools({
+                    eventvwr: {
+                        name: 'Event Viewer',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-rose-300">
+                            <div>WHEA-Logger Event 47: Uncorrectable Machine Check Exception</div>
+                            <div>Faulting Module: Registered ECC RDIMM Slot DIMM_C1 (Multi-Bit Error)</div>
+                            <div class="text-slate-400">Asset: FIN-SRV01 &bull; Location: Locked Datacentre Rack B2</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'Live production servers use registered ECC RAM and require scheduled downtime and physical access by the Server / Infrastructure Team (P2).'
+            }
+        ],
+        'sn-lab-2': [
+            {
+                id: 'INC-1206',
+                opened: '08:30',
+                channel: 'Phone Call',
+                department: 'Front Reception',
+                caller: 'Laura Gomez',
+                callerRole: 'Receptionist',
+                callerEmail: 'l.gomez@netcom-demo.org.uk',
+                shortDesc: 'PC clock resets to 01/01/2000 every morning',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Phone Call Intake &mdash; 08:30]</div><p>&ldquo;This is the third morning in a row I&rsquo;ve turned my reception PC on and the date says 01/01/2000! Every website throws a security warning until I fix the clock by hand. It&rsquo;s getting a bit annoying when visitors are waiting.&rdquo;</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Replace flat CR2032 CMOS battery',
+                targets: [
+                    { value: 'Replace flat CR2032 CMOS battery', text: 'Resolve: Replace flat CR2032 CMOS battery on motherboard' },
+                    { value: 'Replace 500W PSU', text: 'Resolve: Replace 500W ATX power supply unit' },
+                    { value: 'Facilities / Electrical Team', text: 'Redirect -> Facilities / Electrical Team' },
+                    { value: 'Warranty / Depot Repair', text: 'Redirect -> Warranty / Depot Repair' }
+                ],
+                tools: buildL12Tools({
+                    bios: {
+                        name: 'BIOS / POST & CMOS',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                            <div>System RTC Date: 2000-01-01 00:04:18 &bull; BIOS Settings: Reset to defaults</div>
+                            <div class="text-rose-300">CMOS Battery Sensor (VBAT): 0.42 V (Expected: ~3.00 V CR2032)</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'A flat CR2032 CMOS battery (0.42 V) fails to power the Real-Time Clock (RTC) when mains power is off. Replacing the coin cell fixes it.'
+            },
+            {
+                id: 'INC-1207',
+                opened: '09:18',
+                channel: 'Walk-Up Desk',
+                department: 'Training Room 4',
+                caller: 'Tom Wright',
+                callerRole: 'Trainer',
+                callerEmail: 't.wright@netcom-demo.org.uk',
+                shortDesc: 'PC displays "No Bootable Device Found" after yesterday',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Walk-Up Desk Note &mdash; 09:18]</div><p>&ldquo;Students are due in Room 4 in 15 minutes and the tutor PC just stops on a black screen saying &lsquo;No Bootable Device Found&rsquo;. It worked fine yesterday afternoon &mdash; really hope the hard drive hasn&rsquo;t died!&rdquo;</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Remove USB stick & set SSD first in Boot Order',
+                targets: [
+                    { value: 'Remove USB stick & set SSD first in Boot Order', text: 'Resolve: Unplug non-bootable USB stick & set NVMe SSD #1 in Boot Order' },
+                    { value: 'Replace NVMe SSD', text: 'Resolve: Replace dead NVMe SSD and reinstall Windows' },
+                    { value: 'Warranty / Depot Repair', text: 'Redirect -> Warranty / Depot Repair' },
+                    { value: 'Disable TPM', text: 'Resolve: Disable TPM 2.0 in UEFI Security' }
+                ],
+                tools: buildL12Tools({
+                    bios: {
+                        name: 'BIOS / POST & CMOS',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                            <div>Boot Priority #1: USB Flash Drive (SanDisk 32 GB &mdash; Non-bootable)</div>
+                            <div>Boot Priority #2: Windows Boot Manager (Samsung NVMe SSD)</div>
+                            <div>CMOS Battery: 3.05 V (Healthy)</div>
+                        </div>`
+                    }
+                }, false),
+                rationale: 'The NVMe SSD is intact, but a data USB stick left in the PC is listed #1 in UEFI Boot Order. Unplugging it and setting the SSD #1 fixes boot.'
+            },
+            {
+                id: 'INC-1208',
+                opened: '10:02',
+                channel: 'Phone Call',
+                department: 'Meeting Room B',
+                caller: 'Claire Bennett',
+                callerRole: 'HR Advisor',
+                callerEmail: 'c.bennett@netcom-demo.org.uk',
+                shortDesc: 'Monitor shows "HDMI 1: No Signal" while PC is running',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Phone Call Intake &mdash; 10:02]</div><p>&ldquo;I&rsquo;ve got a candidate interview starting in 10 minutes in Meeting Room B. The PC tower is definitely on (white light is glowing), but the screen just flashes &lsquo;HDMI 1: No Signal&rsquo; and goes back to sleep.&rdquo;</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Switch Monitor Input Source to DisplayPort',
+                targets: [
+                    { value: 'Switch Monitor Input Source to DisplayPort', text: 'Resolve: Switch Monitor Input Source to DisplayPort (or check GPU port)' },
+                    { value: 'Replace flat CR2032 CMOS battery', text: 'Resolve: Replace flat CR2032 CMOS battery' },
+                    { value: 'Facilities / Electrical Team', text: 'Redirect -> Facilities / Electrical Team' },
+                    { value: 'Warranty / Depot Repair', text: 'Redirect -> Warranty / Depot Repair' }
+                ],
+                tools: buildL12Tools({
+                    powerdisp: {
+                        name: 'Power & Display',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                            <div>Wall Outlet: 230 V AC (Live) &bull; PC Power: Running normally</div>
+                            <div>Monitor OSD Input: HDMI 1 (No cable connected)</div>
+                            <div class="text-emerald-300">DisplayPort Input: Active 1080p signal detected from GPU</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'The GPU is outputting a healthy signal over DisplayPort while the monitor was set to HDMI 1. Changing the Input Source fixes it.'
+            },
+            {
+                id: 'INC-1209',
+                opened: '11:10',
+                channel: 'Phone Call',
+                department: 'West Wing (Desks 10-12)',
+                caller: 'Kwame Osei',
+                callerRole: 'Team Leader',
+                callerEmail: 'k.osei@netcom-demo.org.uk',
+                shortDesc: 'Three desks lost all PC, monitor, and lamp power at once',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Phone Call Intake &mdash; 11:10]</div><p>&ldquo;Three of our desks in the West Wing just died completely at the exact same second &mdash; PCs, monitors, and even the desk lamps went off. None of us can work right now.&rdquo;</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P2',
+                idealRouting: 'Redirect',
+                idealTarget: 'Facilities / Electrical Team',
+                targets: [
+                    { value: 'Facilities / Electrical Team', text: 'Redirect -> Facilities / Electrical Team (Tripped Mains Circuit)' },
+                    { value: 'Replace 3 PSUs', text: 'Resolve: Replace all 3 PC power supplies' },
+                    { value: 'Switch Monitor Input Source to DisplayPort', text: 'Resolve: Switch Monitor Input Source to DisplayPort' },
+                    { value: 'Warranty / Depot Repair', text: 'Redirect -> Warranty / Depot Repair' }
+                ],
+                tools: buildL12Tools({
+                    powerdisp: {
+                        name: 'Power & Display',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-rose-300">
+                            <div>Wall Outlet Tester (Desks 10, 11, 12): 0 V AC (No mains power at sockets)</div>
+                            <div class="text-emerald-300">PC-10 PSU tested on hallway outlet: +12V/+5V/+3.3V all PASS</div>
+                        </div>`
+                    }
+                }, false),
+                rationale: 'The PC PSUs pass testing on another outlet, while Desks 10-12 have 0 V AC. A tripped building breaker requires Facilities / Electrical Team (P2).'
+            },
+            {
+                id: 'INC-1210',
+                opened: '11:45',
+                channel: 'Email',
+                department: 'Field Sales',
+                caller: 'David Hughes',
+                callerRole: 'Sales Executive',
+                callerEmail: 'd.hughes@netcom-demo.org.uk',
+                shortDesc: 'Cracked laptop LCD screen with black ink bleed',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400 bg-slate-950/70 px-2.5 py-1 rounded border border-slate-800">From: d.hughes@netcom-demo.org.uk &bull; Subject: Dropped laptop on train :(</div><p>Hi team, really sorry about this &mdash; my bag slipped off the luggage rack on the train this morning and the laptop screen now has a crack with black ink bleeding across half of it. An external HDMI screen works fine at my desk, but I can&rsquo;t take it to client meetings like this. &mdash; David</p></div>`,
+                idealDomain: 'Hardware',
+                idealPriority: 'P4',
+                idealRouting: 'Redirect',
+                idealTarget: 'Warranty / Depot Repair',
+                targets: [
+                    { value: 'Warranty / Depot Repair', text: 'Redirect -> Warranty / Depot Repair (Physical LCD Panel Replacement)' },
+                    { value: 'Calibrate display colour', text: 'Resolve: Run Windows Display Colour Calibration' },
+                    { value: 'Update BIOS', text: 'Resolve: Flash UEFI firmware update' },
+                    { value: 'Facilities / Electrical Team', text: 'Redirect -> Facilities / Electrical Team' }
+                ],
+                tools: buildL12Tools({
+                    powerdisp: {
+                        name: 'Power & Display',
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200">
+                            <div class="text-emerald-300">External HDMI Monitor: Sharp 1080p desktop image (GPU healthy)</div>
+                            <div class="text-rose-300">Internal Laptop LCD: Physical glass fracture + liquid crystal bleed across right half</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'External video works (GPU healthy), but the internal LCD panel is physically shattered and must go to Warranty / Depot Repair.'
+            }
+        ],
+        'sn-lab-3': [
+            {
+                id: 'INC-1211',
+                opened: '13:15',
+                channel: 'Phone Call',
+                department: 'Customer Support',
+                caller: 'Rohan Nair',
+                callerRole: 'Support Agent',
+                callerEmail: 'r.nair@netcom-demo.org.uk',
+                shortDesc: 'Desktop shows "No Internet" after chair knocked PC',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Phone Call Intake &mdash; 13:15]</div><p>&ldquo;I pushed my chair back a bit hard and heard a click behind my tower. Now Windows says &lsquo;No Internet&rsquo; with a disconnected icon and I can&rsquo;t load our CRM. Bit stuck here!&rdquo;</p></div>`,
+                idealDomain: 'Network',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Reseat or replace faulty RJ45 patch cable',
+                targets: [
+                    { value: 'Reseat or replace faulty RJ45 patch cable', text: 'Resolve: Reseat or replace faulty RJ45 patch lead' },
+                    { value: 'ISP / Telecoms Carrier', text: 'Redirect -> ISP / Telecoms Carrier' },
+                    { value: '2nd-Line Network Engineering', text: 'Redirect -> 2nd-Line Network Engineering' },
+                    { value: 'Replace CMOS battery', text: 'Resolve: Replace CMOS battery' }
+                ],
+                tools: buildL12Tools({
+                    network: {
+                        name: 'Network (ipconfig / Switch)',
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200 min-h-[175px]">
+                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-slate-400">Ethernet adapter Ethernet:</div>
+                            <div>&nbsp;&nbsp;Media State . . . . . . . . . : Media disconnected</div>
+                            <div>&nbsp;&nbsp;IPv4 Address . . . . . . . . . : (none)</div>
+                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                            <div class="text-rose-300">&nbsp;&nbsp;PING: transmit failed. General failure.</div>
+                            <div>NIC Rear RJ45 Port: Link LED OFF</div>
+                            <div>Physical Check: Retention clip snapped on patch plug</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'Media disconnected with dark NIC link LEDs and a snapped RJ45 clip is a physical patch cable fault. Replacing the lead fixes it at 1st-line.'
+            },
+            {
+                id: 'INC-1212',
+                opened: '13:50',
+                channel: 'Web Portal',
+                department: 'Front Desk',
+                caller: 'Hannah Clarke',
+                callerRole: 'Office Manager',
+                callerEmail: 'h.clarke@netcom-demo.org.uk',
+                shortDesc: 'New VoIP desk phone stays blank on wall port 14',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400 bg-slate-950/70 px-2.5 py-1 rounded border border-slate-800">Web Self-Service Form &bull; User-Reported Impact: Medium</div><p>&ldquo;Plugged our new VoIP desk phone into wall port 14 with a brand-new Cat 6 cable, but the screen stays completely blank. It works fine when I borrow a mains power brick from another desk, so I&rsquo;m confused why it won&rsquo;t power over the network port.&rdquo;</p></div>`,
+                idealDomain: 'Network',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Patch port 14 into a PoE (802.3af/at) switch port',
+                targets: [
+                    { value: 'Patch port 14 into a PoE (802.3af/at) switch port', text: 'Resolve: Move Patch Panel port 14 to an 802.3af/at PoE switch port' },
+                    { value: 'ISP / Telecoms Carrier', text: 'Redirect -> ISP / Telecoms Carrier' },
+                    { value: '2nd-Line Network Engineering', text: 'Redirect -> 2nd-Line Network Engineering' },
+                    { value: 'Replace VoIP phone', text: 'Resolve: Return VoIP phone as Dead on Arrival' }
+                ],
+                tools: buildL12Tools({
+                    network: {
+                        name: 'Network (ipconfig / Switch)',
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
+                            <div class="text-netcom-lime font-bold">C:\\&gt; cable-test --port 14</div>
+                            <div>&nbsp;&nbsp;Wall Port 14 Continuity: Pins 1-8 PASS (Cat 6 straight-through)</div>
+                            <div class="text-amber-300">Patch Panel Port 14 &rarr; Non-PoE Workgroup Switch Port 8</div>
+                            <div class="text-amber-300">&nbsp;&nbsp;PoE Power Output: 0 W (Switch has no PoE support)</div>
+                            <div class="text-emerald-300 pt-1">Adjacent Managed Switch B: Free 802.3at PoE+ ports (up to 30 W)</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'The Cat 6 cable and phone are fine, but port 14 was patched into a non-PoE switch. Repatching it to an 802.3af/at PoE switch port powers the phone.'
+            },
+            {
+                id: 'INC-1213',
+                opened: '14:25',
+                channel: 'Email',
+                department: 'Accounts',
+                caller: 'Peter Brooks',
+                callerRole: 'Accounts Clerk',
+                callerEmail: 'p.brooks@netcom-demo.org.uk',
+                shortDesc: 'PC cannot reach Accounts file server or websites',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400 bg-slate-950/70 px-2.5 py-1 rounded border border-slate-800">From: p.brooks@netcom-demo.org.uk &bull; Subject: Cannot reach Accounts share</div><p>Hi IT, I can&rsquo;t open the Accounts file server (10.10.20.50) or any websites since lunch. The green light on the back of my PC is glowing, and a colleague tried typing in a manual IP earlier to help, which didn&rsquo;t fix it. Need this for payroll! &mdash; Peter</p></div>`,
+                idealDomain: 'Network',
+                idealPriority: 'P4',
+                idealRouting: 'Resolve',
+                idealTarget: 'Switch NIC back to DHCP (Obtain IP automatically)',
+                targets: [
+                    { value: 'Switch NIC back to DHCP (Obtain IP automatically)', text: 'Resolve: Re-enable DHCP on NIC so it gets valid 10.10.20.x IP & Gateway' },
+                    { value: 'ISP / Telecoms Carrier', text: 'Redirect -> ISP / Telecoms Carrier' },
+                    { value: '2nd-Line Network Engineering', text: 'Redirect -> 2nd-Line Network Engineering' },
+                    { value: 'Replace NIC card', text: 'Resolve: Replace onboard Ethernet NIC' }
+                ],
+                tools: buildL12Tools({
+                    network: {
+                        name: 'Network (ipconfig / Switch)',
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
+                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-slate-400">Ethernet adapter Ethernet (DHCP Enabled: No):</div>
+                            <div class="text-amber-300">&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 192.168.99.44 (Static)</div>
+                            <div class="text-amber-300">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
+                            <div class="text-amber-300">&nbsp;&nbsp;Default Gateway  . . . . . . . : (blank)</div>
+                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 127.0.0.1</div>
+                            <div class="text-emerald-300">&nbsp;&nbsp;Reply from 127.0.0.1: 4/4 OK (NIC TCP/IP stack healthy)</div>
+                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 10.10.20.50</div>
+                            <div class="text-rose-300">&nbsp;&nbsp;PING: transmit failed (Wrong subnet / missing gateway)</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'Loopback (127.0.0.1) and physical link LEDs are healthy, but a manual static IP (`192.168.99.44`) with no gateway blocks LAN/WAN access. Re-enabling DHCP fixes it.'
+            },
+            {
+                id: 'INC-1214',
+                opened: '15:00',
+                channel: 'Phone Call',
+                department: 'All Staff (Building 1)',
+                caller: 'Site Reception',
+                callerRole: 'Building Operations',
+                callerEmail: 'reception@netcom-demo.org.uk',
+                shortDesc: 'Entire building lost external internet; internal servers work',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-400">[Phone Call Intake &mdash; 15:00]</div><p>&ldquo;Everyone in Building 1 has just lost internet, Teams, and cloud email all at once! Strangely, we can still open the local intranet and print to the office printers, so people are asking if it&rsquo;s just our Wi-Fi or the main line.&rdquo;</p></div>`,
+                idealDomain: 'Network',
+                idealPriority: 'P1',
+                idealRouting: 'Redirect',
+                idealTarget: 'ISP / Telecoms Carrier',
+                targets: [
+                    { value: 'ISP / Telecoms Carrier', text: 'Redirect -> ISP / Telecoms Carrier (External WAN Fibre Outage)' },
+                    { value: 'Replace RJ45 patch leads', text: 'Resolve: Replace desktop RJ45 patch leads' },
+                    { value: 'Switch NIC back to DHCP (Obtain IP automatically)', text: 'Resolve: Re-enable DHCP on user PCs' },
+                    { value: '2nd-Line Network Engineering', text: 'Redirect -> 2nd-Line Network Engineering' }
+                ],
+                tools: buildL12Tools({
+                    network: {
+                        name: 'Network (ipconfig / Switch)',
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
+                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-emerald-300">&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.105 (DHCP)</div>
+                            <div class="text-emerald-300">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
+                            <div class="text-emerald-300">&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
+                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 10.10.20.1</div>
+                            <div class="text-emerald-300">&nbsp;&nbsp;Reply from 10.10.20.1: 4/4 OK, time=1ms (Internal LAN OK)</div>
+                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                            <div class="text-rose-300">&nbsp;&nbsp;Request timed out (100% loss beyond ISP demarc)</div>
+                            <div class="text-rose-300">ISP Fibre ONT Box: Red LOS (Loss of Signal) alarm LED flashing</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'Internal LAN and gateway pings succeed, but the ISP fibre ONT shows a flashing Red LOS (Loss of Signal) alarm. Redirect to the ISP / Telecoms Carrier (P1).'
+            },
+            {
+                id: 'INC-1215',
+                opened: '15:35',
+                channel: 'Automated Alert',
+                department: 'Floor 2 Comms',
+                caller: 'NMS Alert (FL2-CORE-SW2)',
+                callerRole: 'Network Monitoring',
+                callerEmail: 'nms@netcom-demo.org.uk',
+                shortDesc: 'Floor 2 managed rack switch showing red Fault LED; 48 ports down',
+                symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-rose-300/90 bg-rose-950/30 px-2.5 py-1 rounded border border-rose-500/30">Automated NMS Alert &bull; Switch: FL2-CORE-SW2 (Comms Cabinet 2)</div><p>CRITICAL OUTAGE: All 48 access ports on Floor 2 dropped simultaneously. Solid red System Fault LED active on managed rack switch; Floor 1 and WAN remain online.</p></div>`,
+                idealDomain: 'Network',
+                idealPriority: 'P1',
+                idealRouting: 'Redirect',
+                idealTarget: '2nd-Line Network Engineering',
+                targets: [
+                    { value: '2nd-Line Network Engineering', text: 'Redirect -> 2nd-Line Network Engineering (Managed Core Switch Fault)' },
+                    { value: 'ISP / Telecoms Carrier', text: 'Redirect -> ISP / Telecoms Carrier' },
+                    { value: 'Reseat or replace faulty RJ45 patch cable', text: 'Resolve: Reseat user desk patch cable' },
+                    { value: 'Switch NIC back to DHCP (Obtain IP automatically)', text: 'Resolve: Switch Floor 2 PCs to Static IP' }
+                ],
+                tools: buildL12Tools({
+                    network: {
+                        name: 'Network (ipconfig / Switch)',
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
+                            <div class="text-netcom-lime font-bold">Switch Diagnostics: FL2-CORE-SW2</div>
+                            <div class="text-rose-300">&nbsp;&nbsp;System Fault LED: SOLID RED (ASIC / Fan hardware fault)</div>
+                            <div class="text-rose-300">&nbsp;&nbsp;Access Ports Gi1/0/1-48: ALL DOWN</div>
+                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ipconfig (Floor 2 Test PC)</div>
+                            <div>&nbsp;&nbsp;Media State: Media disconnected</div>
+                            <div class="text-emerald-300 pt-1">Floor 1 Switch &amp; ISP WAN: Healthy (ping 8.8.8.8 = 11ms)</div>
+                        </div>`
+                    }
+                }, true),
+                rationale: 'A failed 48-port managed rack switch taking down an entire floor (P1) requires 2nd-Line Network Engineering for console recovery or hardware swap.'
+            }
+        ]
+    };
+
+    const snState = {};
+    Object.keys(SN_QUEUES).forEach(qId => {
+        const list = SN_QUEUES[qId].map(item => ({
+            ...item,
+            domain: '',
+            priority: '',
+            routingDecision: '',
+            resolutionAction: '',
+            state: 'New',
+            activeRecordTab: 'tabDetails',
+            activeDiagTool: 'devmgr'
+        }));
+        snState[qId] = {
+            incidents: list,
+            selectedId: list[0].id,
+            submitted: false
+        };
+    });
+
+    function snIsComplete(inc) {
+        return !!(inc.domain && inc.priority && inc.routingDecision && inc.resolutionAction);
+    }
+
+    function snIsCorrect(inc) {
+        return (
+            inc.domain === inc.idealDomain &&
+            inc.priority === inc.idealPriority &&
+            inc.routingDecision === inc.idealRouting &&
+            inc.resolutionAction === inc.idealTarget
+        );
+    }
+
+    function snRenderQueue(qId) {
+        const qs = snState[qId];
+        const incList = qs.incidents;
+        const doneCount = incList.filter(snIsComplete).length;
+
+        const progEl = document.getElementById(qId + '-progress');
+        if (progEl) {
+            progEl.textContent = `${doneCount} / ${incList.length} Triaged`;
+            progEl.className = doneCount === incList.length
+                ? 'px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-bold text-[11px]'
+                : 'px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]';
+        }
+
+        const tbody = document.getElementById(qId + '-tbody');
+        if (tbody) {
+            tbody.innerHTML = incList.map(inc => {
+                const isSelected = inc.id === qs.selectedId;
+                const complete = snIsComplete(inc);
+                let stateBadge = complete
+                    ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold text-[10px]">Triaged</span>'
+                    : '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700 font-bold text-[10px]">New</span>';
+                if (qs.submitted) {
+                    stateBadge = snIsCorrect(inc)
+                        ? '<span class="px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-300 border border-emerald-400/50 font-bold text-[10px]">&#10003; Verified</span>'
+                        : '<span class="px-2 py-0.5 rounded bg-amber-500/25 text-amber-300 border border-amber-400/50 font-bold text-[10px]">Review</span>';
+                }
+                return `
+                    <tr onclick="snSelectTicket('${qId}', '${inc.id}')" class="cursor-pointer transition ${isSelected ? 'bg-sky-500/15 border-l-4 border-l-netcom-lime' : 'hover:bg-slate-800/60'}">
+                        <td class="px-4 py-2.5 font-mono font-bold text-netcom-lime whitespace-nowrap">#${inc.id}</td>
+                        <td class="px-4 py-2.5 font-semibold text-white">${inc.shortDesc}</td>
+                        <td class="px-4 py-2.5">
+                            <div class="text-slate-200">${inc.caller}</div>
+                            <div class="text-[10px] font-mono text-slate-400">${inc.channel}</div>
+                        </td>
+                        <td class="px-4 py-2.5 font-mono text-[11px] ${inc.domain ? 'text-sky-300' : 'text-slate-500'}">${inc.domain || 'Unset'}</td>
+                        <td class="px-4 py-2.5 font-mono text-[11px] ${inc.priority ? 'text-purple-300' : 'text-slate-500'}">${inc.priority || 'Unset'}</td>
+                        <td class="px-4 py-2.5 font-mono text-[11px] ${inc.routingDecision === 'Redirect' ? 'text-amber-300' : inc.routingDecision === 'Resolve' ? 'text-emerald-300' : 'text-slate-500'}">${inc.routingDecision || 'Pending'}</td>
+                        <td class="px-4 py-2.5">${stateBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        const container = document.getElementById(qId + '-detail');
+        const inc = incList.find(i => i.id === qs.selectedId);
+        if (!container || !inc) return;
+
+        let badges = '';
+        if (!inc.domain && !inc.priority && !inc.routingDecision) {
+            badges = '<span class="text-xs px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">Triage Pending</span>';
+        } else {
+            if (inc.domain) badges += `<span class="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold">${inc.domain}</span> `;
+            if (inc.priority) badges += `<span class="text-xs px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold">${inc.priority}</span> `;
+            if (inc.routingDecision) badges += `<span class="text-xs px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/30 font-bold">${inc.routingDecision}</span>`;
+        }
+
+        const toolKeys = Object.keys(inc.tools);
+        const activeTool = inc.tools[inc.activeDiagTool] ? inc.activeDiagTool : toolKeys[0];
+
+        container.innerHTML = `
+            <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="text-base font-bold font-mono text-netcom-lime">#${inc.id}</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono">${inc.department}</span>
+                        <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-sky-300 border border-slate-700 font-mono">Via: ${inc.channel}</span>
+                        ${badges}
+                    </div>
+                    <span class="text-xs px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold">State: ${inc.state}</span>
+                </div>
+
+                <!-- Two Record Tabs (Lesson 10 Format) -->
+                <div class="flex flex-wrap border-b border-slate-700 text-xs">
+                    <button type="button" onclick="snSwitchTab('${qId}', '${inc.id}', 'tabDetails')" class="px-4 py-2 font-bold border-b-2 transition ${inc.activeRecordTab === 'tabDetails' ? 'border-netcom-lime text-netcom-lime' : 'border-transparent text-slate-400 hover:text-white'}">
+                        1. Ticket Details &amp; Routing
+                    </button>
+                    <button type="button" onclick="snSwitchTab('${qId}', '${inc.id}', 'tabDiag')" class="px-4 py-2 font-bold border-b-2 transition flex items-center gap-1.5 ${inc.activeRecordTab === 'tabDiag' ? 'border-sky-400 text-sky-400' : 'border-transparent text-slate-400 hover:text-white'}">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span> 2. Live Diagnostics (${toolKeys.length} Tools)
+                    </button>
+                </div>
+
+                <!-- Tab 1: Ticket Details & Routing -->
+                <div class="${inc.activeRecordTab === 'tabDetails' ? 'block' : 'hidden'} space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-mono text-slate-400 block uppercase">Caller:</span>
+                            <div class="font-bold text-white text-sm">${inc.caller}</div>
+                            <div class="text-slate-300">${inc.callerRole}</div>
+                            <div class="text-sky-400 font-mono text-[11px]">${inc.callerEmail}</div>
+                        </div>
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-mono text-slate-400 block uppercase">Short Description:</span>
+                            <div class="font-semibold text-white leading-snug">${inc.shortDesc}</div>
+                            <div class="text-[11px] text-slate-400">Opened: <span class="font-mono text-slate-200">${inc.opened}</span> &bull; Channel: <span class="font-mono text-sky-300">${inc.channel}</span></div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5 text-xs">
+                        <span class="text-[11px] font-mono text-amber-400 font-bold uppercase tracking-wider block">User Description &amp; Symptom Log:</span>
+                        <div class="text-slate-200 leading-relaxed">${inc.symptomLog}</div>
+                    </div>
+
+                    <!-- 1st-Line Triage & Routing Form -->
+                    <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2 flex-wrap gap-2">
+                            <span class="text-xs font-bold text-white uppercase font-mono tracking-wider">1st-Line Triage &amp; Routing Form</span>
+                            <span class="text-[11px] text-slate-400">Check all ${toolKeys.length} Live Diagnostics tabs before routing</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                            <div class="space-y-1.5">
+                                <label class="block font-semibold text-slate-300 text-[11px]">Technical Domain:</label>
+                                <select onchange="snUpdateField('${qId}', '${inc.id}', 'domain', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                    <option value="">-- Select Domain --</option>
+                                    <option value="Hardware" ${inc.domain === 'Hardware' ? 'selected' : ''}>Hardware (RAM, CPU, BIOS, Power, Display)</option>
+                                    <option value="Network" ${inc.domain === 'Network' ? 'selected' : ''}>Network (LAN, WAN, Switches, PoE)</option>
+                                    <option value="Software" ${inc.domain === 'Software' ? 'selected' : ''}>Software (OS, Drivers, Apps)</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label class="block font-semibold text-slate-300 text-[11px]">Priority Level (P1&ndash;P5):</label>
+                                <select onchange="snUpdateField('${qId}', '${inc.id}', 'priority', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                    <option value="">-- Select Priority --</option>
+                                    <option value="P1" ${inc.priority === 'P1' ? 'selected' : ''}>P1 - Building / Organisation Down</option>
+                                    <option value="P2" ${inc.priority === 'P2' ? 'selected' : ''}>P2 - Department / Server / Multi-User</option>
+                                    <option value="P3" ${inc.priority === 'P3' ? 'selected' : ''}>P3 - Team / Workshop Blocker</option>
+                                    <option value="P4" ${inc.priority === 'P4' ? 'selected' : ''}>P4 - Single User</option>
+                                    <option value="P5" ${inc.priority === 'P5' ? 'selected' : ''}>P5 - Low / Non-Urgent</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <label class="block font-semibold text-sky-300 text-[11px]">Routing Decision:</label>
+                                <select onchange="snUpdateField('${qId}', '${inc.id}', 'routingDecision', this.value)" class="w-full bg-slate-900 border border-sky-500/40 rounded-lg p-2 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                    <option value="">-- Choose Routing --</option>
+                                    <option value="Resolve" ${inc.routingDecision === 'Resolve' ? 'selected' : ''}>Resolve Yourself (1st Line)</option>
+                                    <option value="Redirect" ${inc.routingDecision === 'Redirect' ? 'selected' : ''}>Redirect to Specialist Team</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5 pt-2 border-t border-slate-800">
+                            <label class="block font-semibold text-netcom-lime text-[11px]">Specific Action / Target Team:</label>
+                            <select onchange="snUpdateField('${qId}', '${inc.id}', 'resolutionAction', this.value)" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-white text-xs focus:border-netcom-lime focus:outline-none">
+                                <option value="">-- Select Specific Action or Handover Team --</option>
+                                ${inc.targets.map(opt => `<option value="${opt.value}" ${inc.resolutionAction === opt.value ? 'selected' : ''}>${opt.text}</option>`).join('')}
+                            </select>
+                        </div>
+                    </div>
+
+                    ${qs.submitted ? `
+                        <div class="p-4 rounded-xl bg-slate-900/90 border ${snIsCorrect(inc) ? 'border-emerald-500/40' : 'border-amber-500/40'} space-y-2 text-xs">
+                            <div class="font-bold ${snIsCorrect(inc) ? 'text-emerald-300' : 'text-amber-300'}">
+                                ${snIsCorrect(inc) ? '&#10003; Verified Triage &amp; Routing:' : '&#9888; Review Needed (Expected: ' + inc.idealDomain + ' / ' + inc.idealPriority + ' / ' + inc.idealRouting + '):'}
+                            </div>
+                            <div class="text-slate-300 leading-relaxed">${inc.rationale}</div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Tab 2: Live Diagnostics (7 Unified Tool Tabs) -->
+                <div class="${inc.activeRecordTab === 'tabDiag' ? 'block' : 'hidden'} space-y-4">
+                    <div class="flex flex-wrap gap-2 border-b border-slate-700 pb-2 text-xs">
+                        ${toolKeys.map(key => {
+                            const tool = inc.tools[key];
+                            const isActive = activeTool === key;
+                            return `
+                                <button type="button" onclick="snSwitchDiagTool('${qId}', '${inc.id}', '${key}')" class="px-3 py-1.5 rounded-lg font-mono text-[11px] font-bold transition ${isActive ? 'bg-sky-500 text-black font-extrabold' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                                    ${tool.name}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div id="${qId}-diag-status" class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                        <span>Tool: <strong class="text-sky-300">${inc.tools[activeTool].name}</strong></span>
+                        <span id="${qId}-diag-state" class="text-netcom-lime">Ready</span>
+                    </div>
+                    <div id="${qId}-diag-body">${inc.tools[activeTool].html}</div>
+                </div>
+            </div>
+        `;
+    }
+
+    window.snSelectTicket = function(qId, ticketId) {
+        snState[qId].selectedId = ticketId;
+        snRenderQueue(qId);
+    };
+
+    const snDiagTimers = {};
+
+    function snAnimateDiagLines(qId) {
+        if (snDiagTimers[qId]) {
+            clearInterval(snDiagTimers[qId]);
+            snDiagTimers[qId] = null;
+        }
+        const body = document.getElementById(qId + '-diag-body');
+        const stateEl = document.getElementById(qId + '-diag-state');
+        if (!body || typeof body.querySelectorAll !== 'function') return;
+
+        const lines = Array.from(body.querySelectorAll('div > div'));
+        if (lines.length === 0) return;
+
+        lines.forEach((ln, idx) => {
+            ln.style.transition = 'opacity 0.18s ease';
+            ln.style.opacity = idx === 0 ? '1' : '0';
+        });
+        if (stateEl) stateEl.textContent = 'Running check...';
+
+        let i = 1;
+        if (lines.length <= 1) {
+            if (stateEl) stateEl.textContent = 'Check complete';
+            return;
+        }
+        snDiagTimers[qId] = setInterval(() => {
+            if (i < lines.length) {
+                lines[i].style.opacity = '1';
+                i++;
+            } else {
+                clearInterval(snDiagTimers[qId]);
+                snDiagTimers[qId] = null;
+                if (stateEl) stateEl.textContent = 'Check complete';
+            }
+        }, 160);
+    }
+
+    window.snSwitchTab = function(qId, ticketId, tabName) {
+        const inc = snState[qId].incidents.find(i => i.id === ticketId);
+        if (!inc) return;
+        inc.activeRecordTab = tabName;
+        snRenderQueue(qId);
+        if (tabName === 'tabDiag') snAnimateDiagLines(qId);
+    };
+
+    window.snSwitchDiagTool = function(qId, ticketId, toolKey) {
+        const inc = snState[qId].incidents.find(i => i.id === ticketId);
+        if (!inc) return;
+        inc.activeDiagTool = toolKey;
+        snRenderQueue(qId);
+        snAnimateDiagLines(qId);
+    };
+
+    window.snUpdateField = function(qId, ticketId, field, val) {
+        const inc = snState[qId].incidents.find(i => i.id === ticketId);
+        if (!inc) return;
+        inc[field] = val;
+        inc.state = snIsComplete(inc) ? 'Triaged' : 'New';
+        snRenderQueue(qId);
+    };
+
+    window.snResetQueue = function(qId) {
+        const fresh = SN_QUEUES[qId].map(item => ({
+            ...item,
+            domain: '',
+            priority: '',
+            routingDecision: '',
+            resolutionAction: '',
+            state: 'New',
+            activeRecordTab: 'tabDetails',
+            activeDiagTool: 'devmgr'
+        }));
+        snState[qId] = {
+            incidents: fresh,
+            selectedId: fresh[0].id,
+            submitted: false
+        };
+        const box = document.getElementById(qId + '-validation');
+        if (box) box.classList.add('hidden');
+        snRenderQueue(qId);
+    };
+
+    window.snValidateQueue = function(qId) {
+        const qs = snState[qId];
+        const box = document.getElementById(qId + '-validation');
+        if (!box) return;
+
+        box.classList.remove('hidden', 'bg-emerald-500/10', 'text-emerald-200', 'border-emerald-500/30', 'bg-amber-500/10', 'text-amber-200', 'border-amber-500/30');
+        const untriaged = qs.incidents.filter(i => !snIsComplete(i));
+        if (untriaged.length > 0) {
+            box.className = 'p-4 border-t border-slate-700 bg-amber-500/10 text-amber-200 text-xs leading-relaxed';
+            box.innerHTML = `<strong>&#9888; Incomplete Queue:</strong> You still have <strong>${untriaged.length} ticket(s)</strong> to complete. Check the Live Diagnostics tabs and fill in Domain, Priority, Routing Decision, and Specific Action.`;
+            return;
+        }
+
+        qs.submitted = true;
+        const score = qs.incidents.filter(snIsCorrect).length;
+        if (score === qs.incidents.length) {
+            box.className = 'p-4 border-t border-slate-700 bg-emerald-500/10 text-emerald-200 text-xs leading-relaxed';
+            box.innerHTML = `<strong>&#10003; Perfect Checkpoint Triage (5 / 5)!</strong> Every incident was accurately diagnosed and routed (3 Resolve, 2 Redirect).`;
+        } else {
+            box.className = 'p-4 border-t border-slate-700 bg-amber-500/10 text-amber-200 text-xs leading-relaxed';
+            box.innerHTML = `<strong>Queue Submitted (${score} / 5 Verified):</strong> Click any row marked <em>Review</em> in the table to inspect the feedback note.`;
+        }
+        snRenderQueue(qId);
+    };
+
+    Object.keys(SN_QUEUES).forEach(qId => snRenderQueue(qId));
+
+    // =====================================================================
+    // 32-BIT VS 64-BIT BINARY ADDRESS COUNTER
+    // =====================================================================
+    let bcAddr = 0n;
+    let bcTimer = null;
+    const BC_MAX_32 = 4294967295n;
+
+    function renderBitGroups(binStr, isOverflow32) {
+        const groups = [];
+        for (let i = 0; i < binStr.length; i += 8) {
+            const chunk = binStr.slice(i, i + 8);
+            const spans = chunk.split('').map(ch => {
+                if (isOverflow32) {
+                    return `<span class="inline-block w-3.5 text-center rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">${ch}</span>`;
+                }
+                return ch === '1'
+                    ? `<span class="inline-block w-3.5 text-center rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 font-bold">1</span>`
+                    : `<span class="inline-block w-3.5 text-center rounded bg-slate-950 text-slate-500 border border-slate-800">0</span>`;
+            }).join('');
+            groups.push(`<div class="inline-flex gap-0.5 px-1.5 py-1 rounded bg-slate-950/80 border border-white/5">${spans}</div>`);
+        }
+        return groups.join('');
+    }
+
+    function bcRender() {
+        const el32 = document.getElementById('bc32Bits');
+        const el64 = document.getElementById('bc64Bits');
+        const st32 = document.getElementById('bc32Status');
+        const st64 = document.getElementById('bc64Status');
+        const note32 = document.getElementById('bc32Note');
+        if (!el32 || !el64) return;
+
+        const overflow32 = bcAddr > BC_MAX_32;
+        const val32 = overflow32 ? BC_MAX_32 : bcAddr;
+        const bin32 = val32.toString(2).padStart(32, '0');
+        const bin64 = bcAddr.toString(2).padStart(64, '0');
+
+        el32.innerHTML = renderBitGroups(bin32, overflow32);
+        el64.innerHTML = renderBitGroups(bin64, false);
+
+        const formattedAddr = bcAddr.toLocaleString('en-GB');
+        if (overflow32) {
+            st32.innerHTML = `<span class="text-rose-300 font-bold">MAXED OUT AT 4 GB (OVERFLOW &mdash; CANNOT ADDRESS BYTE #${formattedAddr})</span>`;
+            if (note32) note32.textContent = 'All 32 bits are 1 — no higher address exists!';
+        } else if (bcAddr === BC_MAX_32) {
+            st32.innerHTML = `<span class="text-amber-300 font-bold">CPU Pointer &rarr; RAM Byte #${formattedAddr} (LAST 32-BIT BYTE!)</span>`;
+            if (note32) note32.textContent = 'Click +1 Byte to see 32-bit hit the 4 GB wall';
+        } else {
+            st32.textContent = `CPU Pointer -> RAM Byte #${formattedAddr}`;
+            if (note32) note32.textContent = 'Range: 0 to 4,294,967,295';
+        }
+
+        if (st64) {
+            st64.textContent = `CPU Pointer -> RAM Byte #${formattedAddr}`;
+        }
+    }
+
+    window.bcStep = function() {
+        bcAddr += 1n;
+        bcRender();
+    };
+
+    window.bcJump4GB = function() {
+        bcAddr = BC_MAX_32 - 2n;
+        bcRender();
+    };
+
+    window.bcReset = function() {
+        if (bcTimer) {
+            clearInterval(bcTimer);
+            bcTimer = null;
+            const btn = document.getElementById('bcPlayBtn');
+            if (btn) btn.innerHTML = '&#9654; Play';
+        }
+        bcAddr = 0n;
+        bcRender();
+    };
+
+    window.bcTogglePlay = function() {
+        const btn = document.getElementById('bcPlayBtn');
+        const infoBar = document.getElementById('bcTimeInfoBar');
+        if (infoBar) infoBar.classList.remove('hidden');
+        if (bcTimer) {
+            clearInterval(bcTimer);
+            bcTimer = null;
+            if (btn) btn.innerHTML = '&#9654; Play';
+        } else {
+            if (btn) btn.innerHTML = '&#10074;&#10074; Pause';
+            bcTimer = setInterval(() => {
+                bcAddr += 1n;
+                bcRender();
+            }, 550);
+        }
+    };
+
+    window.bcToggleFact = function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden');
+    };
+
+    bcRender();
+
+    </script>
+</body>
+</html>
