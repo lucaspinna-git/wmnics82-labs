@@ -2201,14 +2201,14 @@
     // LESSON 13 SERVICENOW CONSOLE (7 UNIFIED TOOLS + LINE-BY-LINE CLI)
     // =====================================================================
     function buildL13Tools(overrides = {}, systemBoots = true) {
-        const offlineMsg = (toolLabel) => `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 font-mono text-[11px] text-rose-300 min-h-[175px]">
+        const offlineMsg = (toolLabel) => `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 font-mono text-[11px] text-white min-h-[175px]">
             <div>[${toolLabel} Unavailable] &mdash; System offline or no power.</div>
         </div>`;
 
         const defaults = {
             devmgr: {
                 name: 'Device Manager',
-                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
                     <div>Network adapters: Intel Ethernet I219-LM &mdash; Working properly</div>
                     <div>Wireless adapters: Intel Wi-Fi 6 AX201 &mdash; Working properly</div>
                     <div>Display adapters: Intel UHD Graphics &mdash; Working properly</div>
@@ -2217,7 +2217,7 @@
             },
             taskmgr: {
                 name: 'Task Manager',
-                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
                     <div>Overall CPU: 12% &bull; Memory: 46% (7.4 / 16 GB) &bull; Disk: 2%</div>
                     <div>Network Link Speed: 1.0 Gbps Full Duplex</div>
                     <div>Background Apps: Normal</div>
@@ -2225,7 +2225,7 @@
             },
             eventvwr: {
                 name: 'Event Viewer',
-                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
                     <div>Event ID 4624: User logon succeeded</div>
                     <div>Event ID 7036: DHCP Client &amp; DNS Client services running</div>
                     <div>0 critical hardware or disk errors logged</div>
@@ -2233,7 +2233,7 @@
             },
             bios: {
                 name: 'BIOS / POST & CMOS',
-                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
                     <div>POST Status: Single short beep (PASS) &bull; Secure Boot: Enabled</div>
                     <div>Onboard NIC: Enabled &bull; Wake-on-LAN: Enabled</div>
                     <div>CMOS Battery: 3.04 V (Healthy)</div>
@@ -2241,7 +2241,7 @@
             },
             wireless: {
                 name: 'Wi-Fi & WAN / ONT',
-                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
                     <div>Corp-WiFi (5 GHz, Channel 36): Signal -52 dBm (Strong)</div>
                     <div>ISP Fibre ONT Box: Power Green &bull; PON Link Green</div>
                     <div>WAN Uplink: Online (500 Mbps Down / 500 Mbps Up)</div>
@@ -2249,7 +2249,7 @@
             },
             cable: {
                 name: 'Cable & Switch / PoE',
-                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
                     <div>Wall Port Continuity: Pins 1-8 PASS (T568B Straight-Through)</div>
                     <div>NIC Link LED: Solid Green (1 Gbps) &bull; Activity: Blinking Amber</div>
                     <div>Switch Port: Up &bull; VLAN 10 (Staff) &bull; PoE+: Normal</div>
@@ -2257,14 +2257,14 @@
             },
             network: {
                 name: 'Network (ipconfig / DNS)',
-                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
-                    <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                    <div class="text-slate-400">Ethernet adapter Ethernet:</div>
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                    <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                    <div class="text-white">Ethernet adapter Ethernet:</div>
                     <div>&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)</div>
                     <div>&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
                     <div>&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
                     <div>&nbsp;&nbsp;DNS Server . . . . . . . . . . : 10.10.20.10</div>
-                    <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                    <div class="text-white font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
                     <div>&nbsp;&nbsp;Reply from 8.8.8.8: Packets 4/4 OK (11ms)</div>
                 </div>` : offlineMsg('Network CLI')
             }
@@ -2302,9 +2302,9 @@
                 tools: buildL13Tools({
                     cable: {
                         name: 'Cable & Switch / PoE',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-amber-300">Cable Type Detected: Unshielded Cat 5e UTP (routed beside 230V motor)</div>
-                            <div class="text-amber-300">Switch Port Errors: High EMI / CRC frame errors during motor run</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white">Cable Type Detected: Unshielded Cat 5e UTP (routed beside 230V motor)</div>
+                            <div class="text-white">Switch Port Errors: High EMI / CRC frame errors during motor run</div>
                             <div>Link Speed: Dropping 1000 Mbps &rarr; 100 Mbps</div>
                         </div>`
                     }
@@ -2334,10 +2334,10 @@
                 tools: buildL13Tools({
                     wireless: {
                         name: 'Wi-Fi & WAN / ONT',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-amber-300">Room-C AP Radio: 2.4 GHz Channel 4 (Overlapping neighbour APs on Ch 1 &amp; Ch 6!)</div>
-                            <div class="text-amber-300">Co-Channel Interference: 78% airtime congestion</div>
-                            <div class="text-emerald-300">5 GHz Band (Channel 36): Clear, 4% utilisation</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white">Room-C AP Radio: 2.4 GHz Channel 4 (Overlapping neighbour APs on Ch 1 &amp; Ch 6!)</div>
+                            <div class="text-white">Co-Channel Interference: 78% airtime congestion</div>
+                            <div class="text-white">5 GHz Band (Channel 36): Clear, 4% utilisation</div>
                         </div>`
                     }
                 }, true),
@@ -2366,19 +2366,19 @@
                 tools: buildL13Tools({
                     cable: {
                         name: 'Cable & Switch / PoE',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-rose-300">Cable Tester (Blue Patch Lead): Pin 3 OPEN (Broken wire inside plug)</div>
-                            <div class="text-emerald-300">Wall Port 8 Continuity: Pins 1-8 PASS</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white">Cable Tester (Blue Patch Lead): Pin 3 OPEN (Broken wire inside plug)</div>
+                            <div class="text-white">Wall Port 8 Continuity: Pins 1-8 PASS</div>
                             <div>NIC Link LED: OFF</div>
                         </div>`
                     },
                     network: {
                         name: 'Network (ipconfig / DNS)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;Media State . . . . . . . . . : Media disconnected</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;PING: transmit failed. General failure.</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-white">&nbsp;&nbsp;Media State . . . . . . . . . : Media disconnected</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                            <div class="text-white">&nbsp;&nbsp;PING: transmit failed. General failure.</div>
                         </div>`
                     }
                 }, true),
@@ -2407,10 +2407,10 @@
                 tools: buildL13Tools({
                     wireless: {
                         name: 'Wi-Fi & WAN / ONT',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-rose-300">ISP Fibre ONT Box: LOS (Loss of Signal) LED FLASHING RED</div>
-                            <div class="text-rose-300">WAN Uplink: DOWN (No optical light from street cabinet)</div>
-                            <div class="text-emerald-300">Internal LAN &amp; Wi-Fi SSIDs: Up (Local traffic OK)</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white">ISP Fibre ONT Box: LOS (Loss of Signal) LED FLASHING RED</div>
+                            <div class="text-white">WAN Uplink: DOWN (No optical light from street cabinet)</div>
+                            <div class="text-white">Internal LAN &amp; Wi-Fi SSIDs: Up (Local traffic OK)</div>
                         </div>`
                     }
                 }, true),
@@ -2439,10 +2439,10 @@
                 tools: buildL13Tools({
                     cable: {
                         name: 'Cable & Switch / PoE',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-rose-300">Switch Port Gi1/0/22 (AP-NORTH-02): TDR shows break at 28 m in ceiling plenum</div>
-                            <div class="text-rose-300">PoE+ Status: Fault / Open Pair</div>
-                            <div class="text-slate-400">Requires ladder &amp; plenum-rated Cat 6a re-termination</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white">Switch Port Gi1/0/22 (AP-NORTH-02): TDR shows break at 28 m in ceiling plenum</div>
+                            <div class="text-white">PoE+ Status: Fault / Open Pair</div>
+                            <div class="text-white">Requires ladder &amp; plenum-rated Cat 6a re-termination</div>
                         </div>`
                     }
                 }, true),
@@ -2473,12 +2473,12 @@
                 tools: buildL13Tools({
                     network: {
                         name: 'Network (ipconfig / DNS)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;Autoconfiguration IPv4 Address : 169.254.44.12 (APIPA)</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.0.0</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;Default Gateway  . . . . . . . : (blank)</div>
-                            <div class="text-emerald-300 pt-1">Other 11 Training Suite PCs: Valid 10.10.20.x DHCP leases</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-white">&nbsp;&nbsp;Autoconfiguration IPv4 Address : 169.254.44.12 (APIPA)</div>
+                            <div class="text-white">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.0.0</div>
+                            <div class="text-white">&nbsp;&nbsp;Default Gateway  . . . . . . . : (blank)</div>
+                            <div class="text-white pt-1">Other 11 Training Suite PCs: Valid 10.10.20.x DHCP leases</div>
                         </div>`
                     }
                 }, true),
@@ -2507,14 +2507,14 @@
                 tools: buildL13Tools({
                     network: {
                         name: 'Network (ipconfig / DNS)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;IPv4 Address: 10.10.20.77 &bull; Gateway: 10.10.20.1</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;DNS Server  : 192.0.2.99 (Unreachable manual entry)</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;Reply from 8.8.8.8: 4/4 OK (11ms)</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping www.bbc.co.uk</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;Ping request could not find host www.bbc.co.uk</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-white">&nbsp;&nbsp;IPv4 Address: 10.10.20.77 &bull; Gateway: 10.10.20.1</div>
+                            <div class="text-white">&nbsp;&nbsp;DNS Server  : 192.0.2.99 (Unreachable manual entry)</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                            <div class="text-white">&nbsp;&nbsp;Reply from 8.8.8.8: 4/4 OK (11ms)</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping www.bbc.co.uk</div>
+                            <div class="text-white">&nbsp;&nbsp;Ping request could not find host www.bbc.co.uk</div>
                         </div>`
                     }
                 }, true),
@@ -2543,13 +2543,13 @@
                 tools: buildL13Tools({
                     network: {
                         name: 'Network (ipconfig / DNS)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; ipconfig</div>
                             <div>&nbsp;&nbsp;Wi-Fi IPv4: 192.168.1.45 (Home Broadband Router)</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;Corporate VPN Tunnel: Disconnected</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;Reply from 8.8.8.8: 4/4 OK (14ms)</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;SMB (Port 445) to 10.10.20.50: Blocked outside corporate LAN</div>
+                            <div class="text-white">&nbsp;&nbsp;Corporate VPN Tunnel: Disconnected</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                            <div class="text-white">&nbsp;&nbsp;Reply from 8.8.8.8: 4/4 OK (14ms)</div>
+                            <div class="text-white">&nbsp;&nbsp;SMB (Port 445) to 10.10.20.50: Blocked outside corporate LAN</div>
                         </div>`
                     }
                 }, true),
@@ -2578,10 +2578,10 @@
                 tools: buildL13Tools({
                     network: {
                         name: 'Network (ipconfig / DNS)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-rose-300">DHCP Server (DHCP-SRV01): Scope 10.10.20.100-200 &rarr; 101/101 Leases Used (0 Free)</div>
-                            <div class="text-amber-300">DORA Log: Receiving DISCOVER packets, unable to send OFFER (Pool full)</div>
-                            <div class="text-slate-400">Requires Server Admin to expand subnet/scope on DHCP-SRV01</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white">DHCP Server (DHCP-SRV01): Scope 10.10.20.100-200 &rarr; 101/101 Leases Used (0 Free)</div>
+                            <div class="text-white">DORA Log: Receiving DISCOVER packets, unable to send OFFER (Pool full)</div>
+                            <div class="text-white">Requires Server Admin to expand subnet/scope on DHCP-SRV01</div>
                         </div>`
                     }
                 }, true),
@@ -2610,11 +2610,11 @@
                 tools: buildL13Tools({
                     network: {
                         name: 'Network (ipconfig / DNS)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">Public DNS Lookup: netcom-demo.org.uk</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;MX Record : Missing / Invalid mail host target</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;TXT Record: SPF / DMARC record syntax error (SMTP Port 25 mail rejected)</div>
-                            <div class="text-slate-400">Requires Domain Admin / 2nd-Line Network access to public DNS zone</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">Public DNS Lookup: netcom-demo.org.uk</div>
+                            <div class="text-white">&nbsp;&nbsp;MX Record : Missing / Invalid mail host target</div>
+                            <div class="text-white">&nbsp;&nbsp;TXT Record: SPF / DMARC record syntax error (SMTP Port 25 mail rejected)</div>
+                            <div class="text-white">Requires Domain Admin / 2nd-Line Network access to public DNS zone</div>
                         </div>`
                     }
                 }, true),

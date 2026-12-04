@@ -1191,14 +1191,14 @@
     // LESSON 12 SERVICENOW CONSOLE (LESSON 10 FORMAT + 7 UNIFIED TOOLS)
     // =====================================================================
     function buildL12Tools(overrides = {}, systemBoots = true) {
-        const offlineMsg = (toolLabel) => `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 font-mono text-[11px] text-rose-300">
+        const offlineMsg = (toolLabel) => `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 font-mono text-[11px] text-white">
             <div>[${toolLabel} Unavailable] &mdash; Operating system did not start or system has no power.</div>
         </div>`;
 
         const defaults = {
             devmgr: {
                 name: 'Device Manager',
-                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 font-mono text-[11px] text-slate-300">
+                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5 font-mono text-[11px] text-white">
                     <div>Display adapters: NVIDIA / Intel Graphics &mdash; Working properly</div>
                     <div>Network adapters: Intel Ethernet Connection I219-LM &mdash; Working properly</div>
                     <div>Disk drives: Samsung NVMe SSD 512 GB &mdash; Working properly</div>
@@ -1207,7 +1207,7 @@
             },
             taskmgr: {
                 name: 'Task Manager',
-                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white">
                     <div>Overall CPU: 14% (3.6 GHz) &bull; Temp: 52 C &bull; Memory: 41% (6.5 / 16 GB Dual-Channel)</div>
                     <div>Disk 0 (NVMe SSD): Active Time 4% &bull; Page File Commit: Normal</div>
                     <div>Ethernet: Send 0 Kbps / Receive 0 Kbps (Idle)</div>
@@ -1215,7 +1215,7 @@
             },
             eventvwr: {
                 name: 'Event Viewer',
-                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                html: systemBoots ? `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white">
                     <div>Event ID 4624: Workstation logon succeeded (Normal)</div>
                     <div>Event ID 7036: Windows services running normally</div>
                     <div>WHEA-Logger: 0 hardware memory or CPU errors recorded</div>
@@ -1223,7 +1223,7 @@
             },
             bios: {
                 name: 'BIOS / POST & CMOS',
-                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white">
                     <div>POST Status: Single short beep (PASS) &bull; Secure Boot: Enabled &bull; TPM 2.0: Active</div>
                     <div>Boot Order #1: Windows Boot Manager (NVMe SSD)</div>
                     <div>CMOS / RTC Battery (VBAT): 3.04 V (Healthy) &bull; Clock: Accurate</div>
@@ -1231,7 +1231,7 @@
             },
             disk: {
                 name: 'Disk & Drive Health',
-                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white">
                     <div>Drive 0: NVMe SSD 512 GB &bull; Drive Health Status: 98% Healthy</div>
                     <div>Reallocated Sectors: 0 &bull; Drive Temp: 36 C</div>
                     <div>RAID Controller: Not applicable (Single OS volume)</div>
@@ -1239,7 +1239,7 @@
             },
             powerdisp: {
                 name: 'Power & Display',
-                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white">
                     <div>Wall Outlet: 230 V AC (Live) &bull; PSU Rails: +12V=12.02V, +5V=5.01V, +3.3V=3.31V (PASS)</div>
                     <div>Display Output: GPU DisplayPort active &bull; Monitor Input: Matched</div>
                     <div>Panel Condition: Backlight normal, no physical cracks</div>
@@ -1247,15 +1247,15 @@
             },
             network: {
                 name: 'Network (ipconfig / Switch)',
-                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300 min-h-[175px]">
-                    <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                    <div class="text-slate-400">Ethernet adapter Ethernet:</div>
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                    <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                    <div class="text-white">Ethernet adapter Ethernet:</div>
                     <div>&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)</div>
                     <div>&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
                     <div>&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
-                    <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                    <div class="text-white font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
                     <div>&nbsp;&nbsp;Packets: Sent = 4, Received = 4, Lost = 0 (Average = 11ms)</div>
-                    <div class="text-emerald-300">NIC Link LED: Solid Green (1 Gbps) &bull; Switch Port: Healthy</div>
+                    <div class="text-white">NIC Link LED: Solid Green (1 Gbps) &bull; Switch Port: Healthy</div>
                 </div>` : offlineMsg('Network CLI')
             }
         };
@@ -1292,7 +1292,7 @@
                 tools: buildL12Tools({
                     bios: {
                         name: 'BIOS / POST & CMOS',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>POST Audio Monitor: 3 long repeating beeps (Memory detection failure)</div>
                             <div>Diagnostic LED: DRAM amber LED lit on motherboard</div>
                             <div>CMOS Battery: 3.02 V (Healthy)</div>
@@ -1324,9 +1324,9 @@
                 tools: buildL12Tools({
                     taskmgr: {
                         name: 'Task Manager',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>Memory: 32.0 GB DDR4-3200 &bull; Slots Used: 2 of 4</div>
-                            <div class="text-amber-300">Channel Mode: Single-Channel (64-bit) &mdash; DIMM_A1 &amp; DIMM_A2 populated</div>
+                            <div class="text-white">Channel Mode: Single-Channel (64-bit) &mdash; DIMM_A1 &amp; DIMM_A2 populated</div>
                             <div>DIMM_B1: Empty &bull; DIMM_B2: Empty &bull; CPU: 18%</div>
                         </div>`
                     }
@@ -1356,9 +1356,9 @@
                 tools: buildL12Tools({
                     taskmgr: {
                         name: 'Task Manager',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200">
-                            <div class="text-amber-300">Memory: 7.8 / 8.0 GB (98% Used) &bull; Virtual Memory Commit: 14.4 GB</div>
-                            <div class="text-amber-300">Disk 0 (NVMe SSD): Active Time 99% (Heavy Page File swapping)</div>
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white">
+                            <div class="text-white">Memory: 7.8 / 8.0 GB (98% Used) &bull; Virtual Memory Commit: 14.4 GB</div>
+                            <div class="text-white">Disk 0 (NVMe SSD): Active Time 99% (Heavy Page File swapping)</div>
                             <div>CPU: 22% &bull; Temp: 56 C (No thermal throttling)</div>
                         </div>`
                     }
@@ -1388,14 +1388,14 @@
                 tools: buildL12Tools({
                     bios: {
                         name: 'BIOS / POST & CMOS',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-rose-300">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>Inspection Log: LGA-1700 socket pins D12-D15 visibly bent at 45 degrees</div>
                             <div>Power Status: Kept unplugged to prevent CPU short circuit</div>
                         </div>`
                     },
                     powerdisp: {
                         name: 'Power & Display',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-slate-300">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white">
                             <div>Bench PSU Tester: +12V=12.04V, +5V=5.01V, +3.3V=3.31V (PASS)</div>
                             <div>Note: Board not powered on due to socket pin damage</div>
                         </div>`
@@ -1426,10 +1426,10 @@
                 tools: buildL12Tools({
                     eventvwr: {
                         name: 'Event Viewer',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-rose-300">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>WHEA-Logger Event 47: Uncorrectable Machine Check Exception</div>
                             <div>Faulting Module: Registered ECC RDIMM Slot DIMM_C1 (Multi-Bit Error)</div>
-                            <div class="text-slate-400">Asset: FIN-SRV01 &bull; Location: Locked Datacentre Rack B2</div>
+                            <div class="text-white">Asset: FIN-SRV01 &bull; Location: Locked Datacentre Rack B2</div>
                         </div>`
                     }
                 }, true),
@@ -1460,9 +1460,9 @@
                 tools: buildL12Tools({
                     bios: {
                         name: 'BIOS / POST & CMOS',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>System RTC Date: 2000-01-01 00:04:18 &bull; BIOS Settings: Reset to defaults</div>
-                            <div class="text-rose-300">CMOS Battery Sensor (VBAT): 0.42 V (Expected: ~3.00 V CR2032)</div>
+                            <div class="text-white">CMOS Battery Sensor (VBAT): 0.42 V (Expected: ~3.00 V CR2032)</div>
                         </div>`
                     }
                 }, true),
@@ -1491,7 +1491,7 @@
                 tools: buildL12Tools({
                     bios: {
                         name: 'BIOS / POST & CMOS',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>Boot Priority #1: USB Flash Drive (SanDisk 32 GB &mdash; Non-bootable)</div>
                             <div>Boot Priority #2: Windows Boot Manager (Samsung NVMe SSD)</div>
                             <div>CMOS Battery: 3.05 V (Healthy)</div>
@@ -1523,10 +1523,10 @@
                 tools: buildL12Tools({
                     powerdisp: {
                         name: 'Power & Display',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>Wall Outlet: 230 V AC (Live) &bull; PC Power: Running normally</div>
                             <div>Monitor OSD Input: HDMI 1 (No cable connected)</div>
-                            <div class="text-emerald-300">DisplayPort Input: Active 1080p signal detected from GPU</div>
+                            <div class="text-white">DisplayPort Input: Active 1080p signal detected from GPU</div>
                         </div>`
                     }
                 }, true),
@@ -1555,9 +1555,9 @@
                 tools: buildL12Tools({
                     powerdisp: {
                         name: 'Power & Display',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-rose-300">
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white">
                             <div>Wall Outlet Tester (Desks 10, 11, 12): 0 V AC (No mains power at sockets)</div>
-                            <div class="text-emerald-300">PC-10 PSU tested on hallway outlet: +12V/+5V/+3.3V all PASS</div>
+                            <div class="text-white">PC-10 PSU tested on hallway outlet: +12V/+5V/+3.3V all PASS</div>
                         </div>`
                     }
                 }, false),
@@ -1586,9 +1586,9 @@
                 tools: buildL12Tools({
                     powerdisp: {
                         name: 'Power & Display',
-                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200">
-                            <div class="text-emerald-300">External HDMI Monitor: Sharp 1080p desktop image (GPU healthy)</div>
-                            <div class="text-rose-300">Internal Laptop LCD: Physical glass fracture + liquid crystal bleed across right half</div>
+                        html: `<div class="p-3 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white">
+                            <div class="text-white">External HDMI Monitor: Sharp 1080p desktop image (GPU healthy)</div>
+                            <div class="text-white">Internal Laptop LCD: Physical glass fracture + liquid crystal bleed across right half</div>
                         </div>`
                     }
                 }, true),
@@ -1619,13 +1619,13 @@
                 tools: buildL12Tools({
                     network: {
                         name: 'Network (ipconfig / Switch)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-amber-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                            <div class="text-slate-400">Ethernet adapter Ethernet:</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-white">Ethernet adapter Ethernet:</div>
                             <div>&nbsp;&nbsp;Media State . . . . . . . . . : Media disconnected</div>
                             <div>&nbsp;&nbsp;IPv4 Address . . . . . . . . . : (none)</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;PING: transmit failed. General failure.</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                            <div class="text-white">&nbsp;&nbsp;PING: transmit failed. General failure.</div>
                             <div>NIC Rear RJ45 Port: Link LED OFF</div>
                             <div>Physical Check: Retention clip snapped on patch plug</div>
                         </div>`
@@ -1656,12 +1656,12 @@
                 tools: buildL12Tools({
                     network: {
                         name: 'Network (ipconfig / Switch)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; cable-test --port 14</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; cable-test --port 14</div>
                             <div>&nbsp;&nbsp;Wall Port 14 Continuity: Pins 1-8 PASS (Cat 6 straight-through)</div>
-                            <div class="text-amber-300">Patch Panel Port 14 &rarr; Non-PoE Workgroup Switch Port 8</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;PoE Power Output: 0 W (Switch has no PoE support)</div>
-                            <div class="text-emerald-300 pt-1">Adjacent Managed Switch B: Free 802.3at PoE+ ports (up to 30 W)</div>
+                            <div class="text-white">Patch Panel Port 14 &rarr; Non-PoE Workgroup Switch Port 8</div>
+                            <div class="text-white">&nbsp;&nbsp;PoE Power Output: 0 W (Switch has no PoE support)</div>
+                            <div class="text-white pt-1">Adjacent Managed Switch B: Free 802.3at PoE+ ports (up to 30 W)</div>
                         </div>`
                     }
                 }, true),
@@ -1690,16 +1690,16 @@
                 tools: buildL12Tools({
                     network: {
                         name: 'Network (ipconfig / Switch)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                            <div class="text-slate-400">Ethernet adapter Ethernet (DHCP Enabled: No):</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 192.168.99.44 (Static)</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
-                            <div class="text-amber-300">&nbsp;&nbsp;Default Gateway  . . . . . . . : (blank)</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 127.0.0.1</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;Reply from 127.0.0.1: 4/4 OK (NIC TCP/IP stack healthy)</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 10.10.20.50</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;PING: transmit failed (Wrong subnet / missing gateway)</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-amber-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-white">Ethernet adapter Ethernet (DHCP Enabled: No):</div>
+                            <div class="text-white">&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 192.168.99.44 (Static)</div>
+                            <div class="text-white">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
+                            <div class="text-white">&nbsp;&nbsp;Default Gateway  . . . . . . . : (blank)</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 127.0.0.1</div>
+                            <div class="text-white">&nbsp;&nbsp;Reply from 127.0.0.1: 4/4 OK (NIC TCP/IP stack healthy)</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 10.10.20.50</div>
+                            <div class="text-white">&nbsp;&nbsp;PING: transmit failed (Wrong subnet / missing gateway)</div>
                         </div>`
                     }
                 }, true),
@@ -1728,16 +1728,16 @@
                 tools: buildL12Tools({
                     network: {
                         name: 'Network (ipconfig / Switch)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">C:\\&gt; ipconfig</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.105 (DHCP)</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 10.10.20.1</div>
-                            <div class="text-emerald-300">&nbsp;&nbsp;Reply from 10.10.20.1: 4/4 OK, time=1ms (Internal LAN OK)</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;Request timed out (100% loss beyond ISP demarc)</div>
-                            <div class="text-rose-300">ISP Fibre ONT Box: Red LOS (Loss of Signal) alarm LED flashing</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">C:\\&gt; ipconfig</div>
+                            <div class="text-white">&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.105 (DHCP)</div>
+                            <div class="text-white">&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
+                            <div class="text-white">&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 10.10.20.1</div>
+                            <div class="text-white">&nbsp;&nbsp;Reply from 10.10.20.1: 4/4 OK, time=1ms (Internal LAN OK)</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ping 8.8.8.8</div>
+                            <div class="text-white">&nbsp;&nbsp;Request timed out (100% loss beyond ISP demarc)</div>
+                            <div class="text-white">ISP Fibre ONT Box: Red LOS (Loss of Signal) alarm LED flashing</div>
                         </div>`
                     }
                 }, true),
@@ -1766,13 +1766,13 @@
                 tools: buildL12Tools({
                     network: {
                         name: 'Network (ipconfig / Switch)',
-                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-slate-200 min-h-[175px]">
-                            <div class="text-netcom-lime font-bold">Switch Diagnostics: FL2-CORE-SW2</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;System Fault LED: SOLID RED (ASIC / Fan hardware fault)</div>
-                            <div class="text-rose-300">&nbsp;&nbsp;Access Ports Gi1/0/1-48: ALL DOWN</div>
-                            <div class="text-netcom-lime font-bold pt-1">C:\\&gt; ipconfig (Floor 2 Test PC)</div>
+                        html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-rose-500/30 space-y-1 font-mono text-[11px] text-white min-h-[175px]">
+                            <div class="text-white font-bold">Switch Diagnostics: FL2-CORE-SW2</div>
+                            <div class="text-white">&nbsp;&nbsp;System Fault LED: SOLID RED (ASIC / Fan hardware fault)</div>
+                            <div class="text-white">&nbsp;&nbsp;Access Ports Gi1/0/1-48: ALL DOWN</div>
+                            <div class="text-white font-bold pt-1">C:\\&gt; ipconfig (Floor 2 Test PC)</div>
                             <div>&nbsp;&nbsp;Media State: Media disconnected</div>
-                            <div class="text-emerald-300 pt-1">Floor 1 Switch &amp; ISP WAN: Healthy (ping 8.8.8.8 = 11ms)</div>
+                            <div class="text-white pt-1">Floor 1 Switch &amp; ISP WAN: Healthy (ping 8.8.8.8 = 11ms)</div>
                         </div>`
                     }
                 }, true),
