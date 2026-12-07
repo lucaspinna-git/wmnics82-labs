@@ -958,11 +958,35 @@ Address: 151.101.0.81</pre>
                 <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
                     <span class="font-mono text-xs text-sky-300">14.4.2</span> Cloud Deployment Models
                 </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-netcom-lime text-sm block mb-1">Public Cloud</strong>Offered over the internet by a provider (AWS, Azure, Google Cloud) using shared multitenant hardware. Lowest upfront cost.</div>
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-sky-300 text-sm block mb-1">Private Cloud</strong>Dedicated cloud infrastructure exclusive to one organisation (on-premises or hosted) for maximum privacy and compliance.</div>
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-amber-300 text-sm block mb-1">Community Cloud</strong>Shared private cloud infrastructure used by several organisations with similar goals (e.g. NHS trusts or councils).</div>
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-purple-300 text-sm block mb-1">Hybrid Cloud</strong>Combines private and public clouds &mdash; e.g. keeping sensitive records on-premises while bursting web apps to public cloud.</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_cloud_public.svg', 'Public Cloud (Shared Multitenant Hardware)', 'Offered over the internet by providers like AWS, Azure, and Google Cloud using shared hardware for multiple isolated customer organisations.')" class="group relative block w-full h-48 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_cloud_public.svg" alt="Public Cloud architecture diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-slate-300"><strong class="text-netcom-lime text-sm block mb-1">Public Cloud</strong>Offered over the internet by a provider (AWS, Azure, Google Cloud) using shared multitenant hardware. Lowest upfront cost.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_cloud_private.svg', 'Private Cloud (Single Organisation Only)', 'Dedicated cloud hardware exclusive to one organisation (on-premises or hosted) behind a private firewall for maximum privacy and compliance.')" class="group relative block w-full h-48 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_cloud_private.svg" alt="Private Cloud architecture diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-slate-300"><strong class="text-sky-300 text-sm block mb-1">Private Cloud</strong>Dedicated cloud infrastructure exclusive to one organisation (on-premises or hosted) for maximum privacy and compliance.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_cloud_community.svg', 'Community Cloud (Shared Partner Infrastructure)', 'Shared private cloud infrastructure used by partner organisations with common compliance goals (such as NHS trusts or local councils).')" class="group relative block w-full h-48 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_cloud_community.svg" alt="Community Cloud architecture diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-slate-300"><strong class="text-amber-300 text-sm block mb-1">Community Cloud</strong>Shared private cloud infrastructure used by several organisations with similar goals (e.g. NHS trusts or councils).</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_cloud_hybrid.svg', 'Hybrid Cloud (Private + Public Combined)', 'Combines an on-premises Private Cloud for sensitive databases with a Public Cloud connected via encrypted VPN for customer web apps and traffic spikes.')" class="group relative block w-full h-48 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_cloud_hybrid.svg" alt="Hybrid Cloud architecture diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-slate-300"><strong class="text-purple-300 text-sm block mb-1">Hybrid Cloud</strong>Combines private and public clouds &mdash; e.g. keeping sensitive records on-premises while bursting web apps to public cloud.</div>
+                    </div>
                 </div>
             </div>
 
