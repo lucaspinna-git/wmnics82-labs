@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 14: Networked Services, Virtualisation, Cloud & Mobile | Netcom Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        netcom: {
+                            dark: '#12072b',
+                            surface: '#1c0d3f',
+                            card: '#23134a',
+                            lime: '#73f54a',
+                            teal: '#00a8b3',
+                            lavender: '#c6c2cf',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #12072b; color: #f8fafc; }
+        .nav-lo-link.active {
+            background: rgba(115, 245, 74, 0.14);
+            color: #73f54a;
+            border-left-color: #73f54a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f0721; }
+        ::-webkit-scrollbar-thumb { background: #3b286b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #73f54a; }
+        @keyframes snLineFade {
+            from { opacity: 0; transform: translateY(2px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sn-line {
+            opacity: 0;
+            animation: snLineFade 0.22s ease forwards;
+        }
+        @keyframes snBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .sn-cursor {
+            display: inline-block;
+            width: 7px;
+            height: 12px;
+            background: #ffffff;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: snBlink 1s steps(1, end) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row font-sans selection:bg-netcom-lime selection:text-netcom-dark">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-50 bg-[#0c061a]/95 backdrop-blur border-b border-netcom-lime/20 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-netcom-lime shadow-[0_0_8px_#73f54a]"></span>
+            <span class="font-extrabold text-sm tracking-wide text-white">NETCOM</span>
+            <span class="text-[11px] text-netcom-lime bg-netcom-lime/10 px-2 py-0.5 rounded border border-netcom-lime/30 font-bold">WMNICS82</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 w-72 bg-[#0f0721] p-5 border-r border-white/10 overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs">N</div>
+                    <span class="font-black text-white text-sm">Lesson 14 Menu</span>
+                </div>
+                <button id="closeMobileDrawer" class="text-slate-400 hover:text-white p-1" aria-label="Close Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-1.5 text-xs">
+                <a href="#lo-14-1" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">14.1 Networked Host Services</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo14-1-servers" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.1.1 File, Print & Databases</a>
+                    <a href="#lo14-1-webmail" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.1.2 Web & Mail Servers</a>
+                    <a href="#lo14-1-admin" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.1.3 Directory, Time & Logs</a>
+                </div>
+                <a href="#lo-14-2" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">14.2 Troubleshoot Networks</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo14-2-wired" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.2.1 Wired & Speed Faults</a>
+                    <a href="#lo14-2-wireless" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.2.2 Wi-Fi, VoIP & Limited</a>
+                    <a href="#lo14-2-cli" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.2.3 CLI Diagnostic Commands</a>
+                    <a href="#sn-lab-14-2" class="mobile-nav-link block py-1 hover:text-netcom-lime">LAB Network Ticket Sim</a>
+                </div>
+                <a href="#lo-14-3" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">14.3 Client-Side Virtualisation</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo14-3-hypervisors" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.3.1 Type 1 vs Type 2</a>
+                    <a href="#lo14-3-resources" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.3.2 Resources & Security</a>
+                    <a href="#lab-14-3-vbox" class="mobile-nav-link block py-1 hover:text-netcom-lime">LAB VirtualBox Simulator</a>
+                </div>
+                <a href="#lo-14-4" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">14.4 Cloud Concepts</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo14-4-nist" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.4.1 NIST Characteristics</a>
+                    <a href="#lo14-4-deploy" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.4.2 Deployment Models</a>
+                    <a href="#lo14-4-service" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.4.3 SaaS, PaaS & IaaS</a>
+                </div>
+                <a href="#lo-14-5" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">14.5 Mobile & Peripherals</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo14-5-docks" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.5.1 Accessories & Docks</a>
+                    <a href="#lo14-5-cellular" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.5.2 Wi-Fi, 5G & Tethering</a>
+                    <a href="#lo14-5-bt-nfc" class="mobile-nav-link block py-1 hover:text-netcom-lime">14.5.3 Bluetooth & NFC</a>
+                </div>
+                <a href="index.html" class="block p-2 rounded bg-white/5 text-netcom-lavender hover:text-white mt-4">&larr; Back to Lab Hub</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-[260px] min-w-[260px] bg-[#0f0721] border-r border-white/10 sticky top-0 h-screen overflow-y-auto shrink-0 z-40 transition-all duration-300">
+        <div class="p-4 border-b border-white/10 bg-gradient-to-b from-netcom-surface/50 to-transparent">
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs shadow-[0_0_8px_rgba(115,245,74,0.3)]">
+                    N
+                </div>
+                <div>
+                    <div class="text-xs font-black tracking-wide text-white leading-none">Netcom <span class="text-netcom-lime">Training</span></div>
+                    <div class="text-[10px] text-netcom-lime font-bold tracking-wider uppercase mt-0.5">WMNICS82 &bull; Unit 2 &bull; Day 4</div>
+                </div>
+            </div>
+            <div class="text-[11px] text-netcom-lavender font-medium mt-2">Lesson 14 &bull; Baseline Draft</div>
+        </div>
+
+        <nav class="flex-1 px-2 py-3 space-y-1" id="navLinks">
+            <div class="px-2 pb-2 text-[10px] font-extrabold tracking-wider text-netcom-lavender/50 uppercase">Outcomes &amp; Subtopics</div>
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-14-1" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">14.1</span>
+                        <span class="truncate font-bold">Networked Host Services</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo14-1-servers" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.1.1</span>
+                        <span class="truncate">File, Print & Databases</span>
+                    </a>
+                    <a href="#lo14-1-webmail" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.1.2</span>
+                        <span class="truncate">Web & Mail Servers</span>
+                    </a>
+                    <a href="#lo14-1-admin" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.1.3</span>
+                        <span class="truncate">Directory, Time & Logs</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-14-2" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">14.2</span>
+                        <span class="truncate font-bold">Troubleshoot Networks</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo14-2-wired" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.2.1</span>
+                        <span class="truncate">Wired & Speed Faults</span>
+                    </a>
+                    <a href="#lo14-2-wireless" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.2.2</span>
+                        <span class="truncate">Wi-Fi, VoIP & Limited</span>
+                    </a>
+                    <a href="#lo14-2-cli" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.2.3</span>
+                        <span class="truncate">CLI Diagnostic Commands</span>
+                    </a>
+                    <a href="#sn-lab-14-2" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">LAB</span>
+                        <span class="truncate">Network Ticket Sim</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-14-3" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">14.3</span>
+                        <span class="truncate font-bold">Client-Side Virtualisation</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo14-3-hypervisors" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.3.1</span>
+                        <span class="truncate">Type 1 vs Type 2</span>
+                    </a>
+                    <a href="#lo14-3-resources" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.3.2</span>
+                        <span class="truncate">Resources & Security</span>
+                    </a>
+                    <a href="#lab-14-3-vbox" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">LAB</span>
+                        <span class="truncate">VirtualBox Simulator</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-14-4" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">14.4</span>
+                        <span class="truncate font-bold">Cloud Concepts</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo14-4-nist" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.4.1</span>
+                        <span class="truncate">NIST Characteristics</span>
+                    </a>
+                    <a href="#lo14-4-deploy" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.4.2</span>
+                        <span class="truncate">Deployment Models</span>
+                    </a>
+                    <a href="#lo14-4-service" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.4.3</span>
+                        <span class="truncate">SaaS, PaaS & IaaS</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-14-5" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">14.5</span>
+                        <span class="truncate font-bold">Mobile & Peripherals</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo14-5-docks" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.5.1</span>
+                        <span class="truncate">Accessories & Docks</span>
+                    </a>
+                    <a href="#lo14-5-cellular" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.5.2</span>
+                        <span class="truncate">Wi-Fi, 5G & Tethering</span>
+                    </a>
+                    <a href="#lo14-5-bt-nfc" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">14.5.3</span>
+                        <span class="truncate">Bluetooth & NFC</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="p-3 border-t border-white/10 bg-black/20">
+            <a href="index.html" class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-netcom-lavender hover:text-white transition">
+                &larr; Back to Lab Hub
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-netcom-surface via-netcom-card to-[#0f0721] border border-netcom-lime/30 p-6 sm:p-8 shadow-2xl">
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-netcom-lime/15 border border-netcom-lime/40 text-netcom-lime text-xs font-extrabold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-netcom-lime"></span>
+                    CompTIA A+ Core 1 &bull; Lesson 14 Baseline
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+                    Lesson 14: <span class="text-netcom-lime">Network Services, Virtualisation, Cloud &amp; Mobile</span>
+                </h1>
+                <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Baseline lesson reference covering Networked Host Services, Network Troubleshooting, Client-Side Virtualisation, Cloud Concepts, and Mobile Peripherals.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">14.1 Host Services</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">14.2 Troubleshoot Networks</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">14.3 Virtualisation</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">14.4 Cloud Concepts</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">14.5 Mobile &amp; Peripherals</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14.1 Networked Host Services -->
+        <section id="lo-14-1" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">14.1</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 6.5 &bull; Servers &amp; Network Services</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Networked Host Services</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">HTTP/S &bull; SMTP/IMAP &bull; AAA &bull; NTP &bull; SNMP/Syslog</span>
+            </div>
+
+            <!-- Protocol Reference Table from Lesson 13 (Today's 14.1 Protocols Highlighted) -->
+            <div class="rounded-xl bg-slate-900/85 border border-white/10 p-4 overflow-x-auto">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                    <div class="font-bold text-white text-sm">Protocols Shown in the 4-Layer TCP/IP Model</div>
+                    <span class="px-2 py-0.5 rounded bg-netcom-lime/15 border border-netcom-lime/40 text-netcom-lime text-[10px] font-mono font-bold">Highlighted = Detailed in 14.1 Today</span>
+                </div>
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="border-b border-white/10 text-slate-400 font-mono text-[10px] uppercase">
+                            <th class="py-2 pr-3">TCP/IP Layer</th>
+                            <th class="py-2 px-3">Protocol</th>
+                            <th class="py-2 pl-3">What It Does (Plain English)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-slate-300">
+                        <tr><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-white">DHCP</td><td class="py-1.5 pl-3">Automatically gives devices an IP address, subnet mask, gateway, and DNS server.</td></tr>
+                        <tr><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-white">DNS</td><td class="py-1.5 pl-3">Translates website and server names (like <code class="text-sky-300">bbc.co.uk</code>) into IP addresses.</td></tr>
+                        <tr><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-white">FTP</td><td class="py-1.5 pl-3">Transfers files between a client and a server (unencrypted; use SFTP for security).</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">HTTP / HTTPS <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Loads web pages in a browser (HTTPS adds TLS encryption to protect logins and data).</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">SMB <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Shares folders, files, and network printers across Windows networks.</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">SMTP <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Sends outgoing email from your device or between email servers.</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">IMAP / POP3 <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Downloads incoming email (IMAP keeps folders synced across devices; POP3 downloads locally).</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">SSH <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Opens a secure, encrypted remote command-line session to a server or switch.</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">RDP <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Lets a technician view and control a remote Windows desktop screen.</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">Telnet <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Legacy unencrypted remote command-line tool (replaced by SSH in modern networks).</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">LDAP <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Looks up user accounts, passwords, and permissions in directories like Active Directory.</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">SNMP <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Monitors network hardware health (switches, routers, printers) and sends alerts.</td></tr>
+                        <tr class="bg-netcom-lime/[0.08]"><td class="py-1.5 pr-3 text-purple-300 font-bold">Application</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">Syslog <span class="ml-1 px-1.5 py-0.5 rounded bg-netcom-lime/20 text-[9px] uppercase">14.1</span></td><td class="py-1.5 pl-3 text-white">Collects system event and error logs from routers, firewalls, and servers in one place.</td></tr>
+                        <tr><td class="py-1.5 pr-3 text-sky-300 font-bold">Transport</td><td class="py-1.5 px-3 font-mono font-bold text-netcom-lime">TCP</td><td class="py-1.5 pl-3">Reliable delivery using a 3-way handshake, acknowledgements, and resends if packets drop.</td></tr>
+                        <tr><td class="py-1.5 pr-3 text-sky-300 font-bold">Transport</td><td class="py-1.5 px-3 font-mono font-bold text-sky-300">UDP</td><td class="py-1.5 pl-3">Fast, connectionless delivery with no handshake &mdash; used for live audio/video, DNS, and DHCP.</td></tr>
+                        <tr><td class="py-1.5 pr-3 text-netcom-lime font-bold">Internet</td><td class="py-1.5 px-3 font-mono font-bold text-white">IP</td><td class="py-1.5 pl-3">Labels packets with source and destination IP addresses so routers can forward them across networks.</td></tr>
+                        <tr><td class="py-1.5 pr-3 text-amber-300 font-bold">Internet / Link</td><td class="py-1.5 px-3 font-mono font-bold text-amber-300">ARP</td><td class="py-1.5 pl-3">Finds the physical MAC address that matches a local IPv4 address on the same LAN.</td></tr>
+                        <tr><td class="py-1.5 pr-3 text-amber-300 font-bold">Link / Interface</td><td class="py-1.5 px-3 font-mono font-bold text-white">Ethernet / Wi-Fi</td><td class="py-1.5 pl-3">Sends physical frames over copper/fibre cables (Ethernet) or radio waves (Wi-Fi) between NICs.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="lo14-1-servers" class="scroll-mt-12 space-y-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">14.1.1</span> File, Print &amp; Database Servers
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-netcom-lime text-sm">File &amp; Print Servers</div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">File servers</strong> store central shared folders (using <code class="text-white">SMB</code> on Windows or <code class="text-white">NFS</code> on Linux). <strong class="text-white">Print servers</strong> manage shared office queues and drivers so users print to one central queue.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-sky-300 text-sm">Relational Databases (SQL)</div>
+                        <p class="text-slate-300 leading-relaxed">Store structured records in tables of rows and columns linked by keys. Most widely used database type for finance, stock, and ticketing systems.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-amber-300 text-sm">Non-Relational Databases (NoSQL)</div>
+                        <p class="text-slate-300 leading-relaxed">Store flexible, unstructured data using documents, graphs, or key-value pairs &mdash; ideal for web apps and fast-changing data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo14-1-webmail" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">14.1.2</span> Web Servers (HTTP/HTTPS) &amp; Mail Servers (SMTP, POP3, IMAP)
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_web_http.png', 'Web Server Request &amp; Response (HTTP)', 'A browser connects to TCP port 80 (HTTP) using a URL and receives HTML pages or an error code (like 404 Not Found).')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_web_http.png" alt="HTTP client web server diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-white">HTTP (TCP 80):</strong> Sends plain unencrypted web requests by URL and returns HTML/web apps.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_https_padlock.png', 'HTTPS (TLS Encrypted Web Traffic)', 'HTTPS uses TCP port 443 and TLS certificates to encrypt passwords, payments, and web forms.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_https_padlock.png" alt="HTTPS padlock browser icon" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-netcom-lime">HTTPS (TCP 443):</strong> Adds <strong class="text-white">TLS encryption</strong> to protect logins and verify the site&rsquo;s identity.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_mail_smtp.png', 'Mail Transfer with SMTP', 'SMTP sends outgoing email from your client (TCP 587) and between mail servers (TCP 25).')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_mail_smtp.png" alt="SMTP mail delivery diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-amber-300">SMTP (TCP 25 / 587):</strong> Pushes outgoing email from sender to mail server and between domains.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_imap_smtp.png', 'Mailbox Access: POP3 vs. IMAP', 'POP3 (110/995) downloads mail to one PC; IMAP (143/993) syncs folders across phones, tablets, and laptops.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_imap_smtp.png" alt="Configuring IMAP and SMTP email account" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-sky-300">POP3 vs. IMAP:</strong> <strong class="text-white">POP3</strong> (<code class="text-white">110/995</code>) downloads locally; <strong class="text-white">IMAP</strong> (<code class="text-white">143/993</code>) keeps folders synced across devices.</div>
+                    </div>
+                </div>
+                <!-- History Bite: Tim Berners-Lee & the First Web Server at CERN -->
+                <div class="rounded-xl bg-gradient-to-r from-amber-500/[0.12] via-slate-900/90 to-amber-500/[0.05] border border-amber-400/40 p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-5">
+                    <button type="button" onclick="openLightbox('images/c1_cern_www.jpg', 'Tim Berners-Lee at CERN (WorldWideWeb)', 'Tim Berners-Lee with the first WorldWideWeb browser and server running on a NeXT computer at CERN in 1990.')" class="group relative block w-36 sm:w-40 h-40 shrink-0 rounded-xl border border-amber-400/35 bg-slate-950 p-1.5 overflow-hidden text-left">
+                        <img src="images/c1_cern_www.jpg" alt="Tim Berners-Lee at CERN with the first WorldWideWeb browser" class="w-full h-full object-cover object-top rounded-lg group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-amber-300 border border-amber-400/40">Zoom</span>
+                    </button>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <div class="font-bold text-amber-300 text-sm flex items-center gap-2 flex-wrap">
+                                <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono uppercase tracking-wider text-amber-200">History Bite</span>
+                                Tim Berners-Lee &amp; the World&rsquo;s First Web Server
+                            </div>
+                            <span class="font-mono text-[10px] text-amber-200/70">1989&ndash;1990 &bull; CERN</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">
+                            Tim Berners-Lee wrote the <a href="http://cds.cern.ch/record/369245/files/ARCH-WWW-4-010.pdf" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline hover:text-white">first proposal for the World Wide Web</a> in March 1989. Together with Belgian systems engineer Robert Cailliau, it was formalised as <a href="http://cds.cern.ch/record/2639699/files/Proposal_Nov-1990.pdf" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline hover:text-white">a management proposal</a> in November 1990. It outlined principal concepts and defined important terms behind the Web. The document described a &ldquo;hypertext project&rdquo; called &ldquo;WorldWideWeb&rdquo; in which a &ldquo;web&rdquo; of &ldquo;hypertext documents&rdquo; could be viewed by &ldquo;browsers&rdquo;.
+                        </p>
+                        <p class="text-slate-300 leading-relaxed">
+                            By the end of 1990, Tim Berners-Lee had the first Web server and browser up and running at CERN, demonstrating the ideas behind the proposal. He developed code directly on the NeXT computer hosting the first web server and kept it in his office. To prevent it being accidentally switched off, the computer had a hand-written label in red ink: <em class="text-white">&ldquo;This machine is a server. DO NOT POWER IT DOWN!!&rdquo;</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo14-1-admin" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-purple-400 pl-3">
+                    <span class="font-mono text-xs text-purple-300">14.1.3</span> Directory, Authentication (AAA), Remote Access, NTP &amp; Monitoring
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_aaa_radius.png', 'Directory (LDAP) &amp; AAA Server', 'LDAP queries Active Directory; AAA (Authentication, Authorisation, Accounting) uses a Supplicant, NAS, and AAA server (like RADIUS).')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_aaa_radius.png" alt="AAA RADIUS authentication flow" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-purple-300">LDAP &amp; AAA:</strong> <strong class="text-white">LDAP</strong> queries directory logins; <strong class="text-white">AAA</strong> checks identity, permissions, and usage logs across switches/Wi-Fi.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_putty_ssh.png', 'Remote Terminal Access (SSH vs. Telnet vs. RDP)', 'Terminal emulators like PuTTY connect over encrypted SSH (TCP 22) instead of unencrypted Telnet (TCP 23). RDP (3389) provides full GUI desktop access.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_putty_ssh.png" alt="PuTTY SSH terminal client" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-netcom-lime">SSH / Telnet / RDP:</strong> <strong class="text-white">SSH</strong> (<code class="text-white">22</code>) gives encrypted CLI; <strong class="text-white">Telnet</strong> (<code class="text-white">23</code>) is unencrypted legacy; <strong class="text-white">RDP</strong> (<code class="text-white">3389</code>) gives remote GUI.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_snmp_agents.jpg', 'SNMP Network Monitoring', 'SNMP agents on routers, switches, and printers report health metrics and alerts to a central Network Management System.')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_snmp_agents.jpg" alt="SNMP agent and management server diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-sky-300">SNMP &amp; NTP:</strong> <strong class="text-white">SNMP</strong> monitors hardware health; <strong class="text-white">NTP</strong> (<code class="text-white">UDP 123</code>) syncs clocks via Stratum levels (Stratum-0 = atomic clock).</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_syslog_example.png', 'Centralised Syslog Server', 'Syslog collects event, warning, and security logs from firewalls, routers, and servers into one searchable timeline.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_syslog_example.png" alt="OPNsense firewall Syslog output" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-amber-300">Syslog:</strong> Collects system and security logs from many network devices in one central location.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14.2 Troubleshoot Networks -->
+        <section id="lo-14-2" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">14.2</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 6.6 &bull; Diagnostics &amp; Fault Finding</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Troubleshoot Networks</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Wired &bull; Speed &bull; Wi-Fi &bull; VoIP QoS &bull; Limited</span>
+            </div>
+
+            <div id="lo14-2-wired" class="scroll-mt-12 space-y-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">14.2.1</span> Wired Connectivity &amp; Network Speed Issues
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                        <div class="font-bold text-netcom-lime text-sm">Troubleshoot Wired Connectivity</div>
+                        <ul class="space-y-1 text-slate-300 list-disc pl-4 leading-relaxed">
+                            <li>Check patch cords are properly terminated and seated in both the NIC and wall jack.</li>
+                            <li>Test transceivers/NICs using a <strong class="text-white">loopback plug</strong>.</li>
+                            <li>Use a <strong class="text-white">cable tester</strong> to verify structured wall cabling (pins 1&ndash;8).</li>
+                            <li>Verify <strong class="text-white">Ethernet speed &amp; duplex</strong> match on the switch port and PC NIC (auto-negotiation mismatch causes slowdowns/drops).</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2">
+                        <div class="font-bold text-sky-300 text-sm">Troubleshoot Network Speed Issues</div>
+                        <ul class="space-y-1 text-slate-300 list-disc pl-4 leading-relaxed">
+                            <li>Identify the <strong class="text-white">scope</strong>: is it affecting one single user or the entire office?</li>
+                            <li>Check what bandwidth-heavy activity is running (e.g. cloud backups or large updates).</li>
+                            <li>Isolate the fault to a single cable segment or switch port.</li>
+                            <li>Update the <strong class="text-white">network adapter driver</strong> and scan for malware generating background traffic.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo14-2-wireless" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-amber-400 pl-3">
+                    <span class="font-mono text-xs text-amber-300">14.2.2</span> Wireless Issues, VoIP Quality (Latency, Jitter, QoS) &amp; Limited Connectivity
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-amber-300 text-sm">Wireless Faults</div>
+                        <p class="text-slate-300 leading-relaxed">Check if the user is out of range (low <strong class="text-white">RSSI</strong>) or if the <strong class="text-white">SSID broadcast</strong> is hidden. Older <code class="text-white">802.11g/n</code> devices or single-band clients can slow down a shared cell; switch to <code class="text-white">5 GHz</code> where supported.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-sky-300 text-sm">VoIP Issues (Latency, Jitter &amp; QoS)</div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">Latency</strong> is travel delay (in ms); <strong class="text-white">Jitter</strong> is uneven variation in delay causing robotic/choppy audio. Enable <strong class="text-netcom-lime">Quality of Service (QoS)</strong> to give voice packets priority.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-rose-300 text-sm">Limited / No Connectivity</div>
+                        <p class="text-slate-300 leading-relaxed">Often caused by an <strong class="text-white">APIPA (<code class="text-white">169.254.x.x</code>)</strong> address (DHCP unreachable), a missing/wrong <strong class="text-white">Default Gateway</strong>, duplicate static IPs, or a broken <strong class="text-white">DNS</strong> server entry.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo14-2-cli" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">14.2.3</span> Command-Line Tools for Network Troubleshooting
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    When a user says &ldquo;my internet is down&rdquo; or &ldquo;my connection is slow&rdquo;, you can open <strong class="text-white">Command Prompt</strong> (<code class="text-white">C:\&gt;</code>) to test the network step by step. These <strong class="text-white">5 core commands</strong> let you check the computer&rsquo;s IP address, refresh it, test the connection, find where a link breaks, check website name lookup (DNS), and view active network connections.
+                </p>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    You will also see <strong class="text-white">flags</strong> (sometimes called switches) added after a command, starting with a slash or dash such as <code class="text-white">/all</code> or <code class="text-white">-a</code>. We use flags because a command on its own often only shows basic details or runs with default settings. Adding a flag lets you change how the command behaves &mdash; helping you uncover extra information (like DNS servers), run faster checks, or refresh a broken IP address in seconds without clicking through lots of menus.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+                    <!-- ipconfig -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 space-y-2 lg:col-span-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-netcom-lime text-sm font-mono">ipconfig</div>
+                            <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime text-[10px] font-mono">Check &amp; Refresh IP</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">What it is for:</strong> Shows the computer&rsquo;s IP address, Subnet Mask, and Default Gateway (office router), or lets you drop and request a fresh IP address.</p>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">When to use it:</strong> Run <code class="text-white">ipconfig /all</code> first to spot a missing gateway or a stuck <code class="text-amber-300">169.254.x.x</code> address. Run <code class="text-white">ipconfig /release</code> and <code class="text-white">/renew</code> to try getting a fresh IP.</p>
+                        <div class="text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">Common flags:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><code class="text-white">/all</code> &mdash; Shows full network details (including MAC address, DHCP status, and DNS servers).</li>
+                                <li><code class="text-white">/release</code> &mdash; Drops the computer&rsquo;s current IP address.</li>
+                                <li><code class="text-white">/renew</code> &mdash; Asks the DHCP server for a brand-new IP address.</li>
+                                <li><code class="text-white">/flushdns</code> &mdash; Clears old saved website lookups (DNS cache).</li>
+                            </ul>
+                        </div>
+                        <pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10.5px] text-slate-200 overflow-x-auto leading-snug">C:\&gt; ipconfig /all
+   IPv4 Address . . . . . . : 10.10.20.88 (DHCP)
+   Default Gateway  . . . . : 10.10.20.1
+   DNS Servers  . . . . . . : 10.10.20.10</pre>
+                        <div class="pt-1 text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">What the output means:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><strong class="text-white">IPv4 Address:</strong> This PC&rsquo;s network address (<code class="text-white">DHCP</code> = automatic; <code class="text-amber-300">169.254.x.x</code> = no DHCP server found).</li>
+                                <li><strong class="text-white">Default Gateway:</strong> The main office router that sends traffic to the internet. If blank, the PC cannot leave the building.</li>
+                                <li><strong class="text-white">DNS Servers:</strong> The server that turns website names into IP addresses.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Top Tech Tip: 169.254.x.x APIPA -->
+                    <div class="lg:col-span-2 p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row sm:items-start gap-3">
+                        <span class="px-2.5 py-1 rounded bg-amber-400 text-netcom-dark font-extrabold text-[11px] font-mono uppercase shrink-0 self-start">Top Tech Tip</span>
+                        <div class="text-xs text-slate-200 leading-relaxed space-y-2">
+                            <p>
+                                <strong class="text-white">What is a <code class="text-amber-300 font-bold">169.254.x.x</code> address?</strong> This is an <strong class="text-white">APIPA</strong> (<strong class="text-white">Automatic Private IP Addressing</strong>) address &mdash; a built-in backup system in Windows. When a computer asks the DHCP server for an IP address and gets no reply, APIPA automatically creates a temporary <code class="text-amber-300">169.254.x.x</code> address so devices plugged into the same local switch or cable can still talk to each other. If you see this in <code class="text-white">ipconfig</code>, it means the PC could <strong class="text-white">not</strong> reach DHCP (often due to an unplugged cable, Wi-Fi issue, or a full/down DHCP server) and will have <strong class="text-white">no internet access</strong>.
+                            </p>
+                            <p class="text-slate-300">
+                                <strong class="text-white">Why those specific numbers (<code class="text-netcom-lime">10.x</code>, <code class="text-sky-300">172.16&ndash;31.x</code>, <code class="text-amber-300">192.168.x</code>, <code class="text-amber-300">169.254.x</code>)?</strong> In the 1990s, internet standards groups set aside specific unused number blocks inside each old network class so private networks would never clash with real public websites: <strong class="text-white">Class A</strong> (which covers <code class="text-white">0&ndash;127</code>) was given <code class="text-netcom-lime font-bold">10.x.x.x</code> as a clean, easy-to-remember block; <strong class="text-white">Class B</strong> (<code class="text-white">128&ndash;191</code>) was given <code class="text-sky-300 font-bold">172.16&ndash;31.x.x</code> for medium networks (and <code class="text-amber-300 font-bold">169.254.x.x</code> was set aside separately just for APIPA); and <strong class="text-white">Class C</strong> (<code class="text-white">192&ndash;223</code>) was given <code class="text-amber-300 font-bold">192.168.x.x</code> for homes and small offices.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ping -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-amber-300 text-sm font-mono">ping</div>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-[10px] font-mono">Test Connection</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">What it is for:</strong> Sends quick test messages to another device (like your office router <code class="text-white">10.10.20.1</code>) to see if it replies and how fast (<code class="text-white">ms</code>).</p>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">When to use it:</strong> To check if the PC can reach the router or if replies are slow (high <code class="text-white">ms</code>) or timing out.</p>
+                        <div class="text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">Common flags:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><code class="text-white">-t</code> &mdash; Keeps pinging non-stop until you press <code class="text-white">Ctrl + C</code>.</li>
+                                <li><code class="text-white">-n 10</code> &mdash; Sends a set number of test messages (e.g. <code class="text-white">10</code> instead of <code class="text-white">4</code>).</li>
+                                <li><code class="text-white">-4</code> &mdash; Forces the test to use IPv4 addresses.</li>
+                            </ul>
+                        </div>
+                        <pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10.5px] text-slate-200 overflow-x-auto leading-snug">C:\&gt; ping 10.10.20.1
+Reply from 10.10.20.1: bytes=32 time=1ms TTL=64
+Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)</pre>
+                        <div class="pt-1 text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">What the output means:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><strong class="text-white">Reply from ...:</strong> The device answered (<code class="text-white">Request timed out</code> means no answer).</li>
+                                <li><strong class="text-white">bytes=32:</strong> Size of the small test message sent.</li>
+                                <li><strong class="text-white">time=1ms:</strong> Reply speed in milliseconds (<code class="text-white">1ms</code> is instant; over <code class="text-white">100ms</code> feels slow).</li>
+                                <li><strong class="text-white">TTL=64:</strong> How many router steps the message can still travel before expiring.</li>
+                                <li><strong class="text-white">Lost = 0 (0% loss):</strong> Shows if any test messages went missing (<code class="text-white">0%</code> = healthy).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- tracert -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-purple-300 text-sm font-mono">tracert</div>
+                            <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 text-[10px] font-mono">Find Where It Stops</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">What it is for:</strong> Lists each router step between your computer and a remote address so you can see where the path breaks.</p>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">When to use it:</strong> When <code class="text-white">ping</code> fails or is slow and you need to see if the stop is inside the office (Step 1) or outside (Step 2+).</p>
+                        <div class="text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">Common flags:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><code class="text-white">-d</code> &mdash; Shows only IP addresses (skips looking up router names, making it faster).</li>
+                                <li><code class="text-white">-h 10</code> &mdash; Sets the maximum number of router steps to check.</li>
+                            </ul>
+                        </div>
+                        <pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10.5px] text-slate-200 overflow-x-auto leading-snug">C:\&gt; tracert 8.8.8.8
+  1     1 ms     1 ms     1 ms  10.10.20.1
+  2     9 ms     8 ms     9 ms  isp-router.net [198.51.100.1]
+  3     *        *        *     Request timed out.</pre>
+                        <div class="pt-1 text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">What the output means:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><strong class="text-white">1, 2, 3 (left column):</strong> Each router step along the path from your PC.</li>
+                                <li><strong class="text-white">1 ms  1 ms  1 ms:</strong> Three quick speed checks for that step.</li>
+                                <li><strong class="text-white">10.10.20.1 / isp-router.net:</strong> Name and IP address of the router at that step.</li>
+                                <li><strong class="text-white">*  *  *  Request timed out:</strong> That step did not reply, showing where the link stopped.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- nslookup -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-netcom-lime text-sm font-mono">nslookup</div>
+                            <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime text-[10px] font-mono">Check DNS Lookup</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">What it is for:</strong> Checks whether the DNS server can turn a website name (like <code class="text-white">bbc.co.uk</code>) into an IP address.</p>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">When to use it:</strong> When IP addresses work, but websites will not open by name.</p>
+                        <div class="text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">Common flags &amp; options:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><code class="text-white">&lt;website&gt; &lt;DNS IP&gt;</code> &mdash; Asks a specific DNS server (e.g. <code class="text-white">8.8.8.8</code>) instead of your default one.</li>
+                                <li><code class="text-white">-type=MX</code> &mdash; Checks a domain&rsquo;s email servers instead of its website IP.</li>
+                            </ul>
+                        </div>
+                        <pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10.5px] text-slate-200 overflow-x-auto leading-snug">C:\&gt; nslookup bbc.co.uk
+Server:  dc01.netcom-demo.org.uk
+Address: 10.10.20.10
+Name:    bbc.co.uk
+Address: 151.101.0.81</pre>
+                        <div class="pt-1 text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">What the output means:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><strong class="text-white">Server &amp; Address (top):</strong> The DNS server that answered your lookup (<code class="text-white">10.10.20.10</code>).</li>
+                                <li><strong class="text-white">Name &amp; Address (bottom):</strong> The website you asked for and its matching IP address (<code class="text-white">151.101.0.81</code>).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- netstat -->
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-sky-300 text-sm font-mono">netstat</div>
+                            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-mono">View Connections</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">What it is for:</strong> Shows which network connections are currently open and active on the computer.</p>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">When to use it:</strong> To see if an app or service is actively connected or waiting for traffic.</p>
+                        <div class="text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">Common flags:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><code class="text-white">-a</code> &mdash; Shows all active connections and listening ports.</li>
+                                <li><code class="text-white">-n</code> &mdash; Shows raw IP addresses and port numbers instead of names (faster).</li>
+                                <li><code class="text-white">-b</code> &mdash; Shows which program opened each connection (needs Admin).</li>
+                                <li><code class="text-white">-o</code> &mdash; Shows the Process ID (<code class="text-white">PID</code>) of the app using each connection.</li>
+                            </ul>
+                        </div>
+                        <pre class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[10.5px] text-slate-200 overflow-x-auto leading-snug">C:\&gt; netstat -a
+  Proto  Local Address          Foreign Address        State
+  TCP    10.10.20.88:51422      10.10.20.10:445        ESTABLISHED</pre>
+                        <div class="pt-1 text-[11px] text-slate-300 space-y-1">
+                            <div class="font-semibold text-white">What the output means:</div>
+                            <ul class="list-disc pl-4 space-y-0.5">
+                                <li><strong class="text-white">Proto:</strong> Connection type (<code class="text-white">TCP</code> or <code class="text-white">UDP</code>).</li>
+                                <li><strong class="text-white">Local Address:</strong> Your PC&rsquo;s IP and the port number (<code class="text-white">:51422</code>) the app is using.</li>
+                                <li><strong class="text-white">Foreign Address:</strong> The remote server&rsquo;s IP and port (<code class="text-white">:445</code>) it is talking to.</li>
+                                <li><strong class="text-white">State:</strong> <code class="text-white">ESTABLISHED</code> means actively connected; <code class="text-white">LISTENING</code> means waiting for a connection.</li>
+                            </ul>
+                            <div class="pt-1.5">
+                                <div class="font-semibold text-white mb-1">Some common port numbers you may see:</div>
+                                <div class="flex flex-wrap gap-1.5 text-[10.5px] font-mono">
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">21</strong> FTP (File Transfer)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">22</strong> SSH (Secure Shell)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">25</strong> SMTP (Send Email)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">53</strong> DNS (Name Lookup)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">80</strong> HTTP (Web)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">143</strong> IMAP (Receive Email)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">443</strong> HTTPS (Secure Web)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">445</strong> SMB (File Sharing)</span>
+                                    <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-200"><strong class="text-sky-300">3389</strong> RDP (Remote Desktop)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Tech Tip: /? flag -->
+                    <div class="lg:col-span-2 p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center gap-3">
+                        <span class="px-2.5 py-1 rounded bg-amber-400 text-netcom-dark font-extrabold text-[11px] font-mono uppercase shrink-0 self-start sm:self-center">Top Tech Tip</span>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            Forgot a flag? Add <code class="text-amber-300 font-bold">/?</code> after <strong class="text-white">any command</strong> in the Windows Command Line Interface (CLI) &mdash; for example, <code class="text-white">ipconfig /?</code> or <code class="text-white">ping /?</code> &mdash; to print a built-in help guide showing every flag and how to use it.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICENOW CHECKPOINT: LAB 14.2 -->
+        <section id="sn-lab-14-2" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/30 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">LAB 14.2</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">ServiceNow 1st-Line Queue</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Queue: Troubleshoot Networks (5 Incidents)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Inspect the 7 Live Diagnostics tabs, look up unfamiliar error codes or policies in the Knowledge Base (KB) tab, and triage all 5 network incidents.</p>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">5 Incidents &bull; 3 Resolve &bull; 2 Redirect &bull; KB Lookup</span>
+            </div>
+
+            <div id="sn-lab-14-2-console" class="rounded-2xl border-2 border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden font-sans">
+                <!-- ServiceNow Banner -->
+                <div class="bg-[#1b2430] border-b border-slate-700 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">1st-Line Triage</span>
+                        <span class="text-[11px] font-mono text-slate-300">LAB 14.2</span>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <span id="sn-lab-14-2-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 5 Triaged</span>
+                        <button type="button" onclick="snTogglePriorityGuide('sn-lab-14-2')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 text-xs font-bold transition">P1&ndash;P5 Guide</button>
+                        <button type="button" onclick="snResetQueue('sn-lab-14-2')" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
+                        <button type="button" onclick="snValidateQueue('sn-lab-14-2')" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:brightness-110 transition">Validate &amp; Score</button>
+                    </div>
+                </div>
+
+                <!-- Collapsible P1-P5 Priority Guide -->
+                <div id="sn-lab-14-2-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs">
+                    <div class="font-bold text-sky-300 mb-2">ITSM Priority Matrix (Impact &times; Urgency)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">P1 &mdash; Critical</strong>Whole site/core server down or urgent safety/fire risk.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">P2 &mdash; High</strong>Department/floor or key shared printer/AP down.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">P3 &mdash; Moderate</strong>Single user blocked from working normally.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-200 block">P4 &mdash; Low</strong>Single user minor issue with workaround available.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-400 block">P5 &mdash; Planning</strong>Routine request, advice, or scheduled change.</div>
+                    </div>
+                </div>
+
+                <!-- Queue Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#111827] text-slate-400 font-mono uppercase text-[10px] border-b border-slate-700">
+                            <tr>
+                                <th class="px-4 py-2.5">Number</th>
+                                <th class="px-4 py-2.5">Short Description</th>
+                                <th class="px-4 py-2.5">Caller &amp; Channel</th>
+                                <th class="px-4 py-2.5">Domain</th>
+                                <th class="px-4 py-2.5">Priority</th>
+                                <th class="px-4 py-2.5">Routing</th>
+                                <th class="px-4 py-2.5">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sn-lab-14-2-tbody" class="divide-y divide-slate-800 text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Result Box -->
+                <div id="sn-lab-14-2-validation" class="hidden p-4 border-t border-slate-700 text-xs leading-relaxed"></div>
+
+                <!-- Active Record Container -->
+                <div id="sn-lab-14-2-detail" class="p-5 bg-[#0b1120] border-t border-slate-700 space-y-5"></div>
+            </div>
+        </section>
+    
+        <!-- 14.3 Client-Side Virtualisation -->
+        <section id="lo-14-3" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">14.3</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 7.1 &bull; Hypervisors &amp; VMs</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Client-Side Virtualisation</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Type 1 &bull; Type 2 &bull; Sandboxing &bull; VT-x / AMD-V</span>
+            </div>
+
+            <div id="lo14-3-hypervisors" class="scroll-mt-12 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">14.3.1</span> Type 1 vs. Type 2 Hypervisors &amp; Virtualisation Uses
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_hypervisor_type1.png', 'Type 1 (Bare Metal) Hypervisor', 'Installs directly onto physical server hardware with no host OS underneath (e.g. VMware ESXi, Microsoft Hyper-V, Proxmox).')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_hypervisor_type1.png" alt="Type 1 bare metal hypervisor diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-netcom-lime">Type 1 (Bare Metal):</strong> Runs directly on hardware for maximum speed and enterprise server VMs.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_hypervisor_type2.png', 'Type 2 (Host-Based) Hypervisor', 'Installs as an app on top of Windows or macOS (e.g. VirtualBox, VMware Workstation) for testing, labs, and legacy software.')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_hypervisor_type2.png" alt="Type 2 host-based hypervisor diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-sky-300">Type 2 (Host-Based):</strong> Installs on top of your existing desktop OS (Windows/macOS/Linux).</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_hyper_v.png', 'Microsoft Hyper-V Manager', 'Hyper-V manages guest virtual machines, CPU cores, RAM allocation, virtual switches, and checkpoints/snapshots.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_hyper_v.png" alt="Hyper-V Manager console" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-amber-300">Common Uses:</strong> <strong class="text-white">Sandboxing</strong> untrusted apps, running legacy OSs, cross-platform testing, and training labs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo14-3-resources" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">14.3.2</span> Resource Requirements &amp; Virtualisation Security
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-sky-300 text-sm">Host Hardware Requirements</div>
+                        <ul class="space-y-1 text-slate-300 list-disc pl-4 leading-relaxed">
+                            <li><strong class="text-white">CPU:</strong> Multi-core processor with BIOS/UEFI hardware virtualisation enabled (<code class="text-white">Intel VT-x</code> or <code class="text-white">AMD-V</code>).</li>
+                            <li><strong class="text-white">RAM &amp; Storage:</strong> Enough dedicated memory and fast SSD disk space for the host OS <em>plus</em> every running guest VM.</li>
+                            <li><strong class="text-white">Networking:</strong> Virtual switches (Bridged, NAT, or Host-Only) connecting VMs cleanly.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                        <div class="font-bold text-rose-300 text-sm">Virtualisation Security</div>
+                        <p class="text-slate-300 leading-relaxed">VMs still need OS security patches, antivirus, and strong passwords. Keep the hypervisor patched to prevent <strong class="text-white">VM escape</strong> attacks, and isolate test/sandbox VMs from the production corporate LAN.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAB 14.3: Oracle VirtualBox Type 2 Resource Balance Simulator -->
+        <section id="lab-14-3-vbox" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/40 rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">LAB 14.3</span>
+                        <span class="text-xs font-bold text-sky-300 tracking-wider uppercase font-mono">Oracle VirtualBox (Type 2) &bull; Resource Balance Sim</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">VirtualBox Lab: Balance Host &amp; Guest Resources</h2>
+                    <p class="text-xs text-slate-300 mt-1">You are running Oracle VirtualBox on a modest Windows laptop (<strong class="text-white">8 GB RAM, 4 CPU Cores, 100 GB Free SSD</strong>). Pick <strong class="text-white">at least 2 operating systems</strong> to run at the same time, enable BIOS virtualisation, and balance RAM, CPU, and disk so neither the VMs nor your host laptop crash.</p>
+                    <p class="text-xs text-slate-300 mt-1.5"><strong class="text-white">Before you start &mdash; what is BIOS <code class="text-sky-300">VT-x / AMD-V</code>?</strong> It is a built-in CPU feature (<strong class="text-white">Intel VT-x</strong> or <strong class="text-white">AMD-V</strong>) that lets your processor safely run multiple virtual machines at full speed. Many laptops ship with it turned <strong class="text-white">off</strong> by default, so you should always check your system BIOS/UEFI to make sure it is enabled before starting 64-bit VMs in a Type 2 hypervisor.</p>
+                </div>
+                <button type="button" onclick="vboxReset()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">Reset Lab</button>
+            </div>
+
+            <!-- VirtualBox Chrome + Host Specs -->
+            <div class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-2 bg-slate-900 border-b border-slate-800 text-xs">
+                    <div class="flex items-center gap-2 font-mono font-bold text-white">
+                        <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[10px]">VM</span>
+                        <span>Oracle VM VirtualBox Manager (Host: Windows 11 Laptop)</span>
+                    </div>
+                    <button type="button" id="vbox-vtx-btn" onclick="vboxToggleVtx()" class="px-2.5 py-1 rounded text-[11px] font-mono font-bold border transition bg-rose-500/15 text-rose-300 border-rose-400/40">
+                        BIOS VT-x / AMD-V: Disabled (Click to Enable)
+                    </button>
+                </div>
+
+                <!-- Host Resource Meters -->
+                <div class="p-4 border-b border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+                        <div class="flex justify-between font-mono">
+                            <span class="text-slate-300">RAM Used (Host 2 GB + VMs)</span>
+                            <span id="vbox-ram-label" class="font-bold text-netcom-lime">2.0 / 8.0 GB</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="vbox-ram-bar" class="h-full bg-netcom-lime transition-all" style="width:25%"></div>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Windows host needs at least 2 GB RAM free.</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+                        <div class="flex justify-between font-mono">
+                            <span class="text-slate-300">CPU Cores (Host 1 + VMs)</span>
+                            <span id="vbox-cpu-label" class="font-bold text-netcom-lime">1 / 4 Cores</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="vbox-cpu-bar" class="h-full bg-netcom-lime transition-all" style="width:25%"></div>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Windows host needs at least 1 CPU core free.</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-slate-900/90 border border-slate-800 space-y-1.5">
+                        <div class="flex justify-between font-mono">
+                            <span class="text-slate-300">SSD Space (Host 20 GB + VMs)</span>
+                            <span id="vbox-disk-label" class="font-bold text-netcom-lime">20 / 100 GB</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div id="vbox-disk-bar" class="h-full bg-netcom-lime transition-all" style="width:20%"></div>
+                        </div>
+                        <div class="text-[10px] text-slate-400">Keep at least 20 GB free for the host OS.</div>
+                    </div>
+                </div>
+
+                <!-- 3 Guest VMs -->
+                <div id="vbox-vm-grid" class="p-4 grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs"></div>
+
+                <!-- Launch Bar + Output -->
+                <div class="px-4 pb-4 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-3">
+                        <div class="text-[11px] text-slate-400">Tip: Check each OS&rsquo;s minimum specs below its name, and leave enough headroom for Windows.</div>
+                        <button type="button" onclick="vboxPowerOn()" class="px-4 py-2 rounded-lg bg-netcom-lime hover:bg-lime-300 text-netcom-dark font-extrabold text-xs transition shadow-lg">
+                            Start Selected VMs &rarr;
+                        </button>
+                    </div>
+                    <div id="vbox-result" class="hidden p-3.5 rounded-xl border text-xs space-y-1.5"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14.4 Cloud Concepts -->
+        <section id="lo-14-4" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">14.4</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 7.2 &bull; NIST Characteristics &amp; Models</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Cloud Concepts</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">On-Demand &bull; Elasticity &bull; Public/Private/Hybrid &bull; SaaS/PaaS/IaaS</span>
+            </div>
+
+            <div id="lo14-4-nist" class="scroll-mt-12 space-y-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">14.4.1</span> NIST Cloud Characteristics &amp; Key Benefits
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-netcom-lime block mb-1">On-Demand Self-Service</strong>Spin up servers or storage instantly without waiting for IT staff.</div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-sky-300 block mb-1">Broad Network Access</strong>Available from any authorised laptop, phone, or browser over the internet.</div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-amber-300 block mb-1">Resource Pooling</strong>Shared hardware serving many customers (<strong class="text-white">multitenancy</strong>).</div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-purple-300 block mb-1">Rapid Elasticity</strong>Scale capacity up for busy peaks and back down automatically.</div>
+                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-white block mb-1">Measured Service</strong>Metered pay-as-you-go billing based on exact CPU, storage, or bandwidth used.</div>
+                </div>
+            </div>
+
+            <div id="lo14-4-deploy" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">14.4.2</span> Cloud Deployment Models
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-netcom-lime text-sm block mb-1">Public Cloud</strong>Offered over the internet by a provider (AWS, Azure, Google Cloud) using shared multitenant hardware. Lowest upfront cost.</div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-sky-300 text-sm block mb-1">Private Cloud</strong>Dedicated cloud infrastructure exclusive to one organisation (on-premises or hosted) for maximum privacy and compliance.</div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-amber-300 text-sm block mb-1">Community Cloud</strong>Shared private cloud infrastructure used by several organisations with similar goals (e.g. NHS trusts or councils).</div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10"><strong class="text-purple-300 text-sm block mb-1">Hybrid Cloud</strong>Combines private and public clouds &mdash; e.g. keeping sensitive records on-premises while bursting web apps to public cloud.</div>
+                </div>
+            </div>
+
+            <div id="lo14-4-service" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-purple-400 pl-3">
+                    <span class="font-mono text-xs text-purple-300">14.4.3</span> Cloud Service Models (SaaS, PaaS, IaaS) &amp; Cloud File Storage
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_aws_ec2.png', 'IaaS Cloud Dashboard (Amazon EC2)', 'IaaS lets infrastructure teams rent virtual servers, storage, and networking on demand while managing the OS and apps themselves.')" class="lg:col-span-4 group relative block w-full h-44 bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_aws_ec2.png" alt="AWS EC2 IaaS cloud console" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime text-sm">SaaS (End Users)</div>
+                            <p class="text-slate-300 leading-relaxed">Ready-to-use software in a browser (<strong class="text-white">Microsoft 365</strong>, <strong class="text-white">Gmail</strong>, <strong class="text-white">Salesforce</strong>, <strong class="text-white">OneDrive / Dropbox</strong>). Provider manages everything.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300 text-sm">PaaS (Developers)</div>
+                            <p class="text-slate-300 leading-relaxed">Managed platform to build and deploy apps without managing OS patches (<strong class="text-white">Google App Engine</strong>, <strong class="text-white">Azure App Service</strong>).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-amber-300 text-sm">IaaS (IT Admins)</div>
+                            <p class="text-slate-300 leading-relaxed">Rent raw virtual machines, storage, and virtual networks (<strong class="text-white">Amazon EC2</strong>, <strong class="text-white">Azure VMs</strong>). You manage the OS and apps.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Tech Tip: Is SaaS Dead? -->
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <span class="px-2.5 py-1 rounded bg-amber-400 text-netcom-dark font-extrabold text-[11px] font-mono uppercase shrink-0 self-start sm:self-center">Top Tech Tip</span>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        <strong class="text-white">&ldquo;Is SaaS Dead?&rdquo; (AI &amp; Vibe Coding):</strong> Modern AI tools let people &ldquo;vibe code&rdquo; custom mini-apps in minutes instead of buying simple software. However, business <strong class="text-white">SaaS</strong> platforms (like Microsoft 365, Google Workspace, and Salesforce) are far from dead &mdash; companies still rely on them for multi-user security, legal compliance, backups, and 24/7 uptime guarantees that quick one-off apps do not provide.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14.5 Mobile Devices and Peripherals -->
+        <section id="lo-14-5" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">14.5</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 8.1 &bull; Mobile Connections &amp; Peripherals</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Mobile Devices &amp; Peripherals</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">USB-C &bull; Docks &bull; 4G/5G &bull; Hotspots &bull; Bluetooth &bull; NFC</span>
+            </div>
+
+            <div id="lo14-5-docks" class="scroll-mt-12 space-y-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">14.5.1</span> Accessories, Wired Connections &amp; Docking Stations
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_docking_station.png', 'Laptop Docking Station vs. Port Replicator', 'Docking stations connect a laptop or tablet to monitors, Ethernet, power, and USB keyboards with a single USB-C/Thunderbolt cable.')" class="lg:col-span-4 group relative block w-full h-44 bg-[#f1f5f9] rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_docking_station.png" alt="Laptop docking station" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime text-sm">Input Accessories &amp; Wired Ports</div>
+                            <p class="text-slate-300 leading-relaxed">Includes <strong class="text-white">touchpads, trackpads, trackpoints, styluses, and drawing pads</strong>. Wired mobile ports include <strong class="text-white">USB-C</strong> (reversible, power + display), <strong class="text-white">Lightning</strong> (legacy Apple), and <strong class="text-white">Micro-USB</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300 text-sm">Port Replicators vs. Docking Stations</div>
+                            <p class="text-slate-300 leading-relaxed">A <strong class="text-white">port replicator</strong> adds extra USB/video ports; a <strong class="text-white">docking station</strong> turns a laptop or smartphone into a full desktop workstation with power, dual displays, and wired Ethernet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo14-5-cellular" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">14.5.2</span> Wi-Fi, Cellular Data (3G/4G/5G), Hotspots &amp; Tethering
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_mobile_hotspot.png', 'Mobile Hotspot &amp; Tethering Settings', 'Tethering shares a phone&rsquo;s cellular data to a laptop over Wi-Fi (Hotspot), USB cable, or Bluetooth.')" class="lg:col-span-4 group relative block w-full h-44 bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_mobile_hotspot.png" alt="Mobile hotspot settings" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300 text-sm">Wi-Fi, Airplane Mode &amp; Cellular (SIM/eSIM)</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Airplane Mode</strong> disables wireless radios. Cellular generations evolved from <strong class="text-white">3G</strong> (up to 7.2 Mbps) to <strong class="text-white">4G LTE</strong> (300 Mbps) and <strong class="text-netcom-lime">5G</strong> (up to 10 Gbps) using a <strong class="text-white">SIM or embedded eSIM</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-amber-300 text-sm">Tethering vs. Mobile Hotspot</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Tethering</strong> shares mobile data to another device via USB, Bluetooth, or Wi-Fi. A <strong class="text-white">Mobile Hotspot</strong> shares that cellular link specifically as a Wi-Fi network for multiple laptops.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Tech Tip: Mobile Hotspot vs Public Wi-Fi -->
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <span class="px-2.5 py-1 rounded bg-amber-400 text-netcom-dark font-extrabold text-[11px] font-mono uppercase shrink-0 self-start sm:self-center">Top Tech Tip</span>
+                    <p class="text-xs text-slate-200 leading-relaxed">
+                        <strong class="text-white">Hotspot vs. Public Wi-Fi:</strong> When working away from the office, using your phone&rsquo;s password-protected <strong class="text-white">4G/5G Mobile Hotspot</strong> is much safer than open coffee-shop or hotel Wi-Fi. On free public Wi-Fi, strangers share the same local network and attackers can set up fake look-alike hotspots to spy on your traffic.
+                    </p>
+                </div>
+            </div>
+
+            <div id="lo14-5-bt-nfc" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-amber-400 pl-3">
+                    <span class="font-mono text-xs text-amber-300">14.5.3</span> Bluetooth Pairing &amp; Near-Field Communication (NFC)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_win_bt_pair.png', 'Bluetooth Pairing in Windows', 'Bluetooth creates a short-range Personal Area Network (PAN) for headsets, keyboards, and mice after pairing.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_win_bt_pair.png" alt="Windows Bluetooth pairing" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-sky-300">Bluetooth:</strong> Short-range PAN radio (~10 m classic) for headsets, keyboards, and speakers; requires pairing via Settings.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_nfc_payment.png', 'Near-Field Communication (NFC) Tap-to-Pay', 'NFC operates under ~4 cm for contactless payments, security door badges, and quick tap-to-pair Bluetooth setup.')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_nfc_payment.png" alt="NFC contactless mobile payment" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-netcom-lime">NFC:</strong> Ultra-short-range (&lt; 4 cm) wireless for contactless payments, access cards, and instant Bluetooth pairing.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imgLightbox" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeLightbox()">
+        <div class="relative max-w-5xl w-full bg-[#0f0721] border border-netcom-lime/40 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-3">
+            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
+                <div>
+                    <h3 id="lightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
+                    <p id="lightboxCaption" class="text-xs text-slate-300 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/30 text-white text-xs font-bold transition shrink-0">Close (ESC)</button>
+            </div>
+            <div class="flex items-center justify-center bg-slate-950/90 rounded-xl p-2 max-h-[75vh] overflow-auto">
+                <img id="lightboxImg" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+        if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+            if (closeMobileDrawer) closeMobileDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            mobileDrawer.addEventListener('click', (e) => { if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden'); });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            });
+        }
+
+        function openLightbox(src, title, caption) {
+            const modal = document.getElementById('imgLightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = title || '';
+            document.getElementById('lightboxCaption').textContent = caption || '';
+            modal.classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('imgLightbox').classList.add('hidden');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        const navLinks = document.querySelectorAll('.nav-lo-link');
+        const subLinks = document.querySelectorAll('.nav-sub-link');
+        const sections = document.querySelectorAll('main section[id]');
+        const subSections = document.querySelectorAll('main [id^="lo14-"]');
+        if (typeof IntersectionObserver !== 'undefined') {
+            if (sections.length) {
+                const secObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -65% 0px' });
+                sections.forEach(sec => secObserver.observe(sec));
+            }
+            if (subSections.length) {
+                const subObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            subLinks.forEach(link => {
+                                const isMatch = link.getAttribute('href') === '#' + id;
+                                link.classList.toggle('text-netcom-lime', isMatch);
+                                link.classList.toggle('bg-white/5', isMatch);
+                                link.classList.toggle('font-semibold', isMatch);
+                                link.classList.toggle('text-slate-400', !isMatch);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-15% 0px -70% 0px' });
+                subSections.forEach(sub => subObserver.observe(sub));
+            }
+        }
+    </script>
+
+    <script>
+    // =====================================================================
+    // REFINED SERVICENOW CONSOLE ENGINE (UNIFORM TOOLS + KB LOOKUP GATE)
+    // =====================================================================
+    function buildNeutralTools(overrides = {}, systemBoots = true) {
+        const offlineMsg = (toolLabel) => `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-white min-h-[165px]">
+            <div>[${toolLabel} Unavailable] &mdash; Device offline or powered off.</div>
+        </div>`;
+
+        const defaults = {
+            devmgr: {
+                name: 'Device Manager',
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>Network adapters: Intel Ethernet / Wi-Fi &mdash; Working properly</div>
+                    <div>Storage / System devices &mdash; Working properly</div>
+                    <div>No driver errors or yellow warning triangles</div>
+                </div>` : offlineMsg('Device Manager')
+            },
+            hardware: {
+                name: 'Hardware / Physical',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>Power / PSU: Normal &bull; Chassis &amp; fans clean</div>
+                    <div>Physical Ports / Cables: Seated securely, no visible damage</div>
+                    <div>Battery / Consumables: Normal</div>
+                </div>`
+            },
+            network: {
+                name: 'Network / CLI',
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div class="font-bold">C:\\&gt; ipconfig</div>
+                    <div>&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)</div>
+                    <div>&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
+                    <div>&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
+                    <div>&nbsp;&nbsp;DNS Server . . . . . . . . . . : 10.10.20.10</div>
+                </div>` : offlineMsg('Network CLI')
+            },
+            services: {
+                name: 'Services / Logs',
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>System Event Log: No critical kernel or service errors</div>
+                    <div>Print Spooler / DHCP Client / DNS Client: Running</div>
+                    <div>Endpoint Security: Up to date, no active threats</div>
+                </div>` : offlineMsg('Services & Logs')
+            },
+            wireless: {
+                name: 'Wi-Fi / Mobile',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>Corporate Wi-Fi SSID: Netcom-Staff (5 GHz, WPA2-Enterprise)</div>
+                    <div>Signal Strength: -58 dBm &bull; SNR: 32 dB (Good)</div>
+                    <div>Cellular / Bluetooth: Normal</div>
+                </div>`
+            },
+            printer: {
+                name: 'Print / Queue',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>MFD-FLOOR2 Status: Ready &bull; IP: 10.10.20.220</div>
+                    <div>Toner: 74% &bull; Paper Tray 1 (A4): Ready</div>
+                    <div>Active Print Queue: 0 stuck jobs</div>
+                </div>`
+            },
+            remote: {
+                name: 'Remote / User Check',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>User Account: Active, password not locked or expired</div>
+                    <div>Remote Desktop / VPN Agent: Ready</div>
+                    <div>Recent OS Updates: Current</div>
+                </div>`
+            }
+        };
+
+        const merged = {};
+        Object.keys(defaults).forEach(k => {
+            merged[k] = overrides[k] ? overrides[k] : defaults[k];
+        });
+        return merged;
+    }
+
+    const SN_QUEUES = {
+        "sn-lab-14-2": {
+            domains: ["Network", "Hardware", "Wireless", "VoIP", "Infrastructure"],
+            kbArticles: [
+                {
+                    id: "KB-1402",
+                    title: "Fixing Slow Wired Speeds (Speed & Duplex Mismatch)",
+                    tags: "duplex speed slow errors ethernet nic switch auto-negotiation NET-DUP-02",
+                    summary: "Error NET-DUP-02 means one PC network card was locked to a slow manual speed (100 Mbps Half-Duplex) while the office switch runs at 1 Gbps Full-Duplex.",
+                    guidance: "1st-Line Resolve: Change NIC Speed & Duplex back to Auto-Negotiation (1 Gbps Full-Duplex) in Device Manager."
+                },
+                {
+                    id: "KB-1405",
+                    title: "Fixing Choppy or Robotic VoIP Calls (VOIP-QOS-04)",
+                    tags: "voip choppy robotic jitter latency qos voice packets VOIP-QOS-04",
+                    summary: "Error VOIP-QOS-04 means phone calls are choppy because voice traffic is waiting in line behind large file uploads or backups.",
+                    guidance: "1st-Line Resolve: Enable Quality of Service (QoS) voice priority on the office router/switch."
+                },
+                {
+                    id: "KB-1409",
+                    title: "No Free IP Addresses Left (Event ID 1020 / DHCP-POOL-FULL)",
+                    tags: "dhcp scope full apipa 169.254 event 1020 DHCP-POOL-FULL",
+                    summary: "When the DHCP server has 0 free IP addresses left (Event ID 1020), new PCs get a 169.254.x.x address and cannot connect. Running ipconfig /renew on one PC cannot fix a full server.",
+                    guidance: "Escalate (Redirect): Assign to Server / Infrastructure Team to expand the IP address pool."
+                },
+                {
+                    id: "KB-1411",
+                    title: "Weak Wi-Fi Signal vs. Hidden Network",
+                    tags: "wifi rssi -82 dbm range 2.4 ghz 5 ghz hidden ssid",
+                    summary: "If a laptop shows a very weak Wi-Fi signal (-80 dBm or lower) in a far corner, move closer to the Wi-Fi box (AP) or switch to a nearer 5 GHz AP.",
+                    guidance: "1st-Line Resolve: Move device closer or switch to nearby 5 GHz AP."
+                },
+                {
+                    id: "KB-1414",
+                    title: "Floor Switch Main Cable Outage Procedure",
+                    tags: "core switch fibre uplink floor down los",
+                    summary: "If an entire floor goes offline and the main fibre uplink cable shows Loss of Signal (Link DOWN), first-line analysts must not touch the server room racks.",
+                    guidance: "Escalate (Redirect): Assign P2 to 2nd-Line Network Engineering."
+                },
+                {
+                    id: "KB-1418",
+                    title: "Clearing Browser Cache for Slow HTTPS Websites (Distractor)",
+                    tags: "browser cache https slow webpage cookies",
+                    summary: "Only applies when a single website fails to load formatting while network ping and speed tests are normal.",
+                    guidance: "1st-Line Resolve: Clear browser cache and test in private window."
+                }
+            ],
+            incidents: [
+                {
+                    id: "INC-1401",
+                    opened: "09:12",
+                    channel: "Self-Service Portal",
+                    department: "Finance",
+                    caller: "Hannah Patel",
+                    callerRole: "Accounts Assistant",
+                    callerEmail: "h.patel@netcom-demo.org.uk",
+                    shortDesc: "PC-FIN-04 wired network painfully slow (10 Mbps) with file transfer stalls",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Portal Submission &bull; PC-FIN-04</div><p>My wired desktop takes ages to open shared spreadsheets this morning. Colleagues next to me on the same switch are working at full speed.</p></div>`,
+                    requiredKbId: "KB-1402",
+                    idealDomain: "Network",
+                    idealPriority: "P3",
+                    idealRouting: "Resolve",
+                    idealTarget: "Set NIC Speed & Duplex to Auto-Negotiation (1 Gbps Full-Duplex)",
+                    targets: [
+                        { value: "Set NIC Speed & Duplex to Auto-Negotiation (1 Gbps Full-Duplex)", text: "Resolve: Set NIC Speed & Duplex to Auto-Negotiation (1 Gbps Full-Duplex)" },
+                        { value: "Enable QoS voice priority on office router/switch", text: "Resolve: Enable QoS voice priority on office router/switch" },
+                        { value: "2nd-Line Network Engineering", text: "Redirect -> 2nd-Line Network Engineering" },
+                        { value: "Server / Infrastructure Team", text: "Redirect -> Server / Infrastructure Team" }
+                    ],
+                    tools: buildNeutralTools({
+                        devmgr: {
+                            name: "Device Manager",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Intel Ethernet Connection I219-LM &mdash; Working properly</div>
+                                <div>Advanced Link Setting: 100 Mbps Half-Duplex (Manual Override)</div>
+                                <div>Warning Code: NET-DUP-02 (Speed/Duplex Mismatch)</div>
+                            </div>`
+                        },
+                        network: {
+                            name: "Network / CLI",
+                            html: ""
+                        }
+                    }, true),
+                    rationale: "KB-1402 confirms NET-DUP-02 with high CRC errors is a Speed/Duplex mismatch on one PC (P3). Setting the NIC back to Auto-Negotiation resolves it at 1st line."
+                },
+                {
+                    id: "INC-1402",
+                    opened: "09:40",
+                    channel: "Phone Call",
+                    department: "Training",
+                    caller: "Marcus Reid",
+                    callerRole: "Course Coordinator",
+                    callerEmail: "m.reid@netcom-demo.org.uk",
+                    shortDesc: "Laptop keeps dropping Wi-Fi in far corner of Room B",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; Laptop TRN-LT-11</div><p>Whenever I sit at the far corner table in Room B, my Wi-Fi drops off and Teams disconnects. Closer to the doorway it works fine.</p></div>`,
+                    requiredKbId: "",
+                    idealDomain: "Wireless",
+                    idealPriority: "P4",
+                    idealRouting: "Resolve",
+                    idealTarget: "Move laptop closer or connect to nearer 5 GHz Access Point",
+                    targets: [
+                        { value: "Move laptop closer or connect to nearer 5 GHz Access Point", text: "Resolve: Move laptop closer or connect to nearer 5 GHz Access Point" },
+                        { value: "Set NIC Speed & Duplex to Auto-Negotiation (1 Gbps Full-Duplex)", text: "Resolve: Set NIC Speed & Duplex to Auto-Negotiation" },
+                        { value: "2nd-Line Network Engineering", text: "Redirect -> 2nd-Line Network Engineering" },
+                        { value: "Server / Infrastructure Team", text: "Redirect -> Server / Infrastructure Team" }
+                    ],
+                    tools: buildNeutralTools({
+                        wireless: {
+                            name: "Wi-Fi / Mobile",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Connected Wi-Fi Box: AP-CORRIDOR-2G (2.4 GHz)</div>
+                                <div>Signal Strength: Very Weak (-83 dBm)</div>
+                                <div>Nearby Room B Wi-Fi: AP-ROOM-B-5G has Strong Signal (-56 dBm on 5 GHz)</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Single user with weak -83 dBm signal on a distant 2.4 GHz AP while a -56 dBm 5 GHz AP is right in Room B (P4, workaround exists). Switching AP / moving closer resolves it."
+                },
+                {
+                    id: "INC-1403",
+                    opened: "10:15",
+                    channel: "Email",
+                    department: "Customer Support",
+                    caller: "Priya Nair",
+                    callerRole: "Support Lead",
+                    callerEmail: "p.nair@netcom-demo.org.uk",
+                    shortDesc: "Desk VoIP phones sound robotic and choppy during morning backups",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Email &bull; Support Pod VoIP Phones</div><p>Our VoIP desk phones sound robotic and cut out whenever the morning cloud backup runs, though web browsing still works.</p></div>`,
+                    requiredKbId: "KB-1405",
+                    idealDomain: "VoIP",
+                    idealPriority: "P2",
+                    idealRouting: "Resolve",
+                    idealTarget: "Enable Quality of Service (QoS) voice priority on office router/switch",
+                    targets: [
+                        { value: "Enable Quality of Service (QoS) voice priority on office router/switch", text: "Resolve: Enable Quality of Service (QoS) voice priority on office router/switch" },
+                        { value: "Move laptop closer or connect to nearer 5 GHz Access Point", text: "Resolve: Move devices closer to Wi-Fi AP" },
+                        { value: "2nd-Line Network Engineering", text: "Redirect -> 2nd-Line Network Engineering" },
+                        { value: "Server / Infrastructure Team", text: "Redirect -> Server / Infrastructure Team" }
+                    ],
+                    tools: buildNeutralTools({
+                        services: {
+                            name: "Services / Logs",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>VoIP Call Diagnostics: Error VOIP-QOS-04</div>
+                                <div>Call Delay (Latency): 118 ms &bull; Choppy Jitter: 68 ms (Target: under 30 ms)</div>
+                                <div>Voice Priority (QoS): Turned Off (voice waits behind big uploads)</div>
+                                <div>Cloud Backup Upload: Using 94% of office internet speed</div>
+                            </div>`
+                        },
+                        network: {
+                            name: "Network / CLI",
+                            html: ""
+                        }
+                    }, true),
+                    cliDelayMs: 850,
+                    cliResponses: {
+                        "ping 10.10.20.1": [
+                            "Pinging 10.10.20.1 with 32 bytes of data:",
+                            "Reply from 10.10.20.1: bytes=32 time=118ms TTL=64",
+                            "Reply from 10.10.20.1: bytes=32 time=142ms TTL=64",
+                            "Packets: Sent = 2, Received = 2, Lost = 0 (0% loss) - High latency"
+                        ],
+                        "tracert 8.8.8.8": [
+                            "Tracing route to dns.google [8.8.8.8] over a maximum of 30 hops:",
+                            "  1   118 ms   129 ms   142 ms  10.10.20.1",
+                            "  2   134 ms   148 ms   139 ms  isp-router.net [198.51.100.1]",
+                            "  3   145 ms   151 ms   149 ms  dns.google [8.8.8.8]",
+                            "Trace complete."
+                        ],
+                        "netstat -a": [
+                            "Active Connections",
+                            "  Proto  Local Address          Foreign Address        State",
+                            "  TCP    10.10.20.55:52110      backup-cloud:443       ESTABLISHED",
+                            "  UDP    10.10.20.55:5060       voip-pbx:5060          ESTABLISHED"
+                        ]
+                    },
+                    rationale: "Multiple VoIP phones affected (P2). KB-1405 explains that Error VOIP-QOS-04 (high jitter during bulk uploads) is resolved by enabling QoS voice priority."
+                },
+                {
+                    id: "INC-1404",
+                    opened: "11:02",
+                    channel: "Phone Call",
+                    department: "Sales Floor (2nd Floor)",
+                    caller: "Callum Brooks",
+                    callerRole: "Sales Manager",
+                    callerEmail: "c.brooks@netcom-demo.org.uk",
+                    shortDesc: "Entire 2nd Floor lost network and internet access simultaneously",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Urgent Call &bull; 2nd Floor Switch Rack</div><p>All 28 wired PCs and wall APs on the 2nd Floor just lost connection at the exact same moment. Ground floor is unaffected.</p></div>`,
+                    requiredKbId: "",
+                    idealDomain: "Infrastructure",
+                    idealPriority: "P2",
+                    idealRouting: "Redirect",
+                    idealTarget: "2nd-Line Network Engineering",
+                    targets: [
+                        { value: "2nd-Line Network Engineering", text: "Redirect -> 2nd-Line Network Engineering" },
+                        { value: "Server / Infrastructure Team", text: "Redirect -> Server / Infrastructure Team" },
+                        { value: "Set NIC Speed & Duplex to Auto-Negotiation (1 Gbps Full-Duplex)", text: "Resolve: Change NIC Speed & Duplex on one PC" },
+                        { value: "Move laptop closer or connect to nearer 5 GHz Access Point", text: "Resolve: Move laptops closer to AP" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>2nd-Floor Switch: Powered ON, local port lights amber</div>
+                                <div>Main Fibre Uplink Cable: Link DOWN (Loss of Signal)</div>
+                                <div>Requires server-room switch / fibre cable inspection</div>
+                            </div>`
+                        },
+                        network: {
+                            name: "Network / CLI",
+                            html: ""
+                        }
+                    }, true),
+                    cliResponses: {
+                        "ping 10.10.20.1": ["Pinging 10.10.20.1 with 32 bytes of data:", "Request timed out.", "Request timed out.", "Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)"],
+                        "ping 8.8.8.8": ["Pinging 8.8.8.8 with 32 bytes of data:", "Request timed out.", "Request timed out.", "Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)"],
+                        "tracert 8.8.8.8": ["Tracing route to 8.8.8.8 over a maximum of 30 hops:", "  1     *        *        *     Request timed out (Stops at Step 1: 2nd-floor switch)."],
+                        "nslookup bbc.co.uk": ["DNS request timed out.", "    timeout was 2 seconds.", "Server:  UnKnown (10.10.20.10 unreachable)"]
+                    },
+                    rationale: "Entire 2nd floor down due to a fibre uplink SFP Loss of Signal (P2). Core switch fibre hardware must be escalated to 2nd-Line Network Engineering."
+                },
+                {
+                    id: "INC-1405",
+                    opened: "11:35",
+                    channel: "Phone Call",
+                    department: "Training Room C",
+                    caller: "Sophie Bennett",
+                    callerRole: "Training Coordinator",
+                    callerEmail: "s.bennett@netcom-demo.org.uk",
+                    shortDesc: "Six new laptops in Training Room C cannot reach the internet or shared drives",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; Training Room C (6 Laptops)</div><p>We plugged in six new laptops at the desks this morning. They power on fine, but none of them can open any websites or reach shared folders. Older PCs in the room still work.</p></div>`,
+                    requiredKbId: "KB-1409",
+                    idealDomain: "Network",
+                    idealPriority: "P2",
+                    idealRouting: "Redirect",
+                    idealTarget: "Server / Infrastructure Team",
+                    targets: [
+                        { value: "Server / Infrastructure Team", text: "Redirect -> Server / Infrastructure Team" },
+                        { value: "2nd-Line Network Engineering", text: "Redirect -> 2nd-Line Network Engineering" },
+                        { value: "Set NIC Speed & Duplex to Auto-Negotiation (1 Gbps Full-Duplex)", text: "Resolve: Run ipconfig /renew on one laptop" },
+                        { value: "Enable Quality of Service (QoS) voice priority on office router/switch", text: "Resolve: Enable QoS on switch" }
+                    ],
+                    tools: buildNeutralTools({
+                        services: {
+                            name: "Services / Logs",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>DHCP-SRV01 Event ID 1020: DHCP-POOL-FULL</div>
+                                <div>IP Address Pool (10.10.20.100&ndash;200): 101 / 101 Used (0 Free)</div>
+                                <div>Server cannot hand out new IP addresses until the pool is expanded</div>
+                            </div>`
+                        },
+                        network: {
+                            name: "Network / CLI",
+                            html: ""
+                        }
+                    }, true),
+                    cliResponses: {
+                        "ipconfig": ["Windows IP Configuration", "Ethernet adapter Ethernet:", "   Autoconfiguration IPv4 Address : 169.254.71.18", "   Subnet Mask  . . . . . . . . . : 255.255.0.0", "   Default Gateway  . . . . . . . : (blank)"],
+                        "ipconfig /all": ["Windows IP Configuration", "   Host Name . . . . . . . . . . : NETCOM-LT06", "   DHCP Enabled  . . . . . . . . : Yes", "   Autoconfiguration IPv4 Address : 169.254.71.18", "   Subnet Mask . . . . . . . . . : 255.255.0.0", "   Default Gateway . . . . . . . : (blank)"],
+                        "ipconfig /renew": ["Windows IP Configuration", "Could not get a new IP address from the DHCP server. Request timed out (DHCP-POOL-FULL)."],
+                        "ping 10.10.20.1": ["PING: transmit failed. General failure. (No Default Gateway)"],
+                        "ping 8.8.8.8": ["PING: transmit failed. General failure. (No Default Gateway)"],
+                        "tracert 8.8.8.8": ["Unable to transmit trace. (No Default Gateway)"],
+                        "nslookup bbc.co.uk": ["DNS request timed out. No active gateway or DNS server."]
+                    },
+                    rationale: "Multiple users affected (P2). KB-1409 states Event ID 1020 (DHCP-POOL-FULL) means the central DHCP scope has 0 free leases and must be redirected to the Server / Infrastructure Team."
+                }
+            ]
+        }
+    };
+
+    const SN_CLI_CMDS = [
+        'ipconfig /all', 'ipconfig /release', 'ipconfig /renew',
+        'ping 10.10.20.1', 'tracert 8.8.8.8', 'nslookup bbc.co.uk', 'netstat -a', 'cls', 'help'
+    ];
+
+    const SN_STATE = {};
+    Object.keys(SN_QUEUES).forEach(labId => {
+        SN_STATE[labId] = {
+            selectedIdx: 0,
+            activeRecordTab: 'details',
+            activeToolKey: 'devmgr',
+            kbSearch: '',
+            kbFeedback: '',
+            cliTimers: [],
+            answers: SN_QUEUES[labId].incidents.map(() => ({
+                domain: '', priority: '', routing: '', target: '', attachedKb: '',
+                cliHistory: [], ipReleased: false, cliHistIdx: -1
+            }))
+        };
+    });
+
+    function snClearCliTimers(labId) {
+        const st = SN_STATE[labId];
+        if (!st || !st.cliTimers) return;
+        if (typeof clearTimeout === 'function') {
+            st.cliTimers.forEach(id => clearTimeout(id));
+        }
+        st.cliTimers = [];
+    }
+
+    function snEscHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function snGetCliOutput(inc, rawCmd, ans) {
+        const cmd = rawCmd.trim().toLowerCase();
+        const custom = inc.cliResponses || {};
+        const defaults = {
+            'ipconfig': [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)',
+                '   Subnet Mask  . . . . . . . . . : 255.255.255.0',
+                '   Default Gateway  . . . . . . . : 10.10.20.1'
+            ],
+            'ipconfig /all': [
+                'Windows IP Configuration',
+                '   Host Name . . . . . . . . . . : NETCOM-WS01',
+                '   DHCP Enabled  . . . . . . . . : Yes',
+                '   IPv4 Address  . . . . . . . . : 10.10.20.88(Preferred)',
+                '   Subnet Mask . . . . . . . . . : 255.255.255.0',
+                '   Default Gateway . . . . . . . : 10.10.20.1',
+                '   DNS Servers . . . . . . . . . : 10.10.20.10'
+            ],
+            'ipconfig /release': [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 address released. Adapter currently has no IP lease.'
+            ],
+            'ipconfig /renew': [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 Address . . . . . . . . . : 10.10.20.88',
+                '   Subnet Mask  . . . . . . . . . : 255.255.255.0',
+                '   Default Gateway  . . . . . . . : 10.10.20.1'
+            ],
+            'ping 10.10.20.1': [
+                'Pinging 10.10.20.1 with 32 bytes of data:',
+                'Reply from 10.10.20.1: bytes=32 time=1ms TTL=64',
+                'Reply from 10.10.20.1: bytes=32 time=1ms TTL=64',
+                'Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)'
+            ],
+            'ping 8.8.8.8': [
+                'Pinging 8.8.8.8 with 32 bytes of data:',
+                'Reply from 8.8.8.8: bytes=32 time=12ms TTL=117',
+                'Reply from 8.8.8.8: bytes=32 time=11ms TTL=117',
+                'Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)'
+            ],
+            'tracert 8.8.8.8': [
+                'Tracing route to dns.google [8.8.8.8] over a maximum of 30 hops:',
+                '  1     1 ms     1 ms     1 ms  10.10.20.1',
+                '  2     8 ms     9 ms     8 ms  isp-router.net [198.51.100.1]',
+                '  3    12 ms    11 ms    12 ms  dns.google [8.8.8.8]',
+                'Trace complete.'
+            ],
+            'nslookup': [
+                'Default Server:  dc01.netcom-demo.org.uk',
+                'Address:  10.10.20.10'
+            ],
+            'nslookup bbc.co.uk': [
+                'Server:  dc01.netcom-demo.org.uk',
+                'Address:  10.10.20.10',
+                'Name:    bbc.co.uk',
+                'Address:  151.101.0.81'
+            ],
+            'netstat -a': [
+                'Active Connections',
+                '  Proto  Local Address          Foreign Address        State',
+                '  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING',
+                '  TCP    10.10.20.88:51422      10.10.20.10:445        ESTABLISHED'
+            ],
+            'help': [
+                'Available commands: ipconfig /all, ipconfig /release, ipconfig /renew,',
+                'ping 10.10.20.1, tracert 8.8.8.8, nslookup bbc.co.uk, netstat -a, cls'
+            ]
+        };
+
+        if (cmd === 'ipconfig /release') {
+            if (ans) ans.ipReleased = true;
+            return custom['ipconfig /release'] || defaults['ipconfig /release'];
+        }
+        if (cmd === 'ipconfig /renew') {
+            const renewOut = custom['ipconfig /renew'] || defaults['ipconfig /renew'];
+            const failed = renewOut.some(l => /unable|failed|error|pool-full|no dhcp|timed out/i.test(l));
+            if (ans && !failed) ans.ipReleased = false;
+            return renewOut;
+        }
+        if (ans && ans.ipReleased) {
+            if (cmd === 'ipconfig') {
+                return [
+                    'Windows IP Configuration',
+                    'Ethernet adapter Ethernet:',
+                    '   IPv4 Address . . . . . . . . . : 0.0.0.0 (Lease Released)',
+                    '   Subnet Mask  . . . . . . . . . : 0.0.0.0',
+                    '   Default Gateway  . . . . . . . : (none)'
+                ];
+            }
+            if (cmd === 'ipconfig /all') {
+                return [
+                    'Windows IP Configuration',
+                    '   Host Name . . . . . . . . . . : NETCOM-WS01',
+                    '   DHCP Enabled  . . . . . . . . : Yes',
+                    '   IPv4 Address  . . . . . . . . : 0.0.0.0 (Lease Released)',
+                    '   Subnet Mask . . . . . . . . . : 0.0.0.0',
+                    '   Default Gateway . . . . . . . : (none)',
+                    '   DNS Servers . . . . . . . . . : (none)'
+                ];
+            }
+            if (cmd.startsWith('ping ')) {
+                return ['PING: transmit failed. General failure. (No active IP lease — run ipconfig /renew)'];
+            }
+            if (cmd.startsWith('tracert ')) {
+                return ['Unable to transmit trace. (No active IP lease — run ipconfig /renew)'];
+            }
+        }
+
+        if (custom[cmd]) return custom[cmd];
+        return defaults[cmd] || ["'" + rawCmd.trim() + "' is not recognised as an internal or external command. Type help for available commands."];
+    }
+
+    function snRunCli(labId, rawCmd) {
+        const cmd = (rawCmd || '').trim();
+        if (!cmd) return;
+        const st = SN_STATE[labId];
+        const inc = SN_QUEUES[labId].incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        snClearCliTimers(labId);
+        ans.cliHistIdx = -1;
+        const lower = cmd.toLowerCase();
+        if (lower === 'cls' || lower === 'clear') {
+            ans.cliHistory = [];
+            snRenderDetail(labId);
+            return;
+        }
+        if (lower === 'ipconfig /release & /renew') {
+            const targetIncIdx = st.selectedIdx;
+            const relLines = snGetCliOutput(inc, 'ipconfig /release', ans);
+            ans.cliHistory.push({ cmd: 'ipconfig /release', lines: relLines, isNew: true });
+            snRenderDetail(labId);
+            const renLines = snGetCliOutput(inc, 'ipconfig /renew', ans);
+            if (typeof setTimeout === 'function') {
+                const tidStart = setTimeout(() => {
+                    if (st.selectedIdx !== targetIncIdx) return;
+                    ans.cliHistory.push({ cmd: 'ipconfig /renew', lines: [renLines[0]], isNew: true });
+                    const entryIdx = ans.cliHistory.length - 1;
+                    snRenderDetail(labId);
+                    for (let i = 1; i < renLines.length; i++) {
+                        const tid = setTimeout(() => {
+                            if (st.selectedIdx !== targetIncIdx || !ans.cliHistory[entryIdx]) return;
+                            ans.cliHistory[entryIdx].lines.push(renLines[i]);
+                            ans.cliHistory[entryIdx].isNew = true;
+                            snRenderDetail(labId);
+                        }, i * 330);
+                        st.cliTimers.push(tid);
+                    }
+                }, 420);
+                st.cliTimers.push(tidStart);
+            } else {
+                ans.cliHistory.push({ cmd: 'ipconfig /renew', lines: renLines, isNew: true });
+                snRenderDetail(labId);
+            }
+            return;
+        }
+        const lines = snGetCliOutput(inc, cmd, ans);
+        const stepDelay = inc.cliDelayMs || 330;
+        const isStreaming = (lower.startsWith('ping ') || lower.startsWith('tracert ')) && lines.length > 1 && typeof setTimeout === 'function';
+        if (isStreaming) {
+            const targetIncIdx = st.selectedIdx;
+            ans.cliHistory.push({ cmd, lines: [lines[0]], isNew: true });
+            const entryIdx = ans.cliHistory.length - 1;
+            snRenderDetail(labId);
+            for (let i = 1; i < lines.length; i++) {
+                const tid = setTimeout(() => {
+                    if (st.selectedIdx !== targetIncIdx || !ans.cliHistory[entryIdx]) return;
+                    ans.cliHistory[entryIdx].lines.push(lines[i]);
+                    ans.cliHistory[entryIdx].isNew = true;
+                    snRenderDetail(labId);
+                }, i * stepDelay);
+                st.cliTimers.push(tid);
+            }
+        } else {
+            ans.cliHistory.push({ cmd, lines, isNew: true });
+            snRenderDetail(labId);
+        }
+    }
+
+    function snCliKeyDown(e, labId, inp) {
+        const st = SN_STATE[labId];
+        const ans = st.answers[st.selectedIdx];
+        const hist = ans.cliHistory || [];
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!hist.length) return;
+            if (ans.cliHistIdx < 0) ans.cliHistIdx = hist.length - 1;
+            else if (ans.cliHistIdx > 0) ans.cliHistIdx--;
+            inp.value = hist[ans.cliHistIdx].cmd;
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (ans.cliHistIdx < 0) return;
+            if (ans.cliHistIdx < hist.length - 1) {
+                ans.cliHistIdx++;
+                inp.value = hist[ans.cliHistIdx].cmd;
+            } else {
+                ans.cliHistIdx = -1;
+                inp.value = '';
+            }
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            const val = (inp.value || '').trim().toLowerCase();
+            if (!val) return;
+            const match = SN_CLI_CMDS.find(c => c.startsWith(val));
+            if (match) inp.value = match;
+        }
+    }
+
+    function snClearCli(labId) {
+        snClearCliTimers(labId);
+        const st = SN_STATE[labId];
+        st.answers[st.selectedIdx].cliHistory = [];
+        st.answers[st.selectedIdx].cliHistIdx = -1;
+        snRenderDetail(labId);
+    }
+
+    function snTogglePriorityGuide(labId) {
+        const el = document.getElementById(labId + '-pguide');
+        if (el) el.classList.toggle('hidden');
+    }
+
+    function snGetFilteredTargets(inc, routing) {
+        if (!routing) return inc.targets;
+        return inc.targets.filter(t => {
+            if (routing === 'Resolve') return t.text.startsWith('Resolve:');
+            if (routing === 'Redirect') return t.text.startsWith('Redirect ->');
+            return true;
+        });
+    }
+
+    function snIsKbUnlocked(inc, ans) {
+        if (!inc.requiredKbId) return true;
+        return ans.attachedKb === inc.requiredKbId;
+    }
+
+    function snSetKbSearch(labId, query) {
+        SN_STATE[labId].kbSearch = query;
+        snRenderKbList(labId);
+    }
+
+    function snAttachKb(labId, kbId) {
+        const st = SN_STATE[labId];
+        const inc = SN_QUEUES[labId].incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        if (ans.attachedKb === kbId) {
+            ans.attachedKb = '';
+            st.kbFeedback = `Removed ${kbId} from ${inc.id}.`;
+        } else {
+            ans.attachedKb = kbId;
+            st.kbFeedback = `Attached ${kbId} to ${inc.id}.`;
+        }
+        snRenderQueue(labId);
+    }
+
+    function snRenderKbList(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const inc = q.incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        const listEl = document.getElementById(labId + '-kblist');
+        if (!listEl) return;
+        const term = (st.kbSearch || '').trim().toLowerCase();
+        const articles = (q.kbArticles || []).filter(a => {
+            if (!term) return true;
+            return (a.id + ' ' + a.title + ' ' + a.tags + ' ' + a.summary).toLowerCase().includes(term);
+        });
+        if (!articles.length) {
+            listEl.innerHTML = '<div class="p-3 text-xs text-slate-400">No Knowledge Articles match your search. Try another keyword (e.g. error code, device, or symptom).</div>';
+            return;
+        }
+        listEl.innerHTML = articles.map(a => {
+            const attached = ans.attachedKb === a.id;
+            return `<div class="p-3 rounded-xl bg-slate-950 border ${attached ? 'border-netcom-lime/60' : 'border-slate-800'} space-y-1.5 text-xs">
+                <div class="flex items-start justify-between gap-2 flex-wrap">
+                    <div>
+                        <span class="font-mono font-bold text-sky-300 mr-1.5">${a.id}</span>
+                        <span class="font-bold text-white">${a.title}</span>
+                    </div>
+                    <button type="button" onclick="snAttachKb('${labId}', '${a.id}')" class="px-2.5 py-1 rounded text-[11px] font-bold transition shrink-0 ${attached ? 'bg-netcom-lime text-netcom-dark' : 'bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30'}">${attached ? 'Attached' : 'Attach KB to Incident'}</button>
+                </div>
+                <p class="text-slate-300 leading-relaxed">${a.summary}</p>
+                <div class="text-[10px] font-mono text-slate-400">Recommended Action: <span class="text-slate-200">${a.guidance}</span></div>
+            </div>`;
+        }).join('');
+    }
+
+    function snRenderQueue(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const tbody = document.getElementById(labId + '-tbody');
+        const prog = document.getElementById(labId + '-progress');
+        if (!tbody || !q || !st) return;
+
+        let doneCount = 0;
+        tbody.innerHTML = q.incidents.map((inc, idx) => {
+            const ans = st.answers[idx];
+            const isComplete = ans.domain && ans.priority && ans.routing && ans.target;
+            if (isComplete) doneCount++;
+            const isSel = st.selectedIdx === idx;
+            const stateBadge = isComplete
+                ? '<span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-bold text-[10px]">Triaged</span>'
+                : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">New</span>';
+
+            return `<tr onclick="snSelectIncident('${labId}', ${idx})" class="cursor-pointer transition ${isSel ? 'bg-slate-800/90 border-l-4 border-l-netcom-lime' : 'hover:bg-slate-800/40'}">
+                <td class="px-4 py-2.5 font-mono font-bold text-sky-300 whitespace-nowrap">${inc.id}</td>
+                <td class="px-4 py-2.5 text-white font-semibold">${inc.shortDesc}</td>
+                <td class="px-4 py-2.5 text-slate-300 text-[11px]">${inc.caller}<div class="text-[10px] text-slate-400">${inc.channel}</div></td>
+                <td class="px-4 py-2.5 font-mono text-[11px] text-slate-300">${ans.domain || '&mdash;'}</td>
+                <td class="px-4 py-2.5 font-mono text-[11px] text-slate-300">${ans.priority || '&mdash;'}</td>
+                <td class="px-4 py-2.5 font-mono text-[11px] ${ans.routing === 'Resolve' ? 'text-netcom-lime' : ans.routing === 'Redirect' ? 'text-sky-300' : 'text-slate-400'}">${ans.routing || '&mdash;'}</td>
+                <td class="px-4 py-2.5">${stateBadge}</td>
+            </tr>`;
+        }).join('');
+
+        if (prog) prog.textContent = `${doneCount} / ${q.incidents.length} Triaged`;
+        snRenderDetail(labId);
+    }
+
+    function snSelectIncident(labId, idx) {
+        SN_STATE[labId].selectedIdx = idx;
+        SN_STATE[labId].kbFeedback = '';
+        snRenderQueue(labId);
+    }
+
+    function snSwitchRecordTab(labId, tab) {
+        SN_STATE[labId].activeRecordTab = tab;
+        snRenderDetail(labId);
+    }
+
+    function snSwitchTool(labId, toolKey) {
+        SN_STATE[labId].activeToolKey = toolKey;
+        snRenderDetail(labId);
+    }
+
+    function snUpdateField(labId, field, val) {
+        const st = SN_STATE[labId];
+        const inc = SN_QUEUES[labId].incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        ans[field] = val;
+        if (field === 'routing') {
+            const valid = snGetFilteredTargets(inc, val).map(t => t.value);
+            if (!valid.includes(ans.target)) ans.target = '';
+        }
+        snRenderQueue(labId);
+    }
+
+    function snRenderDetail(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const inc = q.incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        const container = document.getElementById(labId + '-detail');
+        if (!container) return;
+
+        const kbUnlocked = snIsKbUnlocked(inc, ans);
+        const domainOpts = q.domains.map(d => `<option value="${d}" ${ans.domain === d ? 'selected' : ''}>${d}</option>`).join('');
+        const prioOpts = ['P1', 'P2', 'P3', 'P4', 'P5'].map(p => `<option value="${p}" ${ans.priority === p ? 'selected' : ''}>${p}</option>`).join('');
+        const filteredTargets = snGetFilteredTargets(inc, ans.routing);
+        const targetOpts = filteredTargets.map(t => `<option value="${t.value}" ${ans.target === t.value ? 'selected' : ''}>${t.text}</option>`).join('');
+
+        const toolTabsHtml = Object.keys(inc.tools).map(k => {
+            const active = st.activeToolKey === k;
+            return `<button type="button" onclick="snSwitchTool('${labId}', '${k}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${active ? 'bg-netcom-lime text-netcom-dark' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">${inc.tools[k].name}</button>`;
+        }).join('');
+
+        const activeToolHtml = (inc.tools[st.activeToolKey] && inc.tools[st.activeToolKey].html) || '';
+
+        let tabBody = '';
+        if (st.activeRecordTab === 'details') {
+            tabBody = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+                        <div class="text-[10px] font-mono uppercase text-slate-400">Caller</div>
+                        <div class="font-bold text-white">${inc.caller}</div>
+                        <div class="text-slate-300">${inc.callerRole} (${inc.department})</div>
+                        <div class="text-sky-300 font-mono text-[11px]">${inc.callerEmail}</div>
+                    </div>
+                    <div class="md:col-span-2 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 leading-relaxed">
+                        <div class="text-[10px] font-mono uppercase text-slate-400 mb-1.5">Reported Symptom Log</div>
+                        ${inc.symptomLog}
+                    </div>
+                </div>
+            `;
+        } else if (st.activeRecordTab === 'diagnostics') {
+            if (st.activeToolKey === 'network') {
+                const cliBtns = [
+                    'ipconfig /all', 'ipconfig /release & /renew',
+                    'ping 10.10.20.1', 'tracert 8.8.8.8', 'nslookup bbc.co.uk', 'netstat -a'
+                ].map(c => `<button type="button" onclick="snRunCli('${labId}', '${c}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono text-[10px] transition">${c}</button>`).join('');
+
+                const histHtml = (ans.cliHistory || []).map((entry, idx) => {
+                    const isLast = idx === ans.cliHistory.length - 1;
+                    const outLines = entry.lines.map((ln, li) => {
+                        const cls = (isLast && entry.isNew) ? 'sn-line' : '';
+                        const delay = (isLast && entry.isNew) ? `style="animation-delay:${li * 85}ms"` : '';
+                        return `<div class="${cls} whitespace-pre-wrap" ${delay}>${snEscHtml(ln)}</div>`;
+                    }).join('');
+                    entry.isNew = false;
+                    return `<div class="space-y-0.5 pt-1"><div class="font-bold">C:\\&gt; ${snEscHtml(entry.cmd)}</div>${outLines}</div>`;
+                }).join('');
+
+                tabBody = `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">${toolTabsHtml}</div>
+                        <div class="bg-black rounded-xl border border-slate-800 overflow-hidden font-mono text-[11px] text-white">
+                            <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[10px] text-slate-300 select-none">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 text-white font-bold text-[9px]">C:\\</span>
+                                    <span>Command Prompt</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-400" aria-hidden="true">
+                                    <span>_</span><span>&#9633;</span><span>&times;</span>
+                                </div>
+                            </div>
+                            <div class="p-3.5 space-y-2.5 min-h-[210px] flex flex-col justify-between">
+                                <div class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-800">
+                                    <span class="text-[10px] text-slate-400 mr-1">Commands:</span>
+                                    ${cliBtns}
+                                    <button type="button" onclick="snClearCli('${labId}')" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-[10px] transition ml-auto">Clear</button>
+                                </div>
+                                <div id="${labId}-toolout" class="space-y-1 max-h-60 overflow-y-auto text-white flex-1">
+                                    ${histHtml}
+                                </div>
+                                <form onsubmit="event.preventDefault(); const inp=this.querySelector('input'); snRunCli('${labId}', inp.value); inp.value='';" class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                                    <span class="font-bold shrink-0">C:\\&gt;</span>
+                                    <span class="sn-cursor" aria-hidden="true"></span>
+                                    <input type="text" id="${labId}-cli-input" onkeydown="snCliKeyDown(event, '${labId}', this)" placeholder="Type a command or click a button above..." aria-label="Command Prompt input" class="flex-1 bg-transparent text-white font-mono font-bold text-[11px] focus:outline-none ml-1 placeholder:text-slate-500 placeholder:font-normal">
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                tabBody = `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">${toolTabsHtml}</div>
+                        <div id="${labId}-toolout">${activeToolHtml}</div>
+                    </div>
+                `;
+            }
+        } else {
+            tabBody = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" value="${(st.kbSearch || '').replace(/"/g, '&quot;')}" oninput="snSetKbSearch('${labId}', this.value)" placeholder="Search Knowledge Base by error code, device, or symptom..." class="flex-1 min-w-[220px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-netcom-lime focus:outline-none">
+                        <button type="button" onclick="snSetKbSearch('${labId}', '')" class="px-2.5 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700">Clear</button>
+                    </div>
+                    ${st.kbFeedback ? `<div class="p-2.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700">${st.kbFeedback}</div>` : ''}
+                    <div id="${labId}-kblist" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+                </div>
+            `;
+        }
+
+        const kbBanner = '';
+
+        container.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-700 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs font-bold text-sky-300">${inc.id}</span>
+                        <span class="text-xs text-slate-400">&bull; Opened ${inc.opened} via ${inc.channel}</span>
+                        ${ans.attachedKb ? `<span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono text-[10px] font-bold">${ans.attachedKb}</span>` : ''}
+                    </div>
+                    <h3 class="text-base font-bold text-white mt-0.5">${inc.shortDesc}</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
+                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'details')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'details' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Incident Details</button>
+                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'diagnostics')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'diagnostics' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Live Diagnostics (7 Tools)</button>
+                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'kb')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'kb' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Knowledge Base (KB)</button>
+                </div>
+            </div>
+
+            ${tabBody}
+            ${kbBanner}
+
+            <!-- Triage Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-800 text-xs">
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">1. Domain</label>
+                    <select onchange="snUpdateField('${labId}', 'domain', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">-- Select Domain --</option>
+                        ${domainOpts}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">2. Priority</label>
+                    <select onchange="snUpdateField('${labId}', 'priority', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">-- Select Priority --</option>
+                        ${prioOpts}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">3. Routing</label>
+                    <select onchange="snUpdateField('${labId}', 'routing', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">-- Resolve or Redirect --</option>
+                        <option value="Resolve" ${ans.routing === 'Resolve' ? 'selected' : ''}>Resolve (1st-Line Fix)</option>
+                        <option value="Redirect" ${ans.routing === 'Redirect' ? 'selected' : ''}>Redirect (Escalate Team)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">4. Action / Target Team</label>
+                    <select onchange="snUpdateField('${labId}', 'target', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">${ans.routing ? '-- Select ' + ans.routing + ' Option --' : '-- Choose Routing First --'}</option>
+                        ${targetOpts}
+                    </select>
+                </div>
+            </div>
+        `;
+        if (st.activeRecordTab === 'kb') snRenderKbList(labId);
+        if (st.activeRecordTab === 'diagnostics') {
+            const outWrap = document.getElementById(labId + '-toolout');
+            if (outWrap) {
+                const lines = outWrap.querySelectorAll('div > div');
+                lines.forEach((el, idx) => {
+                    if (!el.classList.contains('sn-line') && !el.closest('.space-y-0\\.5')) {
+                        el.classList.add('sn-line');
+                        el.style.animationDelay = (idx * 95) + 'ms';
+                    }
+                });
+                if (st.activeToolKey === 'network') {
+                    outWrap.scrollTop = outWrap.scrollHeight;
+                }
+            }
+        }
+    }
+
+    function snValidateQueue(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const box = document.getElementById(labId + '-validation');
+        if (!box) return;
+
+        let score = 0;
+        const rows = q.incidents.map((inc, idx) => {
+            const ans = st.answers[idx];
+            const kbOk = snIsKbUnlocked(inc, ans);
+            const ok = kbOk &&
+                       ans.domain === inc.idealDomain &&
+                       ans.priority === inc.idealPriority &&
+                       ans.routing === inc.idealRouting &&
+                       ans.target === inc.idealTarget;
+            if (ok) score++;
+            return `<div class="p-2.5 rounded-lg border ${ok ? 'bg-netcom-lime/10 border-netcom-lime/40' : 'bg-rose-500/10 border-rose-400/40'}">
+                <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${inc.id}: ${ok ? 'PASS' : 'REVIEW'} &mdash; Expected ${inc.idealDomain}, ${inc.idealPriority}, ${inc.idealRouting} (${inc.idealTarget})${inc.requiredKbId ? ' [' + inc.requiredKbId + ']' : ''}</div>
+                <div class="text-slate-300 mt-1">${inc.rationale}</div>
+            </div>`;
+        }).join('');
+
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="space-y-2">
+            <div class="font-extrabold text-sm ${score === q.incidents.length ? 'text-netcom-lime' : 'text-amber-300'}">Queue Score: ${score} / ${q.incidents.length}</div>
+            ${rows}
+        </div>`;
+    }
+
+    function snResetQueue(labId) {
+        snClearCliTimers(labId);
+        SN_STATE[labId].answers = SN_QUEUES[labId].incidents.map(() => ({
+            domain: '', priority: '', routing: '', target: '', attachedKb: '',
+            cliHistory: [], ipReleased: false, cliHistIdx: -1
+        }));
+        SN_STATE[labId].selectedIdx = 0;
+        SN_STATE[labId].kbSearch = '';
+        SN_STATE[labId].kbFeedback = '';
+        const box = document.getElementById(labId + '-validation');
+        if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+        snRenderQueue(labId);
+    }
+
+    Object.keys(SN_QUEUES).forEach(labId => {
+        if (document.getElementById(labId + '-tbody')) snRenderQueue(labId);
+    });
+    </script>
+    
+<script>
+    const VBOX_HOST = { totalRam: 8, hostRam: 2, totalCpu: 4, hostCpu: 1, totalDisk: 100, hostDisk: 20 };
+    const VBOX_VMS = [
+        { id: 'win11', name: 'Windows 11 Lab', tag: 'Heavyweight OS', minRam: 4, minCpu: 2, minDisk: 35, maxRam: 6, maxCpu: 3, maxDisk: 60, ramStep: 0.5, enabled: true, ram: 2, cpu: 1, disk: 25 },
+        { id: 'ubuntu', name: 'Ubuntu Desktop', tag: 'Medium OS', minRam: 2, minCpu: 1, minDisk: 20, maxRam: 5, maxCpu: 3, maxDisk: 50, ramStep: 0.5, enabled: true, ram: 2, cpu: 1, disk: 20 },
+        { id: 'lubuntu', name: 'Lubuntu (Lightweight)', tag: 'Light Linux', minRam: 1, minCpu: 1, minDisk: 12, maxRam: 4, maxCpu: 3, maxDisk: 40, ramStep: 0.5, enabled: false, ram: 1, cpu: 1, disk: 15 }
+    ];
+    let VBOX_VTX = false;
+
+    function vboxToggleVtx() {
+        VBOX_VTX = !VBOX_VTX;
+        const btn = document.getElementById('vbox-vtx-btn');
+        if (btn) {
+            btn.className = 'px-2.5 py-1 rounded text-[11px] font-mono font-bold border transition ' + (VBOX_VTX
+                ? 'bg-netcom-lime/15 text-netcom-lime border-netcom-lime/40'
+                : 'bg-rose-500/15 text-rose-300 border-rose-400/40');
+            btn.textContent = VBOX_VTX ? 'BIOS VT-x / AMD-V: Enabled' : 'BIOS VT-x / AMD-V: Disabled (Click to Enable)';
+        }
+    }
+
+    function vboxUpdateTotals() {
+        let vmRam = 0, vmCpu = 0, vmDisk = 0;
+        VBOX_VMS.forEach(v => {
+            if (v.enabled) { vmRam += v.ram; vmCpu += v.cpu; vmDisk += v.disk; }
+        });
+        const usedRam = VBOX_HOST.hostRam + vmRam;
+        const usedCpu = VBOX_HOST.hostCpu + vmCpu;
+        const usedDisk = VBOX_HOST.hostDisk + vmDisk;
+
+        const setMeter = (id, used, total, unit) => {
+            const lbl = document.getElementById(`vbox-${id}-label`);
+            const bar = document.getElementById(`vbox-${id}-bar`);
+            const over = used > total;
+            const tight = used === total;
+            const col = over ? 'text-rose-400' : (tight ? 'text-amber-300' : 'text-netcom-lime');
+            const bg = over ? 'bg-rose-500' : (tight ? 'bg-amber-400' : 'bg-netcom-lime');
+            if (lbl) { lbl.className = 'font-bold ' + col; lbl.textContent = `${used} / ${total} ${unit}`; }
+            if (bar) { bar.className = 'h-full transition-all ' + bg; bar.style.width = Math.min(100, Math.round((used / total) * 100)) + '%'; }
+        };
+        setMeter('ram', usedRam, VBOX_HOST.totalRam, 'GB');
+        setMeter('cpu', usedCpu, VBOX_HOST.totalCpu, 'Cores');
+        setMeter('disk', usedDisk, VBOX_HOST.totalDisk, 'GB');
+    }
+
+    function vboxRenderVms() {
+        const grid = document.getElementById('vbox-vm-grid');
+        if (!grid) return;
+        grid.innerHTML = VBOX_VMS.map((v, idx) => `
+            <div class="p-3.5 rounded-xl border transition space-y-3 ${v.enabled ? 'bg-slate-900 border-netcom-lime/50' : 'bg-slate-900/40 border-slate-800 opacity-75'}">
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <div class="font-bold text-white text-sm">${v.name}</div>
+                        <div class="text-[10px] font-mono text-slate-400">Min: ${v.minRam} GB RAM &bull; ${v.minCpu} CPU &bull; ${v.minDisk} GB SSD</div>
+                    </div>
+                    <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                        <input type="checkbox" ${v.enabled ? 'checked' : ''} onchange="vboxToggleVm(${idx}, this.checked)" class="accent-netcom-lime w-4 h-4">
+                        <span class="text-[11px] font-mono font-bold ${v.enabled ? 'text-netcom-lime' : 'text-slate-400'}">${v.enabled ? 'Selected' : 'Off'}</span>
+                    </label>
+                </div>
+                <div class="space-y-2 ${v.enabled ? '' : 'pointer-events-none opacity-50'}">
+                    <div>
+                        <div class="flex justify-between text-[11px] font-mono mb-0.5"><span class="text-slate-300">Base Memory</span><span class="text-white font-bold">${v.ram} GB</span></div>
+                        <input type="range" min="1" max="${v.maxRam}" step="${v.ramStep}" value="${v.ram}" oninput="vboxSetField(${idx}, 'ram', parseFloat(this.value))" class="w-full accent-netcom-lime">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] font-mono mb-0.5"><span class="text-slate-300">Processors</span><span class="text-white font-bold">${v.cpu} Core${v.cpu > 1 ? 's' : ''}</span></div>
+                        <input type="range" min="1" max="${v.maxCpu}" step="1" value="${v.cpu}" oninput="vboxSetField(${idx}, 'cpu', parseInt(this.value, 10))" class="w-full accent-sky-400">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[11px] font-mono mb-0.5"><span class="text-slate-300">Virtual Hard Disk</span><span class="text-white font-bold">${v.disk} GB</span></div>
+                        <input type="range" min="10" max="${v.maxDisk}" step="5" value="${v.disk}" oninput="vboxSetField(${idx}, 'disk', parseInt(this.value, 10))" class="w-full accent-amber-400">
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        vboxUpdateTotals();
+    }
+
+    function vboxToggleVm(idx, checked) {
+        VBOX_VMS[idx].enabled = checked;
+        vboxRenderVms();
+    }
+
+    function vboxSetField(idx, field, val) {
+        VBOX_VMS[idx][field] = val;
+        vboxRenderVms();
+    }
+
+    function vboxPowerOn() {
+        const res = document.getElementById('vbox-result');
+        if (!res) return;
+        res.classList.remove('hidden');
+        const active = VBOX_VMS.filter(v => v.enabled);
+        if (active.length < 2) {
+            res.className = 'p-3.5 rounded-xl border text-xs space-y-1 bg-amber-500/10 border-amber-400/40 text-amber-200';
+            res.innerHTML = '<div class="font-bold text-amber-300">Select at least 2 VMs</div><div>Tick at least two operating systems above to test running them side-by-side.</div>';
+            return;
+        }
+        if (!VBOX_VTX) {
+            res.className = 'p-3.5 rounded-xl border text-xs space-y-1 bg-rose-500/10 border-rose-400/40 text-rose-200';
+            res.innerHTML = '<div class="font-bold text-rose-300">Boot Failed: VT-x / AMD-V Disabled</div><div>64-bit guest VMs cannot start until hardware virtualisation is enabled in BIOS/UEFI (click the toggle at the top right).</div>';
+            return;
+        }
+        const under = active.filter(v => v.ram < v.minRam || v.cpu < v.minCpu || v.disk < v.minDisk);
+        if (under.length) {
+            const msgs = under.map(v => {
+                const gaps = [];
+                if (v.ram < v.minRam) gaps.push(`RAM needs ${v.minRam}+ GB`);
+                if (v.cpu < v.minCpu) gaps.push(`CPU needs ${v.minCpu}+ cores`);
+                if (v.disk < v.minDisk) gaps.push(`Disk needs ${v.minDisk}+ GB`);
+                return `<li><strong class="text-white">${v.name} crashed on boot:</strong> ${gaps.join(', ')}.</li>`;
+            }).join('');
+            res.className = 'p-3.5 rounded-xl border text-xs space-y-1 bg-rose-500/10 border-rose-400/40 text-rose-200';
+            res.innerHTML = `<div class="font-bold text-rose-300">Guest OS Crash: Insufficient Resources</div><ul class="list-disc pl-4">${msgs}</ul>`;
+            return;
+        }
+        const usedRam = VBOX_HOST.hostRam + active.reduce((s, v) => s + v.ram, 0);
+        const usedCpu = VBOX_HOST.hostCpu + active.reduce((s, v) => s + v.cpu, 0);
+        const usedDisk = VBOX_HOST.hostDisk + active.reduce((s, v) => s + v.disk, 0);
+        if (usedRam > VBOX_HOST.totalRam || usedCpu > VBOX_HOST.totalCpu || usedDisk > VBOX_HOST.totalDisk) {
+            const over = [];
+            if (usedRam > VBOX_HOST.totalRam) over.push(`RAM (${usedRam} / ${VBOX_HOST.totalRam} GB)`);
+            if (usedCpu > VBOX_HOST.totalCpu) over.push(`CPU (${usedCpu} / ${VBOX_HOST.totalCpu} Cores)`);
+            if (usedDisk > VBOX_HOST.totalDisk) over.push(`Disk (${usedDisk} / ${VBOX_HOST.totalDisk} GB)`);
+            res.className = 'p-3.5 rounded-xl border text-xs space-y-1 bg-rose-500/10 border-rose-400/40 text-rose-200';
+            res.innerHTML = `<div class="font-bold text-rose-300">HOST CRASH: Out of System Resources</div><div>You over-allocated ${over.join(', ')}, starving the Windows host OS. Reduce a VM&rsquo;s sliders or swap to a lighter OS!</div>`;
+            return;
+        }
+        res.className = 'p-3.5 rounded-xl border text-xs space-y-1 bg-netcom-lime/10 border-netcom-lime/40 text-slate-200';
+        res.innerHTML = `<div class="font-bold text-netcom-lime">PASS: ${active.map(v => v.name).join(' + ')} Running Cleanly!</div><div>Both VMs booted without crashing, and your Windows host still has enough RAM (${VBOX_HOST.totalRam - (usedRam - VBOX_HOST.hostRam)} GB), CPU, and SSD headroom.</div>`;
+    }
+
+    function vboxReset() {
+        VBOX_VTX = false;
+        const btn = document.getElementById('vbox-vtx-btn');
+        if (btn) {
+            btn.className = 'px-2.5 py-1 rounded text-[11px] font-mono font-bold border transition bg-rose-500/15 text-rose-300 border-rose-400/40';
+            btn.textContent = 'BIOS VT-x / AMD-V: Disabled (Click to Enable)';
+        }
+        VBOX_VMS[0].enabled = true; VBOX_VMS[0].ram = 2; VBOX_VMS[0].cpu = 1; VBOX_VMS[0].disk = 25;
+        VBOX_VMS[1].enabled = true; VBOX_VMS[1].ram = 2; VBOX_VMS[1].cpu = 1; VBOX_VMS[1].disk = 20;
+        VBOX_VMS[2].enabled = false; VBOX_VMS[2].ram = 1; VBOX_VMS[2].cpu = 1; VBOX_VMS[2].disk = 15;
+        const res = document.getElementById('vbox-result');
+        if (res) { res.classList.add('hidden'); res.innerHTML = ''; }
+        vboxRenderVms();
+    }
+
+    if (document.getElementById('vbox-vm-grid')) vboxRenderVms();
+</script>
+
+</body>
+</html>
