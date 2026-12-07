@@ -754,11 +754,11 @@ Address: 151.101.0.81</pre>
                 <div id="sn-lab-14-2-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs">
                     <div class="font-bold text-sky-300 mb-2">ITSM Priority Matrix (Impact &times; Urgency)</div>
                     <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">P1 &mdash; Critical</strong>Whole site/core server down or urgent safety/fire risk.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">P2 &mdash; High</strong>Department/floor or key shared printer/AP down.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">P3 &mdash; Moderate</strong>Single user blocked from working normally.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-200 block">P4 &mdash; Low</strong>Single user minor issue with workaround available.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-400 block">P5 &mdash; Planning</strong>Routine request, advice, or scheduled change.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">P1 &mdash; Building / Org Down</strong>Whole building/organisation down or urgent safety/fire risk.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">P2 &mdash; Dept / Server / Multi-User</strong>Department, floor, shared server, or multiple users impacted.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">P3 &mdash; Team / Workshop Blocker</strong>Small team, pod, or shared team device blocked.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-200 block">P4 &mdash; Single User</strong>One individual user or single workstation affected.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-400 block">P5 &mdash; Low / Non-Urgent</strong>Minor request, workaround available, or routine advice.</div>
                     </div>
                 </div>
 
@@ -1352,7 +1352,7 @@ Address: 151.101.0.81</pre>
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Portal Submission &bull; PC-FIN-04</div><p>My wired desktop takes ages to open shared spreadsheets this morning. Colleagues next to me on the same switch are working at full speed.</p></div>`,
                     requiredKbId: "KB-1402",
                     idealDomain: "Network",
-                    idealPriority: "P3",
+                    idealPriority: "P4",
                     idealRouting: "Resolve",
                     idealTarget: "Set NIC Speed & Duplex to Auto-Negotiation (1 Gbps Full-Duplex)",
                     targets: [
@@ -1375,7 +1375,7 @@ Address: 151.101.0.81</pre>
                             html: ""
                         }
                     }, true),
-                    rationale: "KB-1402 confirms NET-DUP-02 with high CRC errors is a Speed/Duplex mismatch on one PC (P3). Setting the NIC back to Auto-Negotiation resolves it at 1st line."
+                    rationale: "KB-1402 confirms NET-DUP-02 with high CRC errors is a Speed/Duplex mismatch on one PC (P4 Single User). Setting the NIC back to Auto-Negotiation resolves it at 1st line."
                 },
                 {
                     id: "INC-1402",
@@ -1422,7 +1422,7 @@ Address: 151.101.0.81</pre>
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Email &bull; Support Pod VoIP Phones</div><p>Our VoIP desk phones sound robotic and cut out whenever the morning cloud backup runs, though web browsing still works.</p></div>`,
                     requiredKbId: "KB-1405",
                     idealDomain: "VoIP",
-                    idealPriority: "P2",
+                    idealPriority: "P3",
                     idealRouting: "Resolve",
                     idealTarget: "Enable Quality of Service (QoS) voice priority on office router/switch",
                     targets: [
@@ -1468,7 +1468,7 @@ Address: 151.101.0.81</pre>
                             "  UDP    10.10.20.55:5060       voip-pbx:5060          ESTABLISHED"
                         ]
                     },
-                    rationale: "Multiple VoIP phones affected (P2). KB-1405 explains that Error VOIP-QOS-04 (high jitter during bulk uploads) is resolved by enabling QoS voice priority."
+                    rationale: "Support Pod team blocker (P3). KB-1405 explains that Error VOIP-QOS-04 (high jitter during bulk uploads) is resolved by enabling QoS voice priority."
                 },
                 {
                     id: "INC-1404",
@@ -1956,7 +1956,13 @@ Address: 151.101.0.81</pre>
 
         const kbUnlocked = snIsKbUnlocked(inc, ans);
         const domainOpts = q.domains.map(d => `<option value="${d}" ${ans.domain === d ? 'selected' : ''}>${d}</option>`).join('');
-        const prioOpts = ['P1', 'P2', 'P3', 'P4', 'P5'].map(p => `<option value="${p}" ${ans.priority === p ? 'selected' : ''}>${p}</option>`).join('');
+        const prioOpts = [
+            ['P1', 'P1 - Building / Organisation Down'],
+            ['P2', 'P2 - Department / Server / Multi-User'],
+            ['P3', 'P3 - Team / Workshop Blocker'],
+            ['P4', 'P4 - Single User'],
+            ['P5', 'P5 - Low / Non-Urgent']
+        ].map(([val, lbl]) => `<option value="${val}" ${ans.priority === val ? 'selected' : ''}>${lbl}</option>`).join('');
         const filteredTargets = snGetFilteredTargets(inc, ans.routing);
         const targetOpts = filteredTargets.map(t => `<option value="${t.value}" ${ans.target === t.value ? 'selected' : ''}>${t.text}</option>`).join('');
 
