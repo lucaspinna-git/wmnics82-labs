@@ -1202,6 +1202,79 @@
                 <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
                     <span class="font-mono text-xs text-sky-300">13.4.3</span> IPv4 Binary Octets, Subnet Masks &amp; Network Prefixes
                 </h3>
+
+                <!-- Network Classes & RFC 1918 Private IPv4 Explainer -->
+                <div class="rounded-xl bg-slate-900/85 border border-netcom-lime/30 p-4 sm:p-5 space-y-4 text-xs">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-bold text-white text-sm">Network Classes (A, B, C) &amp; RFC 1918 Private IPv4 Addresses</div>
+                        <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30">Private IP Ranges</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">
+                        Originally, IPv4 addresses were grouped into <strong class="text-white">Network Classes</strong> (<strong class="text-netcom-lime">Class A</strong>, <strong class="text-sky-300">Class B</strong>, and <strong class="text-amber-300">Class C</strong>) depending on how many devices a network needed to hold. A standard called <strong class="text-white">RFC 1918</strong> reserved three private IPv4 ranges &mdash; one from each class &mdash; so homes and organisations can reuse these addresses internally without clashing on the public internet.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-[11px]">
+                        <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10"><strong class="text-white block mb-0.5">IP Address Range</strong>The lowest and highest IP addresses included in that private group.</div>
+                        <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10"><strong class="text-white block mb-0.5">Number of Addresses</strong>The total count of IP addresses available inside that range.</div>
+                        <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10"><strong class="text-white block mb-0.5">Classful Description</strong>How many of the old Class A, B, or C networks fit inside that range.</div>
+                        <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10"><strong class="text-white block mb-0.5">Largest CIDR Block</strong>The <code class="text-sky-300">/prefix</code> and Subnet Mask covering the whole private block.</div>
+                        <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10"><strong class="text-white block mb-0.5">Host ID Size</strong>How many of the 32 bits are left to number individual devices.</div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-lg border border-white/10 bg-slate-950/70 p-3">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="border-b border-white/15 text-slate-300 font-mono text-[10px] uppercase">
+                                    <th class="py-2 pr-3">IP Address Range</th>
+                                    <th class="py-2 px-3">Number of Addresses</th>
+                                    <th class="py-2 px-3">Classful Description</th>
+                                    <th class="py-2 px-3">Largest CIDR Block (Subnet Mask)</th>
+                                    <th class="py-2 pl-3">Host ID Size</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5 text-slate-300 font-mono text-[11px]">
+                                <tr>
+                                    <td class="py-2 pr-3 text-netcom-lime font-bold">10.0.0.0 &ndash; 10.255.255.255</td>
+                                    <td class="py-2 px-3 text-white">16,777,216</td>
+                                    <td class="py-2 px-3 font-sans">Single Class A</td>
+                                    <td class="py-2 px-3 text-sky-300">10.0.0.0/8 (255.0.0.0)</td>
+                                    <td class="py-2 pl-3">24 bits</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 text-sky-300 font-bold">172.16.0.0 &ndash; 172.31.255.255</td>
+                                    <td class="py-2 px-3 text-white">1,048,576</td>
+                                    <td class="py-2 px-3 font-sans">16 contiguous Class Bs</td>
+                                    <td class="py-2 px-3 text-sky-300">172.16.0.0/12 (255.240.0.0)</td>
+                                    <td class="py-2 pl-3">20 bits</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 text-amber-300 font-bold">192.168.0.0 &ndash; 192.168.255.255</td>
+                                    <td class="py-2 px-3 text-white">65,536</td>
+                                    <td class="py-2 px-3 font-sans">256 contiguous Class Cs</td>
+                                    <td class="py-2 px-3 text-sky-300">192.168.0.0/16 (255.255.0.0)</td>
+                                    <td class="py-2 pl-3">16 bits</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="p-3.5 rounded-lg bg-slate-950/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime">Class A (<code class="text-white">10.x.x.x</code>) &mdash; Large Enterprises</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Where you see it:</strong> Corporate offices, universities, hospitals, and multi-site companies.</p>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Why it is used:</strong> Over 16.7 million addresses make it easy to give every floor or department its own tidy subnet (e.g. <code class="text-white">10.10.20.x</code>) without running out.</p>
+                        </div>
+                        <div class="p-3.5 rounded-lg bg-slate-950/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300">Class B (<code class="text-white">172.16&ndash;31.x.x</code>) &mdash; Medium Orgs &amp; VPNs</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Where you see it:</strong> Medium businesses, cloud virtual networks, Docker containers, and company VPNs.</p>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Why it is used:</strong> Plenty of room (1M+ IPs) while avoiding <code class="text-white">192.168.x.x</code>, so remote workers&rsquo; VPNs do not clash with their home router.</p>
+                        </div>
+                        <div class="p-3.5 rounded-lg bg-slate-950/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-amber-300">Class C (<code class="text-white">192.168.x.x</code>) &mdash; Homes &amp; Small Offices</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Where you see it:</strong> Home broadband routers (<code class="text-white">192.168.0.1</code> or <code class="text-white">192.168.1.1</code>) and small shops.</p>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Why it is used:</strong> Homes only have 10&ndash;50 devices, so a single <code class="text-white">/24</code> subnet (254 usable IPs) is simple and more than enough.</p>
+                        </div>
+                    </div>
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
                         <button type="button" onclick="openLightbox('images/c1_ipv4_binary.png', '32-Bit IPv4 Binary Octets &amp; Dotted Decimal', 'An IPv4 address has 32 bits split into four 8-bit octets (0 to 255 each), written in dotted decimal like 192.168.0.1.')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
