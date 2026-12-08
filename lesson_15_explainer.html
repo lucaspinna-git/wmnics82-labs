@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 15: Mobile Apps, Laptops, Mobile Troubleshooting & Printers | Netcom Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        netcom: {
+                            dark: '#12072b',
+                            surface: '#1c0d3f',
+                            card: '#23134a',
+                            lime: '#73f54a',
+                            teal: '#00a8b3',
+                            lavender: '#c6c2cf',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #12072b; color: #f8fafc; }
+        .nav-lo-link.active {
+            background: rgba(115, 245, 74, 0.14);
+            color: #73f54a;
+            border-left-color: #73f54a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f0721; }
+        ::-webkit-scrollbar-thumb { background: #3b286b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #73f54a; }
+        @keyframes snLineFade {
+            from { opacity: 0; transform: translateY(2px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sn-line {
+            opacity: 0;
+            animation: snLineFade 0.22s ease forwards;
+        }
+        @keyframes snBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .sn-cursor {
+            display: inline-block;
+            width: 7px;
+            height: 12px;
+            background: #ffffff;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: snBlink 1s steps(1, end) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row font-sans selection:bg-netcom-lime selection:text-netcom-dark">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-50 bg-[#0c061a]/95 backdrop-blur border-b border-netcom-lime/20 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-netcom-lime shadow-[0_0_8px_#73f54a]"></span>
+            <span class="font-extrabold text-sm tracking-wide text-white">NETCOM</span>
+            <span class="text-[11px] text-netcom-lime bg-netcom-lime/10 px-2 py-0.5 rounded border border-netcom-lime/30 font-bold">WMNICS82</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 w-72 bg-[#0f0721] p-5 border-r border-white/10 overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs">N</div>
+                    <span class="font-black text-white text-sm">Lesson 15 Menu</span>
+                </div>
+                <button id="closeMobileDrawer" class="text-slate-400 hover:text-white p-1" aria-label="Close Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-1.5 text-xs">
+                <a href="#lo-15-1" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">15.1 Mobile Apps & Data</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo15-1-accounts" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.1.1 Accounts & Sync</a>
+                    <a href="#lo15-1-emm" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.1.2 EMM, MDM & Location</a>
+                </div>
+                <a href="#lo-15-2" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">15.2 Laptop Hardware</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo15-2-disassembly" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.2.1 Disassembly & Battery</a>
+                    <a href="#lo15-2-upgrades" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.2.2 SODIMM, M.2 & Storage</a>
+                </div>
+                <a href="#lo-15-3" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">15.3 Troubleshoot Mobile</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo15-3-power" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.3.1 Power, Screen & Audio</a>
+                    <a href="#lo15-3-malware" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.3.2 Connectivity & Malware</a>
+                </div>
+                <a href="#lo-15-4" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">15.4 Printers & MFDs</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo15-4-setup" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.4.1 Connectivity & Firmware</a>
+                    <a href="#lo15-4-drivers" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.4.2 Drivers, PDLs & Sharing</a>
+                    <a href="#lo15-4-security" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.4.3 Security & Scanners</a>
+                </div>
+                <a href="#lo-15-5" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">15.5 Print Maintenance</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo15-5-laser" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.5.1 Laser Process & Care</a>
+                    <a href="#lo15-5-other" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.5.2 Inkjet, Thermal & Impact</a>
+                </div>
+                <a href="#lo-15-6" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">15.6 Troubleshoot Printers</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo15-6-feed" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.6.1 Connectivity & Feed Jams</a>
+                    <a href="#lo15-6-quality" class="mobile-nav-link block py-1 hover:text-netcom-lime">15.6.2 Quality, Finishing & Queue</a>
+                </div>
+                <a href="index.html" class="block p-2 rounded bg-white/5 text-netcom-lavender hover:text-white mt-4">&larr; Back to Lab Hub</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-[260px] min-w-[260px] bg-[#0f0721] border-r border-white/10 sticky top-0 h-screen overflow-y-auto shrink-0 z-40 transition-all duration-300">
+        <div class="p-4 border-b border-white/10 bg-gradient-to-b from-netcom-surface/50 to-transparent">
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs shadow-[0_0_8px_rgba(115,245,74,0.3)]">
+                    N
+                </div>
+                <div>
+                    <div class="text-xs font-black tracking-wide text-white leading-none">Netcom <span class="text-netcom-lime">Training</span></div>
+                    <div class="text-[10px] text-netcom-lime font-bold tracking-wider uppercase mt-0.5">WMNICS82 &bull; Unit 2 &bull; Day 5</div>
+                </div>
+            </div>
+            <div class="text-[11px] text-netcom-lavender font-medium mt-2">Lesson 15 &bull; Interactive Explainer</div>
+        </div>
+
+        <nav class="flex-1 px-2 py-3 space-y-1" id="navLinks">
+            <div class="px-2 pb-2 text-[10px] font-extrabold tracking-wider text-netcom-lavender/50 uppercase">Outcomes &amp; Subtopics</div>
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-15-1" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">15.1</span>
+                        <span class="truncate font-bold">Mobile Apps & Data</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo15-1-accounts" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.1.1</span>
+                        <span class="truncate">Accounts & Sync</span>
+                    </a>
+                    <a href="#lo15-1-emm" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.1.2</span>
+                        <span class="truncate">EMM, MDM & Location</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-15-2" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">15.2</span>
+                        <span class="truncate font-bold">Laptop Hardware</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo15-2-disassembly" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.2.1</span>
+                        <span class="truncate">Disassembly & Battery</span>
+                    </a>
+                    <a href="#lo15-2-upgrades" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.2.2</span>
+                        <span class="truncate">SODIMM, M.2 & Storage</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-15-3" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">15.3</span>
+                        <span class="truncate font-bold">Troubleshoot Mobile</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo15-3-power" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.3.1</span>
+                        <span class="truncate">Power, Screen & Audio</span>
+                    </a>
+                    <a href="#lo15-3-malware" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.3.2</span>
+                        <span class="truncate">Connectivity & Malware</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-15-4" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">15.4</span>
+                        <span class="truncate font-bold">Printers & MFDs</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo15-4-setup" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.4.1</span>
+                        <span class="truncate">Connectivity & Firmware</span>
+                    </a>
+                    <a href="#lo15-4-drivers" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.4.2</span>
+                        <span class="truncate">Drivers, PDLs & Sharing</span>
+                    </a>
+                    <a href="#lo15-4-security" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.4.3</span>
+                        <span class="truncate">Security & Scanners</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-15-5" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">15.5</span>
+                        <span class="truncate font-bold">Print Maintenance</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo15-5-laser" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.5.1</span>
+                        <span class="truncate">Laser Process & Care</span>
+                    </a>
+                    <a href="#lo15-5-other" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.5.2</span>
+                        <span class="truncate">Inkjet, Thermal & Impact</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-15-6" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">15.6</span>
+                        <span class="truncate font-bold">Troubleshoot Printers</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo15-6-feed" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.6.1</span>
+                        <span class="truncate">Connectivity & Feed Jams</span>
+                    </a>
+                    <a href="#lo15-6-quality" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">15.6.2</span>
+                        <span class="truncate">Quality, Finishing & Queue</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="p-3 border-t border-white/10 bg-black/20">
+            <a href="index.html" class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-netcom-lavender hover:text-white transition">
+                &larr; Back to Lab Hub
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-netcom-surface via-netcom-card to-[#0f0721] border border-netcom-lime/30 p-6 sm:p-8 shadow-2xl">
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-netcom-lime/15 border border-netcom-lime/40 text-netcom-lime text-xs font-extrabold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-netcom-lime"></span>
+                    CompTIA A+ Core 1 &bull; Lesson 15
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+                    Lesson 15: <span class="text-netcom-lime">Mobile Devices, Laptops &amp; Print Devices</span>
+                </h1>
+                <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Baseline lesson reference covering Mobile Apps &amp; Sync, Laptop Hardware, Mobile Troubleshooting, Printers &amp; MFDs, Maintenance, and Print Fault Finding.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">15.1 Mobile Apps &amp; Data</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">15.2 Laptop Hardware</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">15.3 Troubleshoot Mobile</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">15.4 Printers &amp; MFDs</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">15.5 Maintenance</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">15.6 Troubleshoot Printers</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15.1 Mobile Apps and Data -->
+        <section id="lo-15-1" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">15.1</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 8.2 &bull; Synchronisation, EMM &amp; GPS</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Mobile Apps &amp; Data</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Sync &bull; Autodiscover &bull; MDM/MAM &bull; GPS</span>
+            </div>
+
+            <div id="lo15-1-accounts" class="scroll-mt-12 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">15.1.1</span> Accounts, App Permissions, Email &amp; Synchronisation
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 p-4 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex-1 space-y-1.5 text-xs">
+                            <div class="font-bold text-netcom-lime text-sm">Owner Accounts &amp; Email Setup</div>
+                            <p class="text-slate-300 leading-relaxed">A <strong class="text-white">Google Account</strong> or <strong class="text-white">Apple ID</strong> unlocks apps and cloud sync. Commercial email uses <strong class="text-white">autodiscover</strong>; corporate/ISP mail may need manual IMAP/SMTP server entries.</p>
+                        </div>
+                        <button type="button" onclick="openLightbox('images/c1_ios_permissions.png', 'Mobile App Permissions &amp; Store Controls', 'Apps request access to camera, microphone, contacts, and location. Technicians review permissions to protect user privacy.')" class="group relative block w-full sm:w-44 h-40 shrink-0 rounded-xl border border-white/15 bg-slate-950 p-1.5 overflow-hidden text-left">
+                            <img src="images/c1_ios_permissions.png" alt="iOS app permissions dialog" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                        </button>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 p-4 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex-1 space-y-1.5 text-xs">
+                            <div class="font-bold text-sky-300 text-sm">Data Synchronisation &amp; Limits</div>
+                            <p class="text-slate-300 leading-relaxed">Syncs <strong class="text-white">contacts, calendars, mail, media, and apps</strong>. Watch for cloud storage quotas and mobile data caps when syncing large media files over cellular.</p>
+                        </div>
+                        <button type="button" onclick="openLightbox('images/c1_android_sync.png', 'Mobile Data Synchronisation', 'Contacts, calendars, email, photos, and app data sync via cloud (watch cellular data caps) or local USB/Bluetooth to PCs, Apple CarPlay, and Android Auto.')" class="group relative block w-full sm:w-36 h-40 shrink-0 rounded-xl border border-white/15 bg-slate-950 p-1.5 overflow-hidden text-left">
+                            <img src="images/c1_android_sync.png" alt="Android Google account sync settings" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo15-1-emm" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">15.1.2</span> Enterprise Mobility Management (EMM) &amp; Location Services
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 p-4 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex-1 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-purple-300 block text-sm mb-1">EMM (MDM &amp; MAM)</strong>
+                            <strong class="text-white">MDM</strong> manages the whole device (PINs, encryption, remote wipe); <strong class="text-white">MAM</strong> protects company apps and data on BYOD phones.
+                        </div>
+                        <button type="button" onclick="openLightbox('images/c1_emm_intune.png', 'Enterprise Mobility Management (MDM &amp; MAM)', 'EMM platforms like Microsoft Intune enforce passcodes, encryption, remote wipe (MDM), and corporate app containers (MAM).')" class="group relative block w-full sm:w-44 h-40 shrink-0 rounded-xl border border-white/15 bg-slate-950 p-1.5 overflow-hidden text-left">
+                            <img src="images/c1_emm_intune.png" alt="Microsoft Intune EMM policy screen" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                        </button>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 p-4 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="flex-1 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-netcom-lime block text-sm mb-1">Location Services</strong>
+                            <strong class="text-white">GPS</strong> uses orbital satellites; <strong class="text-white">IPS</strong> triangulates Wi-Fi/Bluetooth beacons indoors for maps, geofencing, and Find My Device.
+                        </div>
+                        <button type="button" onclick="openLightbox('images/c1_location_gps.png', 'Geolocation: GPS &amp; Indoor Positioning', 'GPS uses satellites for latitude/longitude outdoors; Indoor Positioning Systems (IPS) triangulate Wi-Fi and Bluetooth beacons indoors.')" class="group relative block w-full sm:w-44 h-40 shrink-0 rounded-xl border border-white/15 bg-slate-950 p-1.5 overflow-hidden text-left">
+                            <img src="images/c1_location_gps.png" alt="iOS and Android location services settings" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15.2 Laptop Hardware -->
+        <section id="lo-15-2" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">15.2</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 8.3 &bull; Disassembly &amp; Upgrades</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Laptop Hardware</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">SODIMM &bull; M.2 / Mini PCIe &bull; Battery &bull; Biometrics</span>
+            </div>
+
+            <div id="lo15-2-disassembly" class="scroll-mt-12 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">15.2.1</span> Laptop Disassembly Processes &amp; Battery Replacement
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_laptop_labelled.png', 'Laptop Internal Hardware Layout', 'Compact layout with battery, SODIMM RAM slots, M.2 Wi-Fi/NVMe slots, cooling fan, and delicate ribbon cables.')" class="lg:col-span-5 group relative block w-full h-44 bg-[#f1f5f9] rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_laptop_labelled.png" alt="Labelled laptop internal components" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-netcom-lime text-sm">Safe Disassembly Rules</div>
+                            <p class="text-slate-300 leading-relaxed">Check the <strong class="text-white">manufacturer service manual</strong> first. Use precision screwdrivers, organise different screw lengths on a magnetic mat, wear ESD protection, and store parts in antistatic bags.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                            <div class="font-bold text-amber-300 text-sm">Batteries, Keyboards &amp; Security</div>
+                            <p class="text-slate-300 leading-relaxed">Disconnect the <strong class="text-white">battery</strong> before touching internal parts. Laptops also house replaceable <strong class="text-white">keyboards, touchpads, webcams, microphones, biometric scanners</strong>, and <strong class="text-white">NFC readers</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo15-2-upgrades" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">15.2.2</span> RAM (SODIMM), Wireless Cards &amp; Disk Upgrades
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_laptop_sodimm.jpg', 'Laptop RAM: SODIMM Modules', 'Laptops use compact Small Outline Dual In-line Memory Modules (SODIMMs), which are roughly half the length of desktop DIMMs.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_laptop_sodimm.jpg" alt="Laptop SODIMM RAM module" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-netcom-lime">SODIMM RAM:</strong> Compact memory sticks designed for laptops and mini-PCs; check max capacity and DDR generation.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_laptop_wifi_card.jpg', 'Laptop Adapter Cards (Mini PCIe, mSATA, M.2)', 'Different internal adapter slots (Mini PCIe, mSATA, M.2) are not cross-compatible. M.2 is standard for modern Wi-Fi and NVMe SSDs.')" class="group relative block w-full h-40 bg-slate-950 p-2 overflow-hidden text-left">
+                            <img src="images/c1_laptop_wifi_card.jpg" alt="Laptop Mini PCIe wireless adapter" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-sky-300">Adapter Cards:</strong> Mini PCIe, mSATA, and <strong class="text-white">M.2</strong> formats are not interchangeable; reconnect Wi-Fi antenna leads carefully.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_laptop_drive.png', 'Laptop Storage (2.5-inch SATA vs. M.2 NVMe)', 'Most laptops hold one internal drive (2.5-inch SATA or M.2 NVMe). Back up or clone to an external USB drive before migrating.')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_laptop_drive.png" alt="Laptop 2.5-inch SATA drive" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-amber-300">Disk Upgrades:</strong> Use <strong class="text-white">migration (cloning)</strong> to copy the whole OS or <strong class="text-white">replacement</strong> after backing up user data.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15.3 Troubleshoot Mobile Devices -->
+        <section id="lo-15-3" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">15.3</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 8.4 &bull; Mobile Fault Finding</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Troubleshoot Mobile Devices</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Swollen Battery &bull; Digitiser &bull; Connectivity &bull; Malware</span>
+            </div>
+
+            <div id="lo15-3-power" class="scroll-mt-12 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">15.3.1</span> Power, Swollen Batteries, Hardware &amp; Screen Calibration
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_mobile_battery.png', 'Mobile Battery Health &amp; Power Diagnostics', 'Check wall socket, charger wattage, USB cable, and battery health. Stop using any device with a swollen lithium-ion battery immediately.')" class="lg:col-span-3 group relative block w-44 lg:w-full max-w-[190px] mx-auto h-44 bg-slate-950 rounded-xl p-1.5 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_mobile_battery.png" alt="Mobile battery usage settings" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                    </button>
+                    <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-xl bg-rose-500/[0.08] border border-rose-400/35 overflow-hidden flex flex-col">
+                            <button type="button" onclick="openLightbox('images/c1_mobile_swollen.jpg', 'Mobile Swollen Battery Hazard', 'A swollen lithium-ion battery pushes the screen or backplate away from the frame. Power off immediately and dispose of safely via hazardous e-waste — never press it down or plug in a charger.')" class="group relative block w-full h-36 bg-slate-950 p-1 overflow-hidden text-left">
+                                <img src="images/c1_mobile_swollen.jpg" alt="Smartphone with swollen lithium-ion battery lifting screen" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300">
+                                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                            </button>
+                            <div class="p-3.5 space-y-1">
+                                <div class="font-bold text-rose-300 text-sm">Power &amp; Swollen Batteries</div>
+                                <p class="text-slate-300 leading-relaxed">Test the AC outlet and cable with a known-good charger. A <strong class="text-white">swollen battery</strong> (pushing the screen/backplate out) is a <strong class="text-rose-300">fire risk</strong> &mdash; power off and dispose of safely via hazardous e-waste.</p>
+                            </div>
+                        </div>
+                        <div class="rounded-xl bg-slate-900/80 border border-white/10 overflow-hidden flex flex-col">
+                            <button type="button" onclick="openLightbox('images/c1_mobile_digitiser.jpg', 'Mobile Screen &amp; Digitiser Faults', 'Air bubbles under a screen protector or a failing digitiser cause phantom taps and cursor offset/drift. Clean the glass, remove bubbling protectors, reboot, or recalibrate.')" class="group relative block w-full h-36 bg-slate-950 p-1 overflow-hidden text-left">
+                                <img src="images/c1_mobile_digitiser.jpg" alt="Tablet touchscreen showing digitiser offset fault" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300">
+                                <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Zoom</span>
+                            </button>
+                            <div class="p-3.5 space-y-1">
+                                <div class="font-bold text-sky-300 text-sm">Screen &amp; Digitiser Faults</div>
+                                <p class="text-slate-300 leading-relaxed">For unresponsive touch or <strong class="text-white">cursor drift</strong>, clean the glass, check for a bubbling screen protector, reboot to rule out software glitches, or recalibrate/replace the <strong class="text-white">digitiser</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Warning: Lithium-Ion Battery Handling & Disposal -->
+            <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-400/40 flex flex-col sm:flex-row items-start gap-3">
+                <span class="px-2.5 py-1 rounded bg-rose-500 text-white font-extrabold text-[11px] font-mono uppercase shrink-0">Safety Warning</span>
+                <div class="text-xs text-slate-200 leading-relaxed space-y-1.5">
+                    <p><strong class="text-rose-300">Lithium-Ion Battery Fire &amp; Explosion Hazard:</strong> Any lithium-ion battery that is <strong class="text-white">swollen, punctured, bent, leaking, or unusually hot</strong> is a serious fire and explosion hazard. Damaging the thin layers inside can trigger <strong class="text-white">thermal runaway</strong> &mdash; releasing toxic fumes, extreme heat, and intense flames in seconds.</p>
+                    <ul class="list-disc pl-4 space-y-0.5 text-slate-300">
+                        <li><strong class="text-white">Handle safely:</strong> Unplug the charger and power off the device immediately. Never press a lifted screen back down, squeeze the casing, or try to pry out a glued swollen battery with metal tools.</li>
+                        <li><strong class="text-white">Follow proper disposal rules:</strong> <strong class="text-rose-300">Never place lithium batteries in normal office bins or general waste</strong> &mdash; bin lorries and compactors can crush them and start major fires. Place the device in a fire-safe quarantine container (away from paper or flammable items) and hand it to an approved <strong class="text-white">hazardous e-waste / WEEE battery recycling</strong> service.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="lo15-3-malware" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-amber-400 pl-3">
+                    <span class="font-mono text-xs text-amber-300">15.3.2</span> Connectivity Faults &amp; Mobile Malware Symptoms
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-amber-300 text-sm">Connectivity Troubleshooting</div>
+                        <p class="text-slate-300 leading-relaxed">Verify Wi-Fi/Bluetooth is enabled (not in Airplane Mode), toggle radio off/on after sleep mode, move closer to the AP, and inspect internal laptop antenna connectors if signal suddenly drops.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                        <div class="font-bold text-rose-300 text-sm">Malware Warning Signs</div>
+                        <p class="text-slate-300 leading-relaxed">Sudden battery drain, unexpected <strong class="text-white">cellular data overages</strong>, sluggish speed, camera/mic indicator lights turning on unexpectedly, or being blocked from installing legitimate security apps.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICENOW CHECKPOINT: LAB 15.3 -->
+        <section id="sn-lab-15-3" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/30 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">LAB 15.3</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">ServiceNow 1st-Line Queue</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Queue: Troubleshoot Mobile Devices (5 Incidents)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Inspect the 7 Live Diagnostics tabs, read Knowledge Base (KB) articles carefully when needed, and triage all 5 mobile incidents.</p>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">5 Incidents &bull; 3 Resolve &bull; 2 Redirect &bull; KB Lookup</span>
+            </div>
+
+            <div id="sn-lab-15-3-console" class="rounded-2xl border-2 border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden font-sans">
+                <!-- ServiceNow Banner -->
+                <div class="bg-[#1b2430] border-b border-slate-700 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">1st-Line Triage</span>
+                        <span class="text-[11px] font-mono text-slate-300">LAB 15.3</span>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <span id="sn-lab-15-3-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 5 Triaged</span>
+                        <button type="button" onclick="snTogglePriorityGuide('sn-lab-15-3')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 text-xs font-bold transition">P1&ndash;P5 Guide</button>
+                        <button type="button" onclick="snResetQueue('sn-lab-15-3')" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
+                        <button type="button" onclick="snValidateQueue('sn-lab-15-3')" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:brightness-110 transition">Validate &amp; Score</button>
+                    </div>
+                </div>
+
+                <!-- Collapsible P1-P5 Priority Guide -->
+                <div id="sn-lab-15-3-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs">
+                    <div class="font-bold text-sky-300 mb-2">ITSM Priority Matrix (Impact &times; Urgency)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">P1 &mdash; Building / Org Down</strong>Whole building/organisation down or urgent safety/fire risk.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">P2 &mdash; Dept / Server / Multi-User</strong>Department, floor, shared server, or multiple users impacted.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">P3 &mdash; Team / Workshop Blocker</strong>Small team, pod, or shared team device blocked.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-200 block">P4 &mdash; Single User</strong>One individual user or single workstation affected.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-400 block">P5 &mdash; Low / Non-Urgent</strong>Minor request, workaround available, or routine advice.</div>
+                    </div>
+                </div>
+
+                <!-- Queue Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#111827] text-slate-400 font-mono uppercase text-[10px] border-b border-slate-700">
+                            <tr>
+                                <th class="px-4 py-2.5">Number</th>
+                                <th class="px-4 py-2.5">Short Description</th>
+                                <th class="px-4 py-2.5">Caller &amp; Channel</th>
+                                <th class="px-4 py-2.5">Domain</th>
+                                <th class="px-4 py-2.5">Priority</th>
+                                <th class="px-4 py-2.5">Routing</th>
+                                <th class="px-4 py-2.5">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sn-lab-15-3-tbody" class="divide-y divide-slate-800 text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Result Box -->
+                <div id="sn-lab-15-3-validation" class="hidden p-4 border-t border-slate-700 text-xs leading-relaxed"></div>
+
+                <!-- Active Record Container -->
+                <div id="sn-lab-15-3-detail" class="p-5 bg-[#0b1120] border-t border-slate-700 space-y-5"></div>
+            </div>
+        </section>
+    
+        <!-- 15.4 Printers and Multifunction Devices -->
+        <section id="lo-15-4" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">15.4</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 9.1 &bull; Setup, Drivers, Sharing &amp; MFDs</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Printers &amp; Multifunction Devices (MFDs)</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">USB/RJ45/Wi-Fi &bull; PDL &bull; Duplex &bull; ADF &bull; OCR</span>
+            </div>
+
+            <div id="lo15-4-setup" class="scroll-mt-12 space-y-3">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">15.4.1</span> Unboxing, Firmware Management &amp; Connectivity
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_ricoh_panel.jpg', 'Ricoh Smart Operation Panel &amp; MFD Connectivity', 'Printers and MFDs connect via USB, wired Ethernet (RJ45), or Wi-Fi. Use the Smart Operation Panel (Check Status) or browse to the device IP address to manage settings and firmware.')" class="lg:col-span-4 group relative block w-full h-44 bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_ricoh_panel.jpg" alt="Ricoh Smart Operation Panel touchscreen" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime text-sm">Setup &amp; Connectivity</div>
+                            <p class="text-slate-300 leading-relaxed">Remove all orange shipping tapes/restraints before powering on. Connect via <strong class="text-white">USB</strong> (Type-B on printer), <strong class="text-white">Ethernet (RJ45)</strong>, or <strong class="text-white">Wi-Fi</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300 text-sm">Firmware Management</div>
+                            <p class="text-slate-300 leading-relaxed">Check firmware under System Information or browse to the printer&rsquo;s IP address to update or reflash firmware for bug fixes and security patches.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Network Configuration Steps on a Ricoh MFD -->
+                <div class="p-4 rounded-xl bg-slate-900/85 border border-sky-400/30 space-y-2 text-xs">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-bold text-sky-300 text-sm">Network Configuration: Setting a Static IP on a Ricoh MFD</div>
+                        <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30 text-[10px] font-mono">Ricoh Smart Operation Panel</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">Shared office printers should use a <strong class="text-white">Static IP address</strong> (instead of DHCP) so users&rsquo; print queues never break when leases renew.</p>
+                    <ol class="list-decimal pl-4 space-y-1 text-slate-300 leading-relaxed">
+                        <li><strong class="text-white">Request a Static IP from the Network Team:</strong> Ask for an unused Static IPv4 address, Subnet Mask, and Default Gateway.</li>
+                        <li><strong class="text-white">Verify the IP Is Free Before Applying:</strong> Run <code class="text-amber-300 font-bold">ping &lt;assigned IP&gt;</code> in Command Prompt. If another device replies, <strong class="text-white">stop</strong> and return the request to the Network Team &mdash; assigning a duplicate IP will cause an IP conflict.</li>
+                        <li><strong class="text-white">Configure on the Ricoh Smart Operation Panel:</strong> Tap <strong class="text-white">Settings</strong> &rarr; <strong class="text-white">System Settings</strong> &rarr; <strong class="text-white">Interface Settings</strong> &rarr; <strong class="text-white">Network</strong> &rarr; <strong class="text-white">Machine IPv4 Address</strong>.</li>
+                        <li>Select <strong class="text-white">Specify</strong> (instead of Auto-Obtain DHCP), enter the <strong class="text-white">IPv4 Address</strong>, <strong class="text-white">Subnet Mask</strong>, and <strong class="text-white">Gateway Address</strong>, then tap <strong class="text-white">OK</strong> and print a configuration page to confirm.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="lo15-4-drivers" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">15.4.2</span> Drivers, Page Description Languages (PDLs), Properties &amp; Sharing
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_printer_pdl.png', 'Printer Drivers &amp; Page Description Languages (PCL vs. PostScript)', 'Choose the right PDL driver (e.g. PCL6 or PostScript) in Printer Properties. Printer Properties sets hardware/sharing; Printing Preferences sets paper, duplex, and quality.')" class="lg:col-span-4 group relative block w-full h-44 bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_printer_pdl.png" alt="Windows printer properties PDL driver selection" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300 text-sm">Drivers &amp; Properties vs. Preferences</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Printer Properties</strong> configures hardware (ports, duplex unit, driver PDL, sharing). <strong class="text-white">Printing Preferences</strong> sets per-job defaults (orientation, colour/mono, tray, duplex).</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime text-sm">Printer Sharing &amp; Print Servers</div>
+                            <p class="text-slate-300 leading-relaxed">Share a USB printer from a Windows PC or dedicated <strong class="text-white">print server</strong>; users connect via Network in File Explorer or <code class="text-white">\\server\printer</code>.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Tech Tip: Wrong PDL Driver -->
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row items-center gap-4">
+                    <button type="button" onclick="openLightbox('images/c1_pdl_garbled.jpg', 'Wrong PDL Driver: Garbled Printout', 'Installing a PostScript driver for a PCL-only printer (or vice versa) causes the printer to spit out pages of raw code like %!PS-Adobe-3.0 and random symbols.')" class="group relative block w-36 sm:w-44 h-36 shrink-0 rounded-xl border border-amber-400/35 bg-slate-950 p-1.5 overflow-hidden text-left">
+                        <img src="images/c1_pdl_garbled.jpg" alt="Printer output covered in garbled PostScript code" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-amber-300 border border-amber-400/40">Zoom</span>
+                    </button>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-1 rounded bg-amber-400 text-netcom-dark font-extrabold text-[11px] font-mono uppercase">Top Tech Tip</span>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            <strong class="text-white">Spotting a Wrong PDL Driver:</strong> If a printer suddenly spits out dozens of pages covered in garbled symbols or raw code like <code class="text-amber-300 font-bold">%!PS-Adobe-3.0</code>, the hardware is usually fine &mdash; the PC has the <strong class="text-white">wrong Page Description Language (PDL) driver</strong> (such as PostScript instead of PCL6). Cancel the job and install the matching manufacturer driver.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo15-4-security" class="scroll-mt-12 space-y-3 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-purple-400 pl-3">
+                    <span class="font-mono text-xs text-purple-300">15.4.3</span> Printer Security &amp; MFD Scanner Configuration
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_ricoh_mfd.png', 'Ricoh IM C3000 Multifunction Device (MFD)', 'Office MFDs combine printing, copying, scanning (Flatbed + Automatic Document Feeder), OCR text conversion, secure PIN/NFC badge release, and Scan-to-Email/Folder.')" class="lg:col-span-4 group relative block w-full h-44 bg-[#f1f5f9] rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_ricoh_mfd.png" alt="Ricoh IM C3000 multifunction device" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-purple-300 text-sm">Printer Security Controls</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">User authentication</strong>, <strong class="text-white">secured print (PIN or badge release)</strong> so confidential pages never sit in the tray, plus <strong class="text-white">audit logs</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-amber-300 text-sm">Scanners, ADF &amp; OCR</div>
+                            <p class="text-slate-300 leading-relaxed">Use a <strong class="text-white">flatbed</strong> for books/fragile pages or an <strong class="text-white">ADF</strong> for multi-page stacks. <strong class="text-white">OCR</strong> turns scanned images into editable/searchable text; network MFDs support <strong class="text-white">Scan-to-Email</strong> or SMB folder.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15.5 Print Device Maintenance -->
+        <section id="lo-15-5" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">15.5</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 9.2 &bull; Laser, Inkjet, Thermal &amp; Impact</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Print Device Maintenance</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Laser 7 Stages &bull; Inkjet &bull; Thermal &bull; Impact</span>
+            </div>
+
+            <div id="lo15-5-laser" class="scroll-mt-12 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">15.5.1</span> Laser Printer Imaging Process &amp; Maintenance
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_laser_process.png', '7-Stage Laser Printer Imaging Process', 'Processing -> Charging -> Exposing (laser writes image) -> Developing (toner) -> Transferring -> Fusing (heat + pressure melts toner) -> Cleaning.')" class="lg:col-span-5 group relative block w-full h-44 bg-[#f1f5f9] rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_laser_process.png" alt="Laser printer 7-step imaging process diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime text-sm">7 Laser Print Stages</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">1. Processing &rarr; 2. Charging &rarr; 3. Exposing &rarr; 4. Developing &rarr; 5. Transferring &rarr; 6. Fusing</strong> (heat + pressure melts toner onto paper) <strong class="text-white">&rarr; 7. Cleaning</strong>.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300 text-sm">Laser Maintenance</div>
+                            <p class="text-slate-300 leading-relaxed">Replace <strong class="text-white">toner cartridges</strong> (never use a standard vacuum for spilled toner &mdash; use a toner-rated vacuum), swap <strong class="text-white">maintenance kits</strong> (fuser &amp; pickup rollers), clean, and calibrate.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Tech Tip: Toner Vacuum Safety -->
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row items-center gap-4">
+                    <button type="button" onclick="openLightbox('images/c1_toner_vacuum.jpg', 'Safe Spilled Toner Cleanup (ESD Toner Vacuum)', 'Always use an ESD-safe toner-rated HEPA vacuum or a damp cloth for spilled toner — never a normal household or office vacuum.')" class="group relative block w-36 sm:w-44 h-36 shrink-0 rounded-xl border border-amber-400/35 bg-slate-950 p-1.5 overflow-hidden text-left">
+                        <img src="images/c1_toner_vacuum.jpg" alt="ESD-safe toner service vacuum next to spilled toner cartridge" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-amber-300 border border-amber-400/40">Zoom</span>
+                    </button>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-1 rounded bg-amber-400 text-netcom-dark font-extrabold text-[11px] font-mono uppercase">Top Tech Tip</span>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            <strong class="text-white">Never Use a Normal Vacuum on Spilled Toner:</strong> Laser toner powder is ultra-fine plastic dust that passes straight through regular vacuum filters, shoots back into the air, and can build up static electricity or damage the motor. Always use a <strong class="text-white">toner-rated HEPA/ESD vacuum</strong> (or wipe gently with a slightly damp cloth and nitrile gloves).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo15-5-other" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">15.5.2</span> Inkjet, Thermal &amp; Impact Printers
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_inkjet_process.png', 'Inkjet Printing (Thermal &amp; Piezoelectric)', 'Sprays CMYK liquid ink line-by-line via a moving carriage. Run printhead cleaning and alignment tools when colours streak.')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_inkjet_process.png" alt="Inkjet printer process diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-sky-300">Inkjet:</strong> Uses <strong class="text-white">thermal</strong> or <strong class="text-white">piezoelectric</strong> nozzles; clean clogged printheads, align heads, and clean paper rollers.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_thermal_process.png', 'Thermal Receipt &amp; Label Printers', 'Heats chemically treated thermal paper directly with no ink or toner. Clean the heating element with isopropyl alcohol swabs.')" class="group relative block w-full h-40 bg-[#f1f5f9] p-2 overflow-hidden text-left">
+                            <img src="images/c1_thermal_process.png" alt="Thermal printing process diagram" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-amber-300">Thermal:</strong> Uses heat-sensitive paper for till receipts and shipping labels; replace paper rolls and clean the heating element.</div>
+                    </div>
+                    <div class="rounded-xl bg-slate-900/85 border border-white/15 overflow-hidden flex flex-col">
+                        <button type="button" onclick="openLightbox('images/c1_impact_printer.jpg', 'Impact (Dot-Matrix) Printer with Tractor Feed', 'Impact printers strike an inked ribbon against continuous perforated multipart carbon paper using tiny pins — ideal for delivery dockets and carbon-copy invoices.')" class="group relative block w-full h-40 bg-slate-950 p-1.5 overflow-hidden text-left">
+                            <img src="images/c1_impact_printer.jpg" alt="Impact dot-matrix printer with tractor-feed multipart paper" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                        </button>
+                        <div class="p-3.5 text-xs text-slate-300"><strong class="text-purple-300">Impact (Dot-Matrix):</strong> Pins strike an <strong class="text-white">inked ribbon</strong> against <strong class="text-white">multipart carbon paper</strong> (tractor-feed); swap ink ribbons and clear paper jams.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15.6 Troubleshoot Print Devices -->
+        <section id="lo-15-6" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">15.6</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Core 1 Module 9.3 &bull; Print Fault Finding</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Troubleshoot Print Devices</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Jams &bull; Fuser/Roller &bull; Finishing &bull; Spooler</span>
+            </div>
+
+            <div id="lo15-6-feed" class="scroll-mt-12 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">15.6.1</span> Connectivity &amp; Paper Feed / Jam Issues
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_ricoh_jam.jpg', 'Clearing Paper Jams on a Ricoh MFD', 'Use the numbered green release levers and pull jammed paper gently along the paper path with both hands so no torn scraps or bent rollers are left behind.')" class="lg:col-span-4 group relative block w-full h-44 bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_ricoh_jam.jpg" alt="Clearing a paper jam on a Ricoh MFD" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-netcom-lime text-sm">Connectivity Checks</div>
+                            <p class="text-slate-300 leading-relaxed">Verify printer is powered/online, check USB/Ethernet cables or Wi-Fi status, update drivers/firmware, and verify cloud print registration.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-amber-300 text-sm">Feed, Jams &amp; Grinding Noises</div>
+                            <p class="text-slate-300 leading-relaxed">Use release levers for jams, check paper size/weight matches tray settings, fan crisp uncreased paper, and inspect worn pickup rollers or stripped gears.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Top Tech Tip: Never Force Anything on an MFD -->
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-400/30 flex flex-col sm:flex-row items-center gap-4">
+                    <button type="button" onclick="openLightbox('images/c1_mfd_engineer.jpg', 'Escalate Stiff or Damaged MFD Parts to a Printer Engineer', 'If a paper jam is caught behind rollers or a latch/tray resists closing, stop and escalate to a specialist printer engineer rather than forcing moving parts.')" class="group relative block w-36 sm:w-44 h-36 shrink-0 rounded-xl border border-amber-400/35 bg-slate-950 p-1.5 overflow-hidden text-left">
+                        <img src="images/c1_mfd_engineer.jpg" alt="Printer service engineer inspecting open side door of an office MFD" class="w-full h-full object-cover rounded-lg group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-mono text-amber-300 border border-amber-400/40">Zoom</span>
+                    </button>
+                    <div class="space-y-1.5">
+                        <span class="inline-block px-2.5 py-1 rounded bg-amber-400 text-netcom-dark font-extrabold text-[11px] font-mono uppercase">Top Tech Tip</span>
+                        <p class="text-xs text-slate-200 leading-relaxed">
+                            <strong class="text-white">Never Force Anything on an MFD:</strong> Always follow the on-screen animation and numbered release levers. <strong class="text-white">Never yank or rip jammed paper out</strong> &mdash; torn scraps left inside cause repeat jams, and pulling hard bends delicate rollers or snaps plastic gears. Never force toner cartridges, paper trays, or finisher doors shut: if a part will not move or fit smoothly, stop and <strong class="text-white">escalate to a printer engineer</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lo15-6-quality" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
+                    <span class="font-mono text-xs text-sky-300">15.6.2</span> Print Quality, Finishing Faults &amp; Print Spooler Queue
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/c1_print_queue.png', 'Windows Print Queue &amp; Spooler Troubleshooting', 'Open the print queue to cancel/restart stuck jobs. If frozen, restart the Print Spooler service in services.msc.')" class="lg:col-span-4 group relative block w-full h-44 bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/c1_print_queue.png" alt="Windows print queue showing stuck print job" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-rose-300 text-sm">Print Quality &amp; Finishing</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Laser defects:</strong> faded prints (low toner), smudged toner (bad fuser), vertical lines/ghosting (scratched drum). <strong class="text-white">Finishing:</strong> check staple jams, hole-punch alignment, and page orientation.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
+                            <div class="font-bold text-sky-300 text-sm">Print Queue &amp; Spooler</div>
+                            <p class="text-slate-300 leading-relaxed">If pages sit stuck in queue, cancel corrupt jobs or restart the <strong class="text-white">Print Spooler</strong> service (<code class="text-white">services.msc</code>). Check tray mismatch errors in driver/printer panel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICENOW CHECKPOINT: LAB 15.6 -->
+        <section id="sn-lab-15-6" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/30 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">LAB 15.6</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">ServiceNow 1st-Line Queue</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Queue: Troubleshoot Print Devices & Setup SR (6 Tickets)</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Inspect the 7 Live Diagnostics tabs and C:\> CLI, read Knowledge Base (KB) articles carefully, and triage all 6 print tickets.</p>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">5 Incidents &bull; 3 Resolve &bull; 2 Redirect &bull; KB Lookup</span>
+            </div>
+
+            <div id="sn-lab-15-6-console" class="rounded-2xl border-2 border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden font-sans">
+                <!-- ServiceNow Banner -->
+                <div class="bg-[#1b2430] border-b border-slate-700 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">1st-Line Triage</span>
+                        <span class="text-[11px] font-mono text-slate-300">LAB 15.6</span>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <span id="sn-lab-15-6-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 5 Triaged</span>
+                        <button type="button" onclick="snTogglePriorityGuide('sn-lab-15-6')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 text-xs font-bold transition">P1&ndash;P5 Guide</button>
+                        <button type="button" onclick="snResetQueue('sn-lab-15-6')" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
+                        <button type="button" onclick="snValidateQueue('sn-lab-15-6')" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:brightness-110 transition">Validate &amp; Score</button>
+                    </div>
+                </div>
+
+                <!-- Collapsible P1-P5 Priority Guide -->
+                <div id="sn-lab-15-6-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs">
+                    <div class="font-bold text-sky-300 mb-2">ITSM Priority Matrix (Impact &times; Urgency)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">P1 &mdash; Building / Org Down</strong>Whole building/organisation down or urgent safety/fire risk.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">P2 &mdash; Dept / Server / Multi-User</strong>Department, floor, shared server, or multiple users impacted.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">P3 &mdash; Team / Workshop Blocker</strong>Small team, pod, or shared team device blocked.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-200 block">P4 &mdash; Single User</strong>One individual user or single workstation affected.</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-400 block">P5 &mdash; Low / Non-Urgent</strong>Minor request, workaround available, or routine advice.</div>
+                    </div>
+                </div>
+
+                <!-- Queue Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#111827] text-slate-400 font-mono uppercase text-[10px] border-b border-slate-700">
+                            <tr>
+                                <th class="px-4 py-2.5">Number</th>
+                                <th class="px-4 py-2.5">Short Description</th>
+                                <th class="px-4 py-2.5">Caller &amp; Channel</th>
+                                <th class="px-4 py-2.5">Domain</th>
+                                <th class="px-4 py-2.5">Priority</th>
+                                <th class="px-4 py-2.5">Routing</th>
+                                <th class="px-4 py-2.5">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sn-lab-15-6-tbody" class="divide-y divide-slate-800 text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Result Box -->
+                <div id="sn-lab-15-6-validation" class="hidden p-4 border-t border-slate-700 text-xs leading-relaxed"></div>
+
+                <!-- Active Record Container -->
+                <div id="sn-lab-15-6-detail" class="p-5 bg-[#0b1120] border-t border-slate-700 space-y-5"></div>
+            </div>
+        </section>
+    
+
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imgLightbox" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeLightbox()">
+        <div class="relative max-w-5xl w-full bg-[#0f0721] border border-netcom-lime/40 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-3">
+            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
+                <div>
+                    <h3 id="lightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
+                    <p id="lightboxCaption" class="text-xs text-slate-300 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/30 text-white text-xs font-bold transition shrink-0">Close (ESC)</button>
+            </div>
+            <div class="flex items-center justify-center bg-slate-950/90 rounded-xl p-2 max-h-[75vh] overflow-auto">
+                <img id="lightboxImg" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+        if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+            if (closeMobileDrawer) closeMobileDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            mobileDrawer.addEventListener('click', (e) => { if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden'); });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            });
+        }
+
+        function openLightbox(src, title, caption) {
+            const modal = document.getElementById('imgLightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = title || '';
+            document.getElementById('lightboxCaption').textContent = caption || '';
+            modal.classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('imgLightbox').classList.add('hidden');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        const navLinks = document.querySelectorAll('.nav-lo-link');
+        const subLinks = document.querySelectorAll('.nav-sub-link');
+        const sections = document.querySelectorAll('main section[id]');
+        const subSections = document.querySelectorAll('main [id^="lo15-"]');
+        if (typeof IntersectionObserver !== 'undefined') {
+            if (sections.length) {
+                const secObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -65% 0px' });
+                sections.forEach(sec => secObserver.observe(sec));
+            }
+            if (subSections.length) {
+                const subObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            subLinks.forEach(link => {
+                                const isMatch = link.getAttribute('href') === '#' + id;
+                                link.classList.toggle('text-netcom-lime', isMatch);
+                                link.classList.toggle('bg-white/5', isMatch);
+                                link.classList.toggle('font-semibold', isMatch);
+                                link.classList.toggle('text-slate-400', !isMatch);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-15% 0px -70% 0px' });
+                subSections.forEach(sub => subObserver.observe(sub));
+            }
+        }
+    </script>
+
+    <script>
+    // =====================================================================
+    // REFINED SERVICENOW CONSOLE ENGINE (UNIFORM TOOLS + KB LOOKUP GATE)
+    // =====================================================================
+    function buildNeutralTools(overrides = {}, systemBoots = true) {
+        const offlineMsg = (toolLabel) => `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 font-mono text-[11px] text-white min-h-[165px]">
+            <div>[${toolLabel} Unavailable] &mdash; Device offline or powered off.</div>
+        </div>`;
+
+        const defaults = {
+            devmgr: {
+                name: 'Device Manager',
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>Network adapters: Intel Ethernet / Wi-Fi &mdash; Working properly</div>
+                    <div>Storage / System devices &mdash; Working properly</div>
+                    <div>No driver errors or yellow warning triangles</div>
+                </div>` : offlineMsg('Device Manager')
+            },
+            hardware: {
+                name: 'Hardware / Physical',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>Power / PSU: Normal &bull; Chassis &amp; fans clean</div>
+                    <div>Physical Ports / Cables: Seated securely, no visible damage</div>
+                    <div>Battery / Consumables: Normal</div>
+                </div>`
+            },
+            network: {
+                name: 'Network / CLI',
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div class="font-bold">C:\\&gt; ipconfig</div>
+                    <div>&nbsp;&nbsp;IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)</div>
+                    <div>&nbsp;&nbsp;Subnet Mask  . . . . . . . . . : 255.255.255.0</div>
+                    <div>&nbsp;&nbsp;Default Gateway  . . . . . . . : 10.10.20.1</div>
+                    <div>&nbsp;&nbsp;DNS Server . . . . . . . . . . : 10.10.20.10</div>
+                </div>` : offlineMsg('Network CLI')
+            },
+            services: {
+                name: 'Services / Logs',
+                html: systemBoots ? `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>System Event Log: No critical kernel or service errors</div>
+                    <div>Print Spooler / DHCP Client / DNS Client: Running</div>
+                    <div>Endpoint Security: Up to date, no active threats</div>
+                </div>` : offlineMsg('Services & Logs')
+            },
+            wireless: {
+                name: 'Wi-Fi / Mobile',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>Corporate Wi-Fi SSID: Netcom-Staff (5 GHz, WPA2-Enterprise)</div>
+                    <div>Signal Strength: -58 dBm &bull; SNR: 32 dB (Good)</div>
+                    <div>Cellular / Bluetooth: Normal</div>
+                </div>`
+            },
+            printer: {
+                name: 'Print / Queue',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>MFD-FLOOR2 Status: Ready &bull; IP: 10.10.20.220</div>
+                    <div>Toner: 74% &bull; Paper Tray 1 (A4): Ready</div>
+                    <div>Active Print Queue: 0 stuck jobs</div>
+                </div>`
+            },
+            remote: {
+                name: 'Remote / User Check',
+                html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                    <div>User Account: Active, password not locked or expired</div>
+                    <div>Remote Desktop / VPN Agent: Ready</div>
+                    <div>Recent OS Updates: Current</div>
+                </div>`
+            }
+        };
+
+        const merged = {};
+        Object.keys(defaults).forEach(k => {
+            merged[k] = overrides[k] ? overrides[k] : defaults[k];
+        });
+        return merged;
+    }
+
+    const SN_QUEUES = {
+        "sn-lab-15-3": {
+            domains: ["Hardware", "Power", "Wireless", "Security", "Software"],
+            kbArticles: [
+                {
+                    id: "KB-1502",
+                    title: "Swollen Lithium-Ion Battery Safety Procedure (BAT-SWL-01)",
+                    tags: "swollen battery screen lifting hot fire risk lithium e-waste BAT-SWL-01",
+                    appliesTo: "Phones, tablets, or laptops showing chassis bulging, a screen lifting away from the frame, overheating, or diagnostic code BAT-SWL-01.",
+                    cause: "Aged or damaged lithium-ion battery cells release gas internally, causing the pouch to expand. Puncturing or charging a swollen cell creates an immediate thermal runaway / fire risk.",
+                    steps: [
+                        "Unplug any charging cable immediately and power the device completely off.",
+                        "Never press the screen back down, squeeze the casing, or attempt to open the glued battery yourself.",
+                        "Place the device in a fire-safe hazardous e-waste quarantine container and issue a spare device."
+                    ],
+                    guidance: "1st-Line Resolve (P1 Safety): Power off immediately and place in fire-safe hazardous e-waste."
+                },
+                {
+                    id: "KB-1505",
+                    title: "Touch Screen Drift & Unresponsive Digitiser Calibration",
+                    tags: "touch screen drift bubbling protector digitiser calibration",
+                    appliesTo: "Tablets or phones where taps register in the wrong location, cursor drifts, or touches fail on part of the screen (with a flat, cool chassis).",
+                    cause: "Grease on the glass, trapped air bubbles under a peeling screen protector, or temporary digitiser calibration drift.",
+                    steps: [
+                        "Confirm the screen is not lifting due to a swollen battery (check KB-1502 first).",
+                        "Remove any bubbling or damaged screen protector and clean the glass with a microfibre cloth.",
+                        "Reboot the device and run the built-in touch calibration check."
+                    ],
+                    guidance: "1st-Line Resolve: Clean screen, remove bubbling protector and recalibrate digitiser."
+                },
+                {
+                    id: "KB-1508",
+                    title: "Mobile Malware & Suspicious Data Spike Escalation (SEC-MOB-07)",
+                    tags: "malware battery drain data overage camera mic indicator SEC-MOB-07 mdm",
+                    appliesTo: "Work phones or tablets showing rapid battery drain, unexplained multi-GB cellular data spikes, blocked security apps, or MDM code SEC-MOB-07.",
+                    cause: "Sideloaded or malicious background APK/app exfiltrating data or silently activating sensors (camera/microphone).",
+                    steps: [
+                        "Confirm the behaviour is not normal OS cloud backup over Wi-Fi.",
+                        "Check Services / Logs for MDM code SEC-MOB-07 and abnormal overnight cellular uploads.",
+                        "Do not attempt manual app removal on a compromised corporate device."
+                    ],
+                    guidance: "Escalate (Redirect): Assign to Security / MDM Team for remote wipe and investigation."
+                },
+                {
+                    id: "KB-1511",
+                    title: "Under-Powered Charger & USB-C Cable Faults (PWR-USB-03)",
+                    tags: "not charging slow charge wattage cable usb-c PWR-USB-03",
+                    appliesTo: "Tablets or laptops losing battery percentage while plugged in, or displaying diagnostic code PWR-USB-03 (low input wattage under 5W).",
+                    cause: "A frayed USB-C cable or a low-wattage 5W phone brick cannot supply the 20W+ required by a business tablet while the screen is active.",
+                    steps: [
+                        "Check battery health and casing flatness to rule out hardware battery failure.",
+                        "Test the wall socket with a known-good device.",
+                        "Replace the damaged cable and low-wattage plug with a manufacturer-rated 20W+ USB-C PD charger."
+                    ],
+                    guidance: "1st-Line Resolve: Replace faulty USB-C cable with rated 20W+ charger."
+                },
+                {
+                    id: "KB-1515",
+                    title: "Resetting Mobile Email Sync Profile (EML-SYN-01)",
+                    tags: "email sync outlook account password profile EML-SYN-01",
+                    appliesTo: "Mobile devices where only Outlook or corporate email stops syncing new messages, while battery, screen, and Wi-Fi/cellular data all work normally.",
+                    cause: "Expired OAuth token or corrupted local mailbox cache after a user password change.",
+                    steps: [
+                        "Verify Wi-Fi or 4G/5G internet access works in a browser first.",
+                        "Remove the work email profile from the mail app and re-add it using Autodiscover.",
+                        "Wait 5 minutes for inbox folders to resync."
+                    ],
+                    guidance: "1st-Line Resolve: Remove and re-add the work email profile (only if hardware & network are healthy)."
+                }
+            ],
+            incidents: [
+                {
+                    id: "INC-1501",
+                    opened: "09:05",
+                    channel: "Walk-Up",
+                    department: "Warehouse",
+                    caller: "Owen Gallagher",
+                    callerRole: "Stock Supervisor",
+                    callerEmail: "o.gallagher@netcom-demo.org.uk",
+                    shortDesc: "Warehouse tablet case is bulging and screen is lifting at the corner",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Walk-Up &bull; Tablet WH-TAB-03</div><p>The glass screen on our scanner tablet has pushed away from the frame by about 3 mm and the back feels very warm.</p></div>`,
+                    requiredKbId: "KB-1502",
+                    idealDomain: "Hardware",
+                    idealPriority: "P1",
+                    idealRouting: "Resolve",
+                    idealTarget: "Power off immediately and place in fire-safe hazardous e-waste",
+                    targets: [
+                        { value: "Power off immediately and place in fire-safe hazardous e-waste", text: "Resolve: Power off immediately and place in fire-safe hazardous e-waste" },
+                        { value: "Replace faulty USB-C cable with rated 20W+ charger", text: "Resolve: Replace faulty USB-C cable with rated 20W+ charger" },
+                        { value: "Security / MDM Team", text: "Redirect -> Security / MDM Team" },
+                        { value: "2nd-Line Hardware Repair", text: "Redirect -> 2nd-Line Hardware Repair" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Device: WH-TAB-03 &bull; Chassis gap: 3.2 mm on right edge</div>
+                                <div>Diagnostic Code: BAT-SWL-01 (Internal Cell Expansion Detected)</div>
+                                <div>Surface Temp: 46 C &bull; Charger currently unplugged</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Safety critical P1 fire risk. KB-1502 confirms BAT-SWL-01 is a swollen lithium-ion battery: power off immediately and quarantine in hazardous e-waste."
+                },
+                {
+                    id: "INC-1502",
+                    opened: "09:28",
+                    channel: "Self-Service Portal",
+                    department: "Reception",
+                    caller: "Tessa Clarke",
+                    callerRole: "Front Desk",
+                    callerEmail: "t.clarke@netcom-demo.org.uk",
+                    shortDesc: "Sign-in tablet taps wrong buttons near the top of the screen",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Portal &bull; Reception Tablet REC-01</div><p>When visitors tap letters on the check-in screen, the cursor jumps two centimetres to the left. Rebooting did not change it.</p></div>`,
+                    requiredKbId: "",
+                    idealDomain: "Hardware",
+                    idealPriority: "P4",
+                    idealRouting: "Resolve",
+                    idealTarget: "Clean screen, remove bubbling protector and recalibrate digitiser",
+                    targets: [
+                        { value: "Clean screen, remove bubbling protector and recalibrate digitiser", text: "Resolve: Clean screen, remove bubbling protector and recalibrate digitiser" },
+                        { value: "Power off immediately and place in fire-safe hazardous e-waste", text: "Resolve: Power off and quarantine battery" },
+                        { value: "Security / MDM Team", text: "Redirect -> Security / MDM Team" },
+                        { value: "2nd-Line Hardware Repair", text: "Redirect -> 2nd-Line Hardware Repair" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Glass Inspection: Smudged fingerprints + peeling plastic protector</div>
+                                <div>Digitiser Offset Test: 18 mm horizontal drift in upper quadrant</div>
+                                <div>Battery &amp; Chassis: Flat, normal temperature (28 C)</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Single sign-in tablet with touch drift (P4). Removing the bubbling screen protector, cleaning the glass, and recalibrating the digitiser resolves it at 1st line."
+                },
+                {
+                    id: "INC-1503",
+                    opened: "10:10",
+                    channel: "Phone Call",
+                    department: "Field Sales",
+                    caller: "Gavin Hughes",
+                    callerRole: "Account Manager",
+                    callerEmail: "g.hughes@netcom-demo.org.uk",
+                    shortDesc: "Laptop has no Wi-Fi or Bluetooth after waking from sleep mode",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; Laptop SAL-LT-09</div><p>I closed my laptop lid on the train and opened it in the office. Now neither Wi-Fi nor my Bluetooth mouse will connect.</p></div>`,
+                    requiredKbId: "",
+                    idealDomain: "Wireless",
+                    idealPriority: "P4",
+                    idealRouting: "Resolve",
+                    idealTarget: "Disable Airplane Mode and toggle Wi-Fi/Bluetooth radio off and on",
+                    targets: [
+                        { value: "Disable Airplane Mode and toggle Wi-Fi/Bluetooth radio off and on", text: "Resolve: Disable Airplane Mode and toggle Wi-Fi/Bluetooth radio off and on" },
+                        { value: "Replace faulty USB-C cable with rated 20W+ charger", text: "Resolve: Replace faulty USB-C cable" },
+                        { value: "Security / MDM Team", text: "Redirect -> Security / MDM Team" },
+                        { value: "2nd-Line Hardware Repair", text: "Redirect -> 2nd-Line Hardware Repair" }
+                    ],
+                    tools: buildNeutralTools({
+                        wireless: {
+                            name: "Wi-Fi / Mobile",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Airplane Mode: ON (Triggered via Fn key / Sleep state)</div>
+                                <div>Wi-Fi Adapter: Disabled &bull; Bluetooth Radio: Off</div>
+                                <div>Other laptops in same room: Connected normally</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Single user unable to connect (P4). Wi-Fi / Mobile shows Airplane Mode is ON, disabling both radios. Turning Airplane Mode off and toggling radios resolves it."
+                },
+                {
+                    id: "INC-1504",
+                    opened: "10:42",
+                    channel: "Phone Call",
+                    department: "Operations",
+                    caller: "Maya Lin",
+                    callerRole: "Operations Officer",
+                    callerEmail: "m.lin@netcom-demo.org.uk",
+                    shortDesc: "Work phone battery drains in 2 hours and mobile data bill jumped",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; Work Phone OPS-MOB-12</div><p>My phone is super sluggish, gets warm in my pocket, and used 18 GB of mobile data overnight. I also saw the green camera dot flash twice.</p></div>`,
+                    requiredKbId: "KB-1508",
+                    idealDomain: "Security",
+                    idealPriority: "P4",
+                    idealRouting: "Redirect",
+                    idealTarget: "Security / MDM Team",
+                    targets: [
+                        { value: "Security / MDM Team", text: "Redirect -> Security / MDM Team" },
+                        { value: "2nd-Line Hardware Repair", text: "Redirect -> 2nd-Line Hardware Repair" },
+                        { value: "Clean screen, remove bubbling protector and recalibrate digitiser", text: "Resolve: Recalibrate screen" },
+                        { value: "Disable Airplane Mode and toggle Wi-Fi/Bluetooth radio off and on", text: "Resolve: Toggle Airplane Mode" }
+                    ],
+                    tools: buildNeutralTools({
+                        services: {
+                            name: "Services / Logs",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>MDM Alert Code: SEC-MOB-07 (Unverified Background APK)</div>
+                                <div>Cellular Data: 18.4 GB uploaded between 01:00 and 04:00</div>
+                                <div>Security App Status: Blocked from opening</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Single user phone with suspected malware/spyware (P4). KB-1508 instructs analysts to escalate SEC-MOB-07 to the Security / MDM Team for remote wipe and investigation."
+                },
+                {
+                    id: "INC-1505",
+                    opened: "11:20",
+                    channel: "Email",
+                    department: "Finance",
+                    caller: "Danica Walsh",
+                    callerRole: "Payroll Clerk",
+                    callerEmail: "d.walsh@netcom-demo.org.uk",
+                    shortDesc: "Work tablet loses battery percentage even while plugged in",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Email &bull; Tablet FIN-TAB-02</div><p>My tablet has been plugged into the wall socket all morning, yet the battery dropped from 40% to 18%.</p></div>`,
+                    requiredKbId: "KB-1511",
+                    idealDomain: "Power",
+                    idealPriority: "P4",
+                    idealRouting: "Resolve",
+                    idealTarget: "Replace faulty USB-C cable with rated 20W+ charger",
+                    targets: [
+                        { value: "Replace faulty USB-C cable with rated 20W+ charger", text: "Resolve: Replace faulty USB-C cable with rated 20W+ charger" },
+                        { value: "Power off immediately and place in fire-safe hazardous e-waste", text: "Resolve: Quarantine swollen battery" },
+                        { value: "Security / MDM Team", text: "Redirect -> Security / MDM Team" },
+                        { value: "2nd-Line Hardware Repair", text: "Redirect -> 2nd-Line Hardware Repair" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Diagnostic Code: PWR-USB-03 (Measured Input: 3.5W / Required: 20W)</div>
+                                <div>Wall Outlet Test: 230V AC normal &bull; USB-C Cable: Frayed near plug</div>
+                                <div>Battery Health: 96% (No swelling)</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Single device charging fault (P4). KB-1511 confirms PWR-USB-03 is caused by an under-powered or damaged cable/charger; swapping to a rated 20W+ charger resolves it."
+                }
+            ]
+        },
+        "sn-lab-15-6": {
+            domains: ["Software", "Hardware", "Print Queue", "Finishing", "Network"],
+            kbArticles: [
+                {
+                    id: "KB-1521",
+                    title: "Clearing Stuck Windows Print Queue & Spooler (SPL-SVC-09)",
+                    tags: "print queue stuck spooler services.msc cancel job SPL-SVC-09",
+                    appliesTo: "Single Windows PC where print jobs stay stuck on 'Printing' or 'Deleting' and code SPL-SVC-09 appears in Services / Logs while colleagues can still print.",
+                    cause: "A corrupted print job or oversized PDF has frozen the local Windows Print Spooler service (Spooler).",
+                    steps: [
+                        "Confirm other users can still print to the same office printer (ruling out a hardware fault).",
+                        "Open Services (services.msc), stop the Print Spooler service, and clear stuck files in the queue.",
+                        "Start the Print Spooler service again and send a small 1-page test print."
+                    ],
+                    guidance: "1st-Line Resolve: Cancel stuck jobs and restart Print Spooler in services.msc."
+                },
+                {
+                    id: "KB-1524",
+                    title: "Smudged Toner & Unfused Printout Diagnostics (PRT-FUS-02)",
+                    tags: "smudge toner rubs off fuser assembly laser printer PRT-FUS-02",
+                    appliesTo: "Laser printers or Ricoh MFDs producing loose black toner that rubs off pages, or displaying LCD alert PRT-FUS-02.",
+                    cause: "The internal high-heat fuser roller is failing to reach melting temperature, so toner powder never bonds into the paper fibres.",
+                    steps: [
+                        "Check that the paper tray matches dry standard A4 paper (heavy card settings can differ).",
+                        "Do not touch the fuser assembly inside the printer — it operates at high temperature and requires specialist replacement.",
+                        "Take the printer offline and log a vendor hardware repair."
+                    ],
+                    guidance: "Escalate (Redirect): Assign to Printer Hardware Vendor / 2nd-Line for fuser replacement."
+                },
+                {
+                    id: "KB-1527",
+                    title: "Clearing MFD Staple Finisher Jams (FIN-STP-04)",
+                    tags: "stapler finisher jam booklet mfd FIN-STP-04",
+                    appliesTo: "Office Ricoh MFDs that print and scan normally, but refuse to staple packs and show code FIN-STP-04 on the Smart Operation Panel.",
+                    cause: "Bent or misfed staples have jammed inside the user-accessible staple cartridge in the external finisher unit.",
+                    steps: [
+                        "Open the finisher side door (do not force any stiff latches).",
+                        "Pull out the green-tabbed staple cartridge, remove the bent staple strip, and click the cartridge back in.",
+                        "Close the finisher door and test stapling a 2-page document."
+                    ],
+                    guidance: "1st-Line Resolve: Clear jammed staple cartridge in finisher unit."
+                },
+                {
+                    id: "KB-1530",
+                    title: "Toner Low Warning & Faded Pages Replacement (PRT-TON-01)",
+                    tags: "faded light print toner cartridge replace PRT-TON-01",
+                    appliesTo: "Laser printers producing uniformly faint or faded grey text across the whole page (with toner permanently fused and no smearing).",
+                    cause: "Toner cartridge supply is nearly exhausted.",
+                    steps: [
+                        "Check remaining toner percentage on the printer panel or web page.",
+                        "If under 5%, open the front toner door and install a matching new cartridge without shaking aggressively.",
+                        "Never use a standard vacuum cleaner if toner spills — use a toner-rated HEPA vacuum."
+                    ],
+                    guidance: "1st-Line Resolve: Replace empty toner cartridge (does NOT apply to smudged/unfused toner)."
+                },
+                {
+                    id: "KB-1533",
+                    title: "Configuring Static IPv4 on a New Ricoh MFD (SR Pre-Flight Check)",
+                    tags: "ricoh static ip network sr service request ping conflict ipv4 interface settings",
+                    appliesTo: "Service Requests (SR) asking 1st-Line Support to configure Static IPv4 settings on a newly installed Ricoh IM C3000 / office MFD.",
+                    cause: "Shared office MFDs require a Static IPv4 address so Windows print queues never break. However, configuring a duplicate IP causes an immediate network conflict.",
+                    steps: [
+                        "BEFORE touching the Ricoh panel, open Command Prompt (C:\\>) and run ping <assigned Static IP> to verify the address is actually unused.",
+                        "CRITICAL RULE: If ANY device replies to your ping (0% loss), that IP is ALREADY IN USE. Do NOT configure the MFD — return the SR to Network Engineering immediately.",
+                        "Only if ping times out (100% loss / unused), tap Settings -> System Settings -> Interface Settings -> Machine IPv4 Address -> Specify, enter the IP, Subnet Mask, and Gateway, and save."
+                    ],
+                    guidance: "If ping replies -> Redirect to Network Engineering (Request New Available Static IP). Only Resolve if ping confirms IP is free."
+                }
+            ],
+            incidents: [
+                {
+                    id: "INC-1511",
+                    opened: "09:18",
+                    channel: "Phone Call",
+                    department: "Finance",
+                    caller: "Nadia Okafor",
+                    callerRole: "Finance Analyst",
+                    callerEmail: "n.okafor@netcom-demo.org.uk",
+                    shortDesc: "Nothing prints from Finance PC; 7 jobs sitting in queue",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; PC-FIN-02</div><p>Every PDF I send to the office laser printer just sits in the queue saying "Printing" forever. Colleagues can still print to the same printer.</p></div>`,
+                    requiredKbId: "KB-1521",
+                    idealDomain: "Software",
+                    idealPriority: "P4",
+                    idealRouting: "Resolve",
+                    idealTarget: "Cancel stuck jobs and restart Print Spooler in services.msc",
+                    targets: [
+                        { value: "Cancel stuck jobs and restart Print Spooler in services.msc", text: "Resolve: Cancel stuck jobs and restart Print Spooler in services.msc" },
+                        { value: "Match driver paper size to A4 and fan paper stack", text: "Resolve: Match driver paper size to A4" },
+                        { value: "Printer Hardware Vendor / 2nd-Line", text: "Redirect -> Printer Hardware Vendor / 2nd-Line" },
+                        { value: "Network Engineering", text: "Redirect -> Network Engineering" }
+                    ],
+                    tools: buildNeutralTools({
+                        services: {
+                            name: "Services / Logs",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Print Spooler (Spooler): Not Responding &bull; Code SPL-SVC-09</div>
+                                <div>Queue Job #1: Corrupt 42 MB PDF (Deleting / Stuck)</div>
+                                <div>Printer Hardware Status: Ready (Other PCs printing normally)</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Single PC software spooler fault (P4). KB-1521 confirms SPL-SVC-09 is resolved by cancelling the corrupt job and restarting the Print Spooler service."
+                },
+                {
+                    id: "INC-1512",
+                    opened: "09:50",
+                    channel: "Email",
+                    department: "HR",
+                    caller: "Liam Foster",
+                    callerRole: "HR Partner",
+                    callerEmail: "l.foster@netcom-demo.org.uk",
+                    shortDesc: "Printed contracts come out with smudged black toner that rubs off",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Email &bull; HR-LASER-01 (HR Team Printer)</div><p>All pages coming out of the HR laser printer have loose black powder that smears across the page as soon as you touch it.</p></div>`,
+                    requiredKbId: "KB-1524",
+                    idealDomain: "Hardware",
+                    idealPriority: "P3",
+                    idealRouting: "Redirect",
+                    idealTarget: "Printer Hardware Vendor / 2nd-Line",
+                    targets: [
+                        { value: "Printer Hardware Vendor / 2nd-Line", text: "Redirect -> Printer Hardware Vendor / 2nd-Line" },
+                        { value: "Network Engineering", text: "Redirect -> Network Engineering" },
+                        { value: "Cancel stuck jobs and restart Print Spooler in services.msc", text: "Resolve: Restart Print Spooler" },
+                        { value: "Clear jammed staple cartridge in finisher unit", text: "Resolve: Clear staple jam" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Printer LCD Alert: PRT-FUS-02 (Fuser Temp Below Threshold)</div>
+                                <div>Toner Level: 78% &bull; Drum: Good &bull; Paper: Dry A4</div>
+                                <div>Page Output: Unfused toner smears easily</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Shared HR team laser printer with failing fuser assembly (P3). KB-1524 confirms PRT-FUS-02 requires internal fuser replacement by the Printer Hardware Vendor / 2nd-Line."
+                },
+                {
+                    id: "INC-1513",
+                    opened: "10:25",
+                    channel: "Walk-Up",
+                    department: "Admin",
+                    caller: "Chloe Abbott",
+                    callerRole: "Office Manager",
+                    callerEmail: "c.abbott@netcom-demo.org.uk",
+                    shortDesc: "Admin Ricoh MFD clicks loudly and shows constant jam error",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Walk-Up &bull; ADM-MFD-04 (Shared Floor MFD)</div><p>A colleague tried to yank a stuck page out of the side door earlier. Now the machine makes a loud clicking/grinding noise and refuses to clear the jam alert.</p></div>`,
+                    requiredKbId: "",
+                    idealDomain: "Hardware",
+                    idealPriority: "P2",
+                    idealRouting: "Redirect",
+                    idealTarget: "Printer Hardware Vendor / 2nd-Line",
+                    targets: [
+                        { value: "Printer Hardware Vendor / 2nd-Line", text: "Redirect -> Printer Hardware Vendor / 2nd-Line" },
+                        { value: "Network Engineering", text: "Redirect -> Network Engineering" },
+                        { value: "Clear jam via release levers and inspect/replace worn pickup rollers", text: "Resolve: Clear jam via release levers and replace pickup rollers" },
+                        { value: "Match driver paper size to A4 and fan paper stack", text: "Resolve: Match driver paper size to A4" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Side Access Door: Bent internal paper guide &amp; snapped roller gear</div>
+                                <div>Transfer Path: Shredded A4 scraps wedged behind roller assembly</div>
+                                <div>Mechanism Check: Moving parts stiff / jammed (do not force)</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Shared floor MFD offline (P2). User damaged moving internal parts (bent guide & snapped gear) by ripping out a jam. 1st-line must not force parts; escalate to Printer Hardware Vendor / 2nd-Line."
+                },
+                {
+                    id: "INC-1514",
+                    opened: "11:05",
+                    channel: "Self-Service Portal",
+                    department: "Marketing",
+                    caller: "Samir Patel",
+                    callerRole: "Designer",
+                    callerEmail: "s.patel@netcom-demo.org.uk",
+                    shortDesc: "Printer stops and asks to Load Letter paper before every document",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Portal &bull; MKT-PRT-02</div><p>Whenever I print from Word, the printer beeps and shows "Load Letter in Tray 1" even though the tray is full of UK A4 paper.</p></div>`,
+                    requiredKbId: "",
+                    idealDomain: "Print Queue",
+                    idealPriority: "P4",
+                    idealRouting: "Resolve",
+                    idealTarget: "Match driver paper size to A4 and fan paper stack",
+                    targets: [
+                        { value: "Match driver paper size to A4 and fan paper stack", text: "Resolve: Match driver paper size to A4 and fan paper stack" },
+                        { value: "Cancel stuck jobs and restart Print Spooler in services.msc", text: "Resolve: Restart Print Spooler" },
+                        { value: "Printer Hardware Vendor / 2nd-Line", text: "Redirect -> Printer Hardware Vendor / 2nd-Line" },
+                        { value: "Network Engineering", text: "Redirect -> Network Engineering" }
+                    ],
+                    tools: buildNeutralTools({
+                        services: {
+                            name: "Services / Logs",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Printer Panel: Tray 1 configured as A4 (Full)</div>
+                                <div>Windows Print Driver Default: US Letter (8.5 x 11 in)</div>
+                                <div>Alert: Tray Size Mismatch</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Single user driver/tray mismatch (P4). Changing the Windows print driver setting from US Letter to A4 resolves it immediately."
+                },
+                {
+                    id: "INC-1515",
+                    opened: "11:40",
+                    channel: "Phone Call",
+                    department: "Training",
+                    caller: "Elena Rostova",
+                    callerRole: "Trainer",
+                    callerEmail: "e.rostova@netcom-demo.org.uk",
+                    shortDesc: "2nd-floor MFD prints packs but will not staple them",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; MFD-FL2-01</div><p>The big copier prints our handouts fine, but it stopped stapling them and shows a flashing amber triangle on the side unit.</p></div>`,
+                    requiredKbId: "KB-1527",
+                    idealDomain: "Finishing",
+                    idealPriority: "P5",
+                    idealRouting: "Resolve",
+                    idealTarget: "Clear jammed staple cartridge in finisher unit",
+                    targets: [
+                        { value: "Clear jammed staple cartridge in finisher unit", text: "Resolve: Clear jammed staple cartridge in finisher unit" },
+                        { value: "Clear jam via release levers and inspect/replace worn pickup rollers", text: "Resolve: Replace Tray 2 pickup rollers" },
+                        { value: "Printer Hardware Vendor / 2nd-Line", text: "Redirect -> Printer Hardware Vendor / 2nd-Line" },
+                        { value: "Network Engineering", text: "Redirect -> Network Engineering" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>MFD Panel Code: FIN-STP-04 (Finisher Staple Unit Jammed)</div>
+                                <div>Print Engine &amp; Toner: Normal &bull; Copies &amp; Scans: Working</div>
+                                <div>Finisher Side Door: Accessible to user/support</div>
+                            </div>`
+                        }
+                    }, true),
+                    rationale: "Finishing unit staple jam (P5 Low / Non-Urgent — printing and scanning still work without stapling). KB-1527 confirms FIN-STP-04 is cleared by opening the finisher door and removing the bent staple."
+                },
+                {
+                    id: "SR-1516",
+                    opened: "13:15",
+                    channel: "Service Request",
+                    department: "3rd Floor Expansion",
+                    caller: "Facilities / Project Team",
+                    callerRole: "Office Rollout",
+                    callerEmail: "rollout@netcom-demo.org.uk",
+                    shortDesc: "Service Request: Configure Static IP on new 3rd-floor Ricoh IM C3000 MFD",
+                    symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">SR Form &bull; New Device: RICOH-FL3-NEW</div><p>New Ricoh IM C3000 unboxed and plugged into wall port. Please apply the Static IPv4 details from the Network Team form below:</p><div class="text-[11px] font-mono bg-slate-950 p-2 rounded border border-slate-800 text-slate-200">Assigned Static IPv4: 10.10.20.1 &bull; Subnet Mask: 255.255.255.0 &bull; Default Gateway: 10.10.20.1</div></div>`,
+                    requiredKbId: "KB-1533",
+                    idealDomain: "Network",
+                    idealPriority: "P5",
+                    idealRouting: "Redirect",
+                    idealTarget: "Network Engineering (Request New Available Static IP)",
+                    targets: [
+                        { value: "Configure Ricoh MFD with SR IP 10.10.20.1", text: "Resolve: Configure Ricoh MFD with SR IP 10.10.20.1" },
+                        { value: "Network Engineering (Request New Available Static IP)", text: "Redirect -> Network Engineering (Request New Available Static IP)" },
+                        { value: "Printer Hardware Vendor / 2nd-Line", text: "Redirect -> Printer Hardware Vendor / 2nd-Line" },
+                        { value: "Cancel stuck jobs and restart Print Spooler in services.msc", text: "Resolve: Restart Print Spooler" }
+                    ],
+                    tools: buildNeutralTools({
+                        hardware: {
+                            name: "Hardware / Physical",
+                            html: `<div class="p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]">
+                                <div>Device: Ricoh IM C3000 (RICOH-FL3-NEW) &bull; Shipping tapes removed</div>
+                                <div>Ethernet RJ45 Link LED: Green (Connected to 3rd-floor switch)</div>
+                                <div>Smart Operation Panel: Ready at IPv4 Setup Screen</div>
+                            </div>`
+                        },
+                        network: {
+                            name: "Network / CLI",
+                            html: ""
+                        }
+                    }, true),
+                    cliResponses: {
+                        "ping 10.10.20.1": [
+                            "Pinging 10.10.20.1 with 32 bytes of data:",
+                            "Reply from 10.10.20.1: bytes=32 time=1ms TTL=64",
+                            "Reply from 10.10.20.1: bytes=32 time=1ms TTL=64",
+                            "Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)"
+                        ]
+                    },
+                    rationale: "Catch! KB-1533 requires pinging the assigned Static IP before configuring the Ricoh MFD. Running ping 10.10.20.1 gets a reply (it is already in use as the Default Gateway!). Return the SR to Network Engineering for a new free Static IP (P5 setup SR)."
+                }
+            ]
+        }
+    };
+
+    const SN_CLI_CMDS = [
+        'ipconfig /all', 'ipconfig /release', 'ipconfig /renew',
+        'ping 10.10.20.1', 'tracert 8.8.8.8', 'nslookup bbc.co.uk', 'netstat -a', 'cls', 'help'
+    ];
+
+    const SN_STATE = {};
+    Object.keys(SN_QUEUES).forEach(labId => {
+        SN_STATE[labId] = {
+            selectedIdx: 0,
+            activeRecordTab: 'details',
+            activeToolKey: 'devmgr',
+            kbSearch: '',
+            kbFeedback: '',
+            cliTimers: [],
+            answers: SN_QUEUES[labId].incidents.map(() => ({
+                domain: '', priority: '', routing: '', target: '', attachedKb: '',
+                cliHistory: [], ipReleased: false, cliHistIdx: -1
+            }))
+        };
+    });
+
+    function snClearCliTimers(labId) {
+        const st = SN_STATE[labId];
+        if (!st || !st.cliTimers) return;
+        if (typeof clearTimeout === 'function') {
+            st.cliTimers.forEach(id => clearTimeout(id));
+        }
+        st.cliTimers = [];
+    }
+
+    function snEscHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function snGetCliOutput(inc, rawCmd, ans) {
+        const cmd = rawCmd.trim().toLowerCase();
+        const custom = inc.cliResponses || {};
+        const defaults = {
+            'ipconfig': [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)',
+                '   Subnet Mask  . . . . . . . . . : 255.255.255.0',
+                '   Default Gateway  . . . . . . . : 10.10.20.1'
+            ],
+            'ipconfig /all': [
+                'Windows IP Configuration',
+                '   Host Name . . . . . . . . . . : NETCOM-WS01',
+                '   DHCP Enabled  . . . . . . . . : Yes',
+                '   IPv4 Address  . . . . . . . . : 10.10.20.88(Preferred)',
+                '   Subnet Mask . . . . . . . . . : 255.255.255.0',
+                '   Default Gateway . . . . . . . : 10.10.20.1',
+                '   DNS Servers . . . . . . . . . : 10.10.20.10'
+            ],
+            'ipconfig /release': [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 address released. Adapter currently has no IP lease.'
+            ],
+            'ipconfig /renew': [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 Address . . . . . . . . . : 10.10.20.88',
+                '   Subnet Mask  . . . . . . . . . : 255.255.255.0',
+                '   Default Gateway  . . . . . . . : 10.10.20.1'
+            ],
+            'ping 10.10.20.1': [
+                'Pinging 10.10.20.1 with 32 bytes of data:',
+                'Reply from 10.10.20.1: bytes=32 time=1ms TTL=64',
+                'Reply from 10.10.20.1: bytes=32 time=1ms TTL=64',
+                'Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)'
+            ],
+            'ping 8.8.8.8': [
+                'Pinging 8.8.8.8 with 32 bytes of data:',
+                'Reply from 8.8.8.8: bytes=32 time=12ms TTL=117',
+                'Reply from 8.8.8.8: bytes=32 time=11ms TTL=117',
+                'Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)'
+            ],
+            'tracert 8.8.8.8': [
+                'Tracing route to dns.google [8.8.8.8] over a maximum of 30 hops:',
+                '  1     1 ms     1 ms     1 ms  10.10.20.1',
+                '  2     8 ms     9 ms     8 ms  isp-router.net [198.51.100.1]',
+                '  3    12 ms    11 ms    12 ms  dns.google [8.8.8.8]',
+                'Trace complete.'
+            ],
+            'nslookup': [
+                'Default Server:  dc01.netcom-demo.org.uk',
+                'Address:  10.10.20.10'
+            ],
+            'nslookup bbc.co.uk': [
+                'Server:  dc01.netcom-demo.org.uk',
+                'Address:  10.10.20.10',
+                'Name:    bbc.co.uk',
+                'Address:  151.101.0.81'
+            ],
+            'netstat -a': [
+                'Active Connections',
+                '  Proto  Local Address          Foreign Address        State',
+                '  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING',
+                '  TCP    10.10.20.88:51422      10.10.20.10:445        ESTABLISHED'
+            ],
+            'help': [
+                'Available commands: ipconfig /all, ipconfig /release, ipconfig /renew,',
+                'ping 10.10.20.1, tracert 8.8.8.8, nslookup bbc.co.uk, netstat -a, cls'
+            ]
+        };
+
+        if (cmd === 'ipconfig /release') {
+            if (ans) ans.ipReleased = true;
+            return custom['ipconfig /release'] || defaults['ipconfig /release'];
+        }
+        if (cmd === 'ipconfig /renew') {
+            const renewOut = custom['ipconfig /renew'] || defaults['ipconfig /renew'];
+            const failed = renewOut.some(l => /unable|failed|error|pool-full|no dhcp|timed out/i.test(l));
+            if (ans && !failed) ans.ipReleased = false;
+            return renewOut;
+        }
+        if (ans && ans.ipReleased) {
+            if (cmd === 'ipconfig') {
+                return [
+                    'Windows IP Configuration',
+                    'Ethernet adapter Ethernet:',
+                    '   IPv4 Address . . . . . . . . . : 0.0.0.0 (Lease Released)',
+                    '   Subnet Mask  . . . . . . . . . : 0.0.0.0',
+                    '   Default Gateway  . . . . . . . : (none)'
+                ];
+            }
+            if (cmd === 'ipconfig /all') {
+                return [
+                    'Windows IP Configuration',
+                    '   Host Name . . . . . . . . . . : NETCOM-WS01',
+                    '   DHCP Enabled  . . . . . . . . : Yes',
+                    '   IPv4 Address  . . . . . . . . : 0.0.0.0 (Lease Released)',
+                    '   Subnet Mask . . . . . . . . . : 0.0.0.0',
+                    '   Default Gateway . . . . . . . : (none)',
+                    '   DNS Servers . . . . . . . . . : (none)'
+                ];
+            }
+            if (cmd.startsWith('ping ')) {
+                return ['PING: transmit failed. General failure. (No active IP lease — run ipconfig /renew)'];
+            }
+            if (cmd.startsWith('tracert ')) {
+                return ['Unable to transmit trace. (No active IP lease — run ipconfig /renew)'];
+            }
+        }
+
+        if (custom[cmd]) return custom[cmd];
+        return defaults[cmd] || ["'" + rawCmd.trim() + "' is not recognised as an internal or external command. Type help for available commands."];
+    }
+
+    function snRunCli(labId, rawCmd) {
+        const cmd = (rawCmd || '').trim();
+        if (!cmd) return;
+        const st = SN_STATE[labId];
+        const inc = SN_QUEUES[labId].incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        snClearCliTimers(labId);
+        ans.cliHistIdx = -1;
+        const lower = cmd.toLowerCase();
+        if (lower === 'cls' || lower === 'clear') {
+            ans.cliHistory = [];
+            snRenderDetail(labId);
+            return;
+        }
+        if (lower === 'ipconfig /release & /renew') {
+            const targetIncIdx = st.selectedIdx;
+            const relLines = snGetCliOutput(inc, 'ipconfig /release', ans);
+            ans.cliHistory.push({ cmd: 'ipconfig /release', lines: relLines, isNew: true });
+            snRenderDetail(labId);
+            const renLines = snGetCliOutput(inc, 'ipconfig /renew', ans);
+            if (typeof setTimeout === 'function') {
+                const tidStart = setTimeout(() => {
+                    if (st.selectedIdx !== targetIncIdx) return;
+                    ans.cliHistory.push({ cmd: 'ipconfig /renew', lines: [renLines[0]], isNew: true });
+                    const entryIdx = ans.cliHistory.length - 1;
+                    snRenderDetail(labId);
+                    for (let i = 1; i < renLines.length; i++) {
+                        const tid = setTimeout(() => {
+                            if (st.selectedIdx !== targetIncIdx || !ans.cliHistory[entryIdx]) return;
+                            ans.cliHistory[entryIdx].lines.push(renLines[i]);
+                            ans.cliHistory[entryIdx].isNew = true;
+                            snRenderDetail(labId);
+                        }, i * 330);
+                        st.cliTimers.push(tid);
+                    }
+                }, 420);
+                st.cliTimers.push(tidStart);
+            } else {
+                ans.cliHistory.push({ cmd: 'ipconfig /renew', lines: renLines, isNew: true });
+                snRenderDetail(labId);
+            }
+            return;
+        }
+        const lines = snGetCliOutput(inc, cmd, ans);
+        const stepDelay = inc.cliDelayMs || 330;
+        const isStreaming = (lower.startsWith('ping ') || lower.startsWith('tracert ')) && lines.length > 1 && typeof setTimeout === 'function';
+        if (isStreaming) {
+            const targetIncIdx = st.selectedIdx;
+            ans.cliHistory.push({ cmd, lines: [lines[0]], isNew: true });
+            const entryIdx = ans.cliHistory.length - 1;
+            snRenderDetail(labId);
+            for (let i = 1; i < lines.length; i++) {
+                const tid = setTimeout(() => {
+                    if (st.selectedIdx !== targetIncIdx || !ans.cliHistory[entryIdx]) return;
+                    ans.cliHistory[entryIdx].lines.push(lines[i]);
+                    ans.cliHistory[entryIdx].isNew = true;
+                    snRenderDetail(labId);
+                }, i * stepDelay);
+                st.cliTimers.push(tid);
+            }
+        } else {
+            ans.cliHistory.push({ cmd, lines, isNew: true });
+            snRenderDetail(labId);
+        }
+    }
+
+    function snCliKeyDown(e, labId, inp) {
+        const st = SN_STATE[labId];
+        const ans = st.answers[st.selectedIdx];
+        const hist = ans.cliHistory || [];
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!hist.length) return;
+            if (ans.cliHistIdx < 0) ans.cliHistIdx = hist.length - 1;
+            else if (ans.cliHistIdx > 0) ans.cliHistIdx--;
+            inp.value = hist[ans.cliHistIdx].cmd;
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (ans.cliHistIdx < 0) return;
+            if (ans.cliHistIdx < hist.length - 1) {
+                ans.cliHistIdx++;
+                inp.value = hist[ans.cliHistIdx].cmd;
+            } else {
+                ans.cliHistIdx = -1;
+                inp.value = '';
+            }
+        } else if (e.key === 'Tab') {
+            e.preventDefault();
+            const val = (inp.value || '').trim().toLowerCase();
+            if (!val) return;
+            const match = SN_CLI_CMDS.find(c => c.startsWith(val));
+            if (match) inp.value = match;
+        }
+    }
+
+    function snClearCli(labId) {
+        snClearCliTimers(labId);
+        const st = SN_STATE[labId];
+        st.answers[st.selectedIdx].cliHistory = [];
+        st.answers[st.selectedIdx].cliHistIdx = -1;
+        snRenderDetail(labId);
+    }
+
+    function snTogglePriorityGuide(labId) {
+        const el = document.getElementById(labId + '-pguide');
+        if (el) el.classList.toggle('hidden');
+    }
+
+    function snGetFilteredTargets(inc, routing) {
+        if (!routing) return inc.targets;
+        return inc.targets.filter(t => {
+            if (routing === 'Resolve') return t.text.startsWith('Resolve:');
+            if (routing === 'Redirect') return t.text.startsWith('Redirect ->');
+            return true;
+        });
+    }
+
+    function snIsKbUnlocked(inc, ans) {
+        if (!inc.requiredKbId) return true;
+        return ans.attachedKb === inc.requiredKbId;
+    }
+
+    function snSetKbSearch(labId, query) {
+        SN_STATE[labId].kbSearch = query;
+        snRenderKbList(labId);
+    }
+
+    function snAttachKb(labId, kbId) {
+        const st = SN_STATE[labId];
+        const inc = SN_QUEUES[labId].incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        if (ans.attachedKb === kbId) {
+            ans.attachedKb = '';
+            st.kbFeedback = `Removed ${kbId} from ${inc.id}.`;
+        } else {
+            ans.attachedKb = kbId;
+            st.kbFeedback = `Attached ${kbId} to ${inc.id}.`;
+        }
+        snRenderQueue(labId);
+    }
+
+    function snRenderKbList(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const inc = q.incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        const listEl = document.getElementById(labId + '-kblist');
+        if (!listEl) return;
+        const term = (st.kbSearch || '').trim().toLowerCase();
+        const articles = (q.kbArticles || []).filter(a => {
+            if (!term) return true;
+            const blob = [a.id, a.title, a.tags, a.summary, a.appliesTo || '', a.cause || '', (a.steps || []).join(' '), a.guidance || ''].join(' ').toLowerCase();
+            return blob.includes(term);
+        });
+        if (!articles.length) {
+            listEl.innerHTML = '<div class="p-3 text-xs text-slate-400">No Knowledge Articles match your search. Try another keyword (e.g. error code, device, or symptom).</div>';
+            return;
+        }
+        listEl.innerHTML = articles.map(a => {
+            const attached = ans.attachedKb === a.id;
+            const stepsHtml = (a.steps && a.steps.length)
+                ? `<div class="space-y-1"><div class="text-[10px] font-mono uppercase text-sky-300">Procedure &amp; Checks</div><ol class="list-decimal pl-4 space-y-0.5 text-slate-300">${a.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`
+                : '';
+            return `<div class="p-3.5 rounded-xl bg-slate-950 border ${attached ? 'border-netcom-lime/60' : 'border-slate-800'} space-y-2 text-xs">
+                <div class="flex items-start justify-between gap-2 flex-wrap border-b border-slate-800/80 pb-2">
+                    <div>
+                        <span class="font-mono font-bold text-sky-300 mr-1.5">${a.id}</span>
+                        <span class="font-bold text-white">${a.title}</span>
+                    </div>
+                    <button type="button" onclick="snAttachKb('${labId}', '${a.id}')" class="px-2.5 py-1 rounded text-[11px] font-bold transition shrink-0 ${attached ? 'bg-netcom-lime text-netcom-dark' : 'bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30'}">${attached ? 'Attached' : 'Attach KB to Incident'}</button>
+                </div>
+                ${a.appliesTo ? `<div><span class="text-[10px] font-mono uppercase text-amber-300">Applies To / Symptoms: </span><span class="text-slate-300">${a.appliesTo}</span></div>` : ''}
+                <p class="text-slate-300 leading-relaxed">${a.cause ? `<span class="text-[10px] font-mono uppercase text-slate-400 mr-1">Cause:</span>${a.cause}` : a.summary}</p>
+                ${stepsHtml}
+                <div class="text-[11px] font-mono text-slate-300 bg-slate-900/90 px-2.5 py-1.5 rounded border border-slate-800">Action / Escalation Rule: <span class="text-white font-semibold">${a.guidance}</span></div>
+            </div>`;
+        }).join('');
+    }
+
+    function snRenderQueue(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const tbody = document.getElementById(labId + '-tbody');
+        const prog = document.getElementById(labId + '-progress');
+        if (!tbody || !q || !st) return;
+
+        let doneCount = 0;
+        tbody.innerHTML = q.incidents.map((inc, idx) => {
+            const ans = st.answers[idx];
+            const isComplete = ans.domain && ans.priority && ans.routing && ans.target;
+            if (isComplete) doneCount++;
+            const isSel = st.selectedIdx === idx;
+            const stateBadge = isComplete
+                ? '<span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-bold text-[10px]">Triaged</span>'
+                : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">New</span>';
+
+            return `<tr onclick="snSelectIncident('${labId}', ${idx})" class="cursor-pointer transition ${isSel ? 'bg-slate-800/90 border-l-4 border-l-netcom-lime' : 'hover:bg-slate-800/40'}">
+                <td class="px-4 py-2.5 font-mono font-bold text-sky-300 whitespace-nowrap">${inc.id}</td>
+                <td class="px-4 py-2.5 text-white font-semibold">${inc.shortDesc}</td>
+                <td class="px-4 py-2.5 text-slate-300 text-[11px]">${inc.caller}<div class="text-[10px] text-slate-400">${inc.channel}</div></td>
+                <td class="px-4 py-2.5 font-mono text-[11px] text-slate-300">${ans.domain || '&mdash;'}</td>
+                <td class="px-4 py-2.5 font-mono text-[11px] text-slate-300">${ans.priority || '&mdash;'}</td>
+                <td class="px-4 py-2.5 font-mono text-[11px] ${ans.routing === 'Resolve' ? 'text-netcom-lime' : ans.routing === 'Redirect' ? 'text-sky-300' : 'text-slate-400'}">${ans.routing || '&mdash;'}</td>
+                <td class="px-4 py-2.5">${stateBadge}</td>
+            </tr>`;
+        }).join('');
+
+        if (prog) prog.textContent = `${doneCount} / ${q.incidents.length} Triaged`;
+        snRenderDetail(labId);
+    }
+
+    function snSelectIncident(labId, idx) {
+        SN_STATE[labId].selectedIdx = idx;
+        SN_STATE[labId].kbFeedback = '';
+        snRenderQueue(labId);
+    }
+
+    function snSwitchRecordTab(labId, tab) {
+        SN_STATE[labId].activeRecordTab = tab;
+        snRenderDetail(labId);
+    }
+
+    function snSwitchTool(labId, toolKey) {
+        SN_STATE[labId].activeToolKey = toolKey;
+        snRenderDetail(labId);
+    }
+
+    function snUpdateField(labId, field, val) {
+        const st = SN_STATE[labId];
+        const inc = SN_QUEUES[labId].incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        ans[field] = val;
+        if (field === 'routing') {
+            const valid = snGetFilteredTargets(inc, val).map(t => t.value);
+            if (!valid.includes(ans.target)) ans.target = '';
+        }
+        snRenderQueue(labId);
+    }
+
+    function snRenderDetail(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const inc = q.incidents[st.selectedIdx];
+        const ans = st.answers[st.selectedIdx];
+        const container = document.getElementById(labId + '-detail');
+        if (!container) return;
+
+        const kbUnlocked = snIsKbUnlocked(inc, ans);
+        const domainOpts = q.domains.map(d => `<option value="${d}" ${ans.domain === d ? 'selected' : ''}>${d}</option>`).join('');
+        const prioOpts = [
+            ['P1', 'P1 - Building / Organisation Down'],
+            ['P2', 'P2 - Department / Server / Multi-User'],
+            ['P3', 'P3 - Team / Workshop Blocker'],
+            ['P4', 'P4 - Single User'],
+            ['P5', 'P5 - Low / Non-Urgent']
+        ].map(([val, lbl]) => `<option value="${val}" ${ans.priority === val ? 'selected' : ''}>${lbl}</option>`).join('');
+        const filteredTargets = snGetFilteredTargets(inc, ans.routing);
+        const targetOpts = filteredTargets.map(t => `<option value="${t.value}" ${ans.target === t.value ? 'selected' : ''}>${t.text}</option>`).join('');
+
+        const toolTabsHtml = Object.keys(inc.tools).map(k => {
+            const active = st.activeToolKey === k;
+            return `<button type="button" onclick="snSwitchTool('${labId}', '${k}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${active ? 'bg-netcom-lime text-netcom-dark' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">${inc.tools[k].name}</button>`;
+        }).join('');
+
+        const activeToolHtml = (inc.tools[st.activeToolKey] && inc.tools[st.activeToolKey].html) || '';
+
+        let tabBody = '';
+        if (st.activeRecordTab === 'details') {
+            tabBody = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+                        <div class="text-[10px] font-mono uppercase text-slate-400">Caller</div>
+                        <div class="font-bold text-white">${inc.caller}</div>
+                        <div class="text-slate-300">${inc.callerRole} (${inc.department})</div>
+                        <div class="text-sky-300 font-mono text-[11px]">${inc.callerEmail}</div>
+                    </div>
+                    <div class="md:col-span-2 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 leading-relaxed">
+                        <div class="text-[10px] font-mono uppercase text-slate-400 mb-1.5">Reported Symptom Log</div>
+                        ${inc.symptomLog}
+                    </div>
+                </div>
+            `;
+        } else if (st.activeRecordTab === 'diagnostics') {
+            if (st.activeToolKey === 'network') {
+                const cliBtns = [
+                    'ipconfig /all', 'ipconfig /release & /renew',
+                    'ping 10.10.20.1', 'tracert 8.8.8.8', 'nslookup bbc.co.uk', 'netstat -a'
+                ].map(c => `<button type="button" onclick="snRunCli('${labId}', '${c}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-mono text-[10px] transition">${c}</button>`).join('');
+
+                const histHtml = (ans.cliHistory || []).map((entry, idx) => {
+                    const isLast = idx === ans.cliHistory.length - 1;
+                    const outLines = entry.lines.map((ln, li) => {
+                        const cls = (isLast && entry.isNew) ? 'sn-line' : '';
+                        const delay = (isLast && entry.isNew) ? `style="animation-delay:${li * 85}ms"` : '';
+                        return `<div class="${cls} whitespace-pre-wrap" ${delay}>${snEscHtml(ln)}</div>`;
+                    }).join('');
+                    entry.isNew = false;
+                    return `<div class="space-y-0.5 pt-1"><div class="font-bold">C:\\&gt; ${snEscHtml(entry.cmd)}</div>${outLines}</div>`;
+                }).join('');
+
+                tabBody = `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">${toolTabsHtml}</div>
+                        <div class="bg-black rounded-xl border border-slate-800 overflow-hidden font-mono text-[11px] text-white">
+                            <div class="flex items-center justify-between px-3 py-1.5 bg-slate-900 border-b border-slate-800 text-[10px] text-slate-300 select-none">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-1 py-0.5 rounded bg-slate-800 border border-slate-700 text-white font-bold text-[9px]">C:\\</span>
+                                    <span>Command Prompt</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-400" aria-hidden="true">
+                                    <span>_</span><span>&#9633;</span><span>&times;</span>
+                                </div>
+                            </div>
+                            <div class="p-3.5 space-y-2.5 min-h-[210px] flex flex-col justify-between">
+                                <div class="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-800">
+                                    <span class="text-[10px] text-slate-400 mr-1">Commands:</span>
+                                    ${cliBtns}
+                                    <button type="button" onclick="snClearCli('${labId}')" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 font-mono text-[10px] transition ml-auto">Clear</button>
+                                </div>
+                                <div id="${labId}-toolout" class="space-y-1 max-h-60 overflow-y-auto text-white flex-1">
+                                    ${histHtml}
+                                </div>
+                                <form onsubmit="event.preventDefault(); const inp=this.querySelector('input'); snRunCli('${labId}', inp.value); inp.value='';" class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
+                                    <span class="font-bold shrink-0">C:\\&gt;</span>
+                                    <span class="sn-cursor" aria-hidden="true"></span>
+                                    <input type="text" id="${labId}-cli-input" onkeydown="snCliKeyDown(event, '${labId}', this)" placeholder="Type a command or click a button above..." aria-label="Command Prompt input" class="flex-1 bg-transparent text-white font-mono font-bold text-[11px] focus:outline-none ml-1 placeholder:text-slate-500 placeholder:font-normal">
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                tabBody = `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap gap-1.5">${toolTabsHtml}</div>
+                        <div id="${labId}-toolout">${activeToolHtml}</div>
+                    </div>
+                `;
+            }
+        } else {
+            tabBody = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" value="${(st.kbSearch || '').replace(/"/g, '&quot;')}" oninput="snSetKbSearch('${labId}', this.value)" placeholder="Search Knowledge Base by error code, device, or symptom..." class="flex-1 min-w-[220px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-netcom-lime focus:outline-none">
+                        <button type="button" onclick="snSetKbSearch('${labId}', '')" class="px-2.5 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700">Clear</button>
+                    </div>
+                    ${st.kbFeedback ? `<div class="p-2.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700">${st.kbFeedback}</div>` : ''}
+                    <div id="${labId}-kblist" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+                </div>
+            `;
+        }
+
+        const kbBanner = '';
+
+        container.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-700 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs font-bold text-sky-300">${inc.id}</span>
+                        <span class="text-xs text-slate-400">&bull; Opened ${inc.opened} via ${inc.channel}</span>
+                        ${ans.attachedKb ? `<span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono text-[10px] font-bold">${ans.attachedKb}</span>` : ''}
+                    </div>
+                    <h3 class="text-base font-bold text-white mt-0.5">${inc.shortDesc}</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
+                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'details')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'details' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Incident Details</button>
+                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'diagnostics')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'diagnostics' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Live Diagnostics (7 Tools)</button>
+                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'kb')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'kb' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Knowledge Base (KB)</button>
+                </div>
+            </div>
+
+            ${tabBody}
+            ${kbBanner}
+
+            <!-- Triage Controls -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-800 text-xs">
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">1. Domain</label>
+                    <select onchange="snUpdateField('${labId}', 'domain', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">-- Select Domain --</option>
+                        ${domainOpts}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">2. Priority</label>
+                    <select onchange="snUpdateField('${labId}', 'priority', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">-- Select Priority --</option>
+                        ${prioOpts}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">3. Routing</label>
+                    <select onchange="snUpdateField('${labId}', 'routing', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">-- Resolve or Redirect --</option>
+                        <option value="Resolve" ${ans.routing === 'Resolve' ? 'selected' : ''}>Resolve (1st-Line Fix)</option>
+                        <option value="Redirect" ${ans.routing === 'Redirect' ? 'selected' : ''}>Redirect (Escalate Team)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">4. Action / Target Team</label>
+                    <select onchange="snUpdateField('${labId}', 'target', this.value)" class="w-full px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white focus:border-netcom-lime focus:outline-none">
+                        <option value="">${ans.routing ? '-- Select ' + ans.routing + ' Option --' : '-- Choose Routing First --'}</option>
+                        ${targetOpts}
+                    </select>
+                </div>
+            </div>
+        `;
+        if (st.activeRecordTab === 'kb') snRenderKbList(labId);
+        if (st.activeRecordTab === 'diagnostics') {
+            const outWrap = document.getElementById(labId + '-toolout');
+            if (outWrap) {
+                const lines = outWrap.querySelectorAll('div > div');
+                lines.forEach((el, idx) => {
+                    if (!el.classList.contains('sn-line') && !el.closest('.space-y-0\\.5')) {
+                        el.classList.add('sn-line');
+                        el.style.animationDelay = (idx * 95) + 'ms';
+                    }
+                });
+                if (st.activeToolKey === 'network') {
+                    outWrap.scrollTop = outWrap.scrollHeight;
+                }
+            }
+        }
+    }
+
+    function snValidateQueue(labId) {
+        const q = SN_QUEUES[labId];
+        const st = SN_STATE[labId];
+        const box = document.getElementById(labId + '-validation');
+        if (!box) return;
+
+        let score = 0;
+        const rows = q.incidents.map((inc, idx) => {
+            const ans = st.answers[idx];
+            const kbOk = snIsKbUnlocked(inc, ans);
+            const ok = kbOk &&
+                       ans.domain === inc.idealDomain &&
+                       ans.priority === inc.idealPriority &&
+                       ans.routing === inc.idealRouting &&
+                       ans.target === inc.idealTarget;
+            if (ok) score++;
+            return `<div class="p-2.5 rounded-lg border ${ok ? 'bg-netcom-lime/10 border-netcom-lime/40' : 'bg-rose-500/10 border-rose-400/40'}">
+                <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${inc.id}: ${ok ? 'PASS' : 'REVIEW'} &mdash; Expected ${inc.idealDomain}, ${inc.idealPriority}, ${inc.idealRouting} (${inc.idealTarget})${inc.requiredKbId ? ' [' + inc.requiredKbId + ']' : ''}</div>
+                <div class="text-slate-300 mt-1">${inc.rationale}</div>
+            </div>`;
+        }).join('');
+
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="space-y-2">
+            <div class="font-extrabold text-sm ${score === q.incidents.length ? 'text-netcom-lime' : 'text-amber-300'}">Queue Score: ${score} / ${q.incidents.length}</div>
+            ${rows}
+        </div>`;
+    }
+
+    function snResetQueue(labId) {
+        snClearCliTimers(labId);
+        SN_STATE[labId].answers = SN_QUEUES[labId].incidents.map(() => ({
+            domain: '', priority: '', routing: '', target: '', attachedKb: '',
+            cliHistory: [], ipReleased: false, cliHistIdx: -1
+        }));
+        SN_STATE[labId].selectedIdx = 0;
+        SN_STATE[labId].kbSearch = '';
+        SN_STATE[labId].kbFeedback = '';
+        const box = document.getElementById(labId + '-validation');
+        if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+        snRenderQueue(labId);
+    }
+
+    Object.keys(SN_QUEUES).forEach(labId => {
+        if (document.getElementById(labId + '-tbody')) snRenderQueue(labId);
+    });
+    </script>
+    
+</body>
+</html>
