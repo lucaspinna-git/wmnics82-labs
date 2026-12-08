@@ -1414,6 +1414,7 @@
                     shortDesc: "Printed contracts come out with smudged black toner that rubs off",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Email &bull; HR-LASER-01 (HR Team Printer)</div><p>All pages coming out of the HR laser printer have loose black powder that smears across the page as soon as you touch it.</p></div>`,
                     requiredKbId: "KB-1524",
+                    disabledTools: ["devmgr", "wireless", "remote"],
                     idealDomain: "Hardware",
                     idealPriority: "P3",
                     idealRouting: "Redirect",
@@ -1447,6 +1448,7 @@
                     shortDesc: "Admin Ricoh MFD clicks loudly and shows constant jam error",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Walk-Up &bull; ADM-MFD-04 (Shared Floor MFD)</div><p>A colleague tried to yank a stuck page out of the side door earlier. Now the machine makes a loud clicking/grinding noise and refuses to clear the jam alert.</p></div>`,
                     requiredKbId: "",
+                    disabledTools: ["devmgr", "wireless", "remote"],
                     idealDomain: "Hardware",
                     idealPriority: "P2",
                     idealRouting: "Redirect",
@@ -1513,6 +1515,7 @@
                     shortDesc: "2nd-floor MFD prints packs but will not staple them",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; MFD-FL2-01</div><p>The big copier prints our handouts fine, but it stopped stapling them and shows a flashing amber triangle on the side unit.</p></div>`,
                     requiredKbId: "KB-1527",
+                    disabledTools: ["devmgr", "wireless", "remote"],
                     idealDomain: "Finishing",
                     idealPriority: "P5",
                     idealRouting: "Resolve",
@@ -1546,6 +1549,7 @@
                     shortDesc: "Service Request: Configure Static IP on new 3rd-floor Ricoh IM C3000 MFD",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">SR Form &bull; New Device: RICOH-FL3-NEW</div><p>New Ricoh IM C3000 unboxed and plugged into wall port. Please apply the Static IPv4 details from the Network Team form below:</p><div class="text-[11px] font-mono bg-slate-950 p-2 rounded border border-slate-800 text-slate-200">Assigned Static IPv4: 10.10.20.1 &bull; Subnet Mask: 255.255.255.0 &bull; Default Gateway: 10.10.20.1</div></div>`,
                     requiredKbId: "KB-1533",
+                    disabledTools: ["devmgr", "wireless", "remote"],
                     idealDomain: "Network",
                     idealPriority: "P5",
                     idealRouting: "Redirect",
@@ -2023,7 +2027,7 @@
         const toolTabsHtml = Object.keys(inc.tools).map(k => {
             const isDisabled = disabledTools.includes(k);
             if (isDisabled) {
-                return `<button type="button" disabled title="Not available on mobile devices" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900/50 text-slate-600 border border-slate-800/60 cursor-not-allowed opacity-50">${inc.tools[k].name}</button>`;
+                return `<button type="button" disabled title="Not applicable to this device" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900/50 text-slate-600 border border-slate-800/60 cursor-not-allowed opacity-50">${inc.tools[k].name}</button>`;
             }
             const active = st.activeToolKey === k;
             return `<button type="button" onclick="snSwitchTool('${labId}', '${k}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${active ? 'bg-netcom-lime text-netcom-dark' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">${inc.tools[k].name}</button>`;
