@@ -1140,6 +1140,7 @@
                     shortDesc: "Warehouse tablet case is bulging and screen is lifting at the corner",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Walk-Up &bull; Tablet WH-TAB-03</div><p>The glass screen on our scanner tablet has pushed away from the frame by about 3 mm and the back feels very warm.</p></div>`,
                     requiredKbId: "KB-1502",
+                    disabledTools: ["devmgr", "network", "printer"],
                     idealDomain: "Hardware",
                     idealPriority: "P1",
                     idealRouting: "Resolve",
@@ -1173,6 +1174,7 @@
                     shortDesc: "Sign-in tablet taps wrong buttons near the top of the screen",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Portal &bull; Reception Tablet REC-01</div><p>When visitors tap letters on the check-in screen, the cursor jumps two centimetres to the left. Rebooting did not change it.</p></div>`,
                     requiredKbId: "",
+                    disabledTools: ["devmgr", "network", "printer"],
                     idealDomain: "Hardware",
                     idealPriority: "P4",
                     idealRouting: "Resolve",
@@ -1239,6 +1241,7 @@
                     shortDesc: "Work phone battery drains in 2 hours and mobile data bill jumped",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Phone Call &bull; Work Phone OPS-MOB-12</div><p>My phone is super sluggish, gets warm in my pocket, and used 18 GB of mobile data overnight. I also saw the green camera dot flash twice.</p></div>`,
                     requiredKbId: "KB-1508",
+                    disabledTools: ["devmgr", "network", "printer"],
                     idealDomain: "Security",
                     idealPriority: "P4",
                     idealRouting: "Redirect",
@@ -1272,6 +1275,7 @@
                     shortDesc: "Work tablet loses battery percentage even while plugged in",
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Email &bull; Tablet FIN-TAB-02</div><p>My tablet has been plugged into the wall socket all morning, yet the battery dropped from 40% to 18%.</p></div>`,
                     requiredKbId: "KB-1511",
+                    disabledTools: ["devmgr", "network", "printer"],
                     idealDomain: "Power",
                     idealPriority: "P4",
                     idealRouting: "Resolve",
@@ -1585,14 +1589,27 @@
         'ping 10.10.20.1', 'tracert 8.8.8.8', 'nslookup bbc.co.uk', 'netstat -a', 'cls', 'help'
     ];
 
+    function snShuffleArray(arr) {
+        const copy = (arr || []).slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
     const SN_STATE = {};
     Object.keys(SN_QUEUES).forEach(labId => {
+        const firstInc = SN_QUEUES[labId].incidents[0];
+        const firstDisabled = (firstInc && firstInc.disabledTools) || [];
+        const firstTool = Object.keys(firstInc.tools).find(k => !firstDisabled.includes(k)) || 'devmgr';
         SN_STATE[labId] = {
             selectedIdx: 0,
             activeRecordTab: 'details',
-            activeToolKey: 'devmgr',
+            activeToolKey: firstTool,
             kbSearch: '',
             kbFeedback: '',
+            shuffledKbs: snShuffleArray(SN_QUEUES[labId].kbArticles || []),
             cliTimers: [],
             answers: SN_QUEUES[labId].incidents.map(() => ({
                 domain: '', priority: '', routing: '', target: '', attachedKb: '',
@@ -1879,7 +1896,7 @@
         const listEl = document.getElementById(labId + '-kblist');
         if (!listEl) return;
         const term = (st.kbSearch || '').trim().toLowerCase();
-        const articles = (q.kbArticles || []).filter(a => {
+        const articles = (st.shuffledKbs || q.kbArticles || []).filter(a => {
             if (!term) return true;
             const blob = [a.id, a.title, a.tags, a.summary, a.appliesTo || '', a.cause || '', (a.steps || []).join(' '), a.guidance || ''].join(' ').toLowerCase();
             return blob.includes(term);
@@ -1942,8 +1959,14 @@
     }
 
     function snSelectIncident(labId, idx) {
-        SN_STATE[labId].selectedIdx = idx;
-        SN_STATE[labId].kbFeedback = '';
+        const st = SN_STATE[labId];
+        st.selectedIdx = idx;
+        st.kbFeedback = '';
+        const inc = SN_QUEUES[labId].incidents[idx];
+        const disabled = (inc && inc.disabledTools) || [];
+        if (disabled.includes(st.activeToolKey)) {
+            st.activeToolKey = Object.keys(inc.tools).find(k => !disabled.includes(k)) || 'hardware';
+        }
         snRenderQueue(labId);
     }
 
@@ -1953,7 +1976,11 @@
     }
 
     function snSwitchTool(labId, toolKey) {
-        SN_STATE[labId].activeToolKey = toolKey;
+        const st = SN_STATE[labId];
+        const inc = SN_QUEUES[labId].incidents[st.selectedIdx];
+        const disabled = (inc && inc.disabledTools) || [];
+        if (disabled.includes(toolKey)) return;
+        st.activeToolKey = toolKey;
         snRenderDetail(labId);
     }
 
@@ -1989,7 +2016,15 @@
         const filteredTargets = snGetFilteredTargets(inc, ans.routing);
         const targetOpts = filteredTargets.map(t => `<option value="${t.value}" ${ans.target === t.value ? 'selected' : ''}>${t.text}</option>`).join('');
 
+        const disabledTools = inc.disabledTools || [];
+        if (disabledTools.includes(st.activeToolKey)) {
+            st.activeToolKey = Object.keys(inc.tools).find(k => !disabledTools.includes(k)) || 'hardware';
+        }
         const toolTabsHtml = Object.keys(inc.tools).map(k => {
+            const isDisabled = disabledTools.includes(k);
+            if (isDisabled) {
+                return `<button type="button" disabled title="Not available on mobile devices" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-slate-900/50 text-slate-600 border border-slate-800/60 cursor-not-allowed opacity-50">${inc.tools[k].name}</button>`;
+            }
             const active = st.activeToolKey === k;
             return `<button type="button" onclick="snSwitchTool('${labId}', '${k}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${active ? 'bg-netcom-lime text-netcom-dark' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">${inc.tools[k].name}</button>`;
         }).join('');
@@ -2193,6 +2228,7 @@
         SN_STATE[labId].selectedIdx = 0;
         SN_STATE[labId].kbSearch = '';
         SN_STATE[labId].kbFeedback = '';
+        SN_STATE[labId].shuffledKbs = snShuffleArray(SN_QUEUES[labId].kbArticles || []);
         const box = document.getElementById(labId + '-validation');
         if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
         snRenderQueue(labId);
