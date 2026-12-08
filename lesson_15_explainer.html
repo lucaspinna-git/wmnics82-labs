@@ -536,14 +536,43 @@
                 </div>
 
                 <!-- Collapsible P1-P5 Priority Guide -->
-                <div id="sn-lab-15-3-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs">
-                    <div class="font-bold text-sky-300 mb-2">ITSM Priority Matrix (Impact &times; Urgency)</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">P1 &mdash; Building / Org Down</strong>Whole building/organisation down or urgent safety/fire risk.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">P2 &mdash; Dept / Server / Multi-User</strong>Department, floor, shared server, or multiple users impacted.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">P3 &mdash; Team / Workshop Blocker</strong>Small team, pod, or shared team device blocked.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-200 block">P4 &mdash; Single User</strong>One individual user or single workstation affected.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-400 block">P5 &mdash; Low / Non-Urgent</strong>Minor request, workaround available, or routine advice.</div>
+                <div id="sn-lab-15-3-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-bold text-sky-300">ITIL Priority Triage Scale (P1 to P5)</div>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30 text-[10px] font-mono">Based on Business Impact</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">Never assign priority by caller tone or personal feelings. Measure <strong class="text-white">Business Impact</strong> &mdash; how many people, departments, or critical services are affected (plus urgent safety risks):</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-[11px]">
+                        <div class="p-2.5 rounded-lg bg-rose-500/[0.08] border border-rose-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[10px]">P1 &ndash; CRITICAL</span>
+                            <div class="font-bold text-white">Whole Org Down / Safety</div>
+                            <p class="text-slate-300 leading-snug">Total loss of core business services or urgent fire/safety hazard.</p>
+                            <div class="text-[10px] text-slate-400">e.g. Core router down; payroll server crash; swollen battery</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-amber-500/[0.08] border border-amber-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">P2 &ndash; HIGH</span>
+                            <div class="font-bold text-white">Entire Dept / Floor / Server</div>
+                            <p class="text-slate-300 leading-snug">Severe disruption across a whole department, floor, or shared server.</p>
+                            <div class="text-[10px] text-slate-400">e.g. Whole floor MFD down; Marketing pod offline; app server down</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-sky-500/[0.08] border border-sky-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold text-[10px]">P3 &ndash; MEDIUM</span>
+                            <div class="font-bold text-white">Team / Shared Resource</div>
+                            <p class="text-slate-300 leading-snug">Moderate issue affecting a small team, pod, or shared team resource.</p>
+                            <div class="text-[10px] text-slate-400">e.g. 4-person HR team printer down; Support Pod VoIP choppy</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-netcom-lime/[0.06] border border-netcom-lime/30 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono font-bold text-[10px]">P4 &ndash; LOW</span>
+                            <div class="font-bold text-white">Single User Workstation</div>
+                            <p class="text-slate-300 leading-snug">Disruption isolated to one individual user, desk, or personal device.</p>
+                            <div class="text-[10px] text-slate-400">e.g. One PC print spooler stuck; one tablet touch drift</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-purple-500/[0.08] border border-purple-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono font-bold text-[10px]">P5 &ndash; REQUEST</span>
+                            <div class="font-bold text-white">Service Request / Non-Urgent</div>
+                            <p class="text-slate-300 leading-snug">Standard setup request or minor fault where normal work continues.</p>
+                            <div class="text-[10px] text-slate-400">e.g. New printer IP setup SR; stapler jam while printing works</div>
+                        </div>
                     </div>
                 </div>
 
@@ -860,14 +889,43 @@
                 </div>
 
                 <!-- Collapsible P1-P5 Priority Guide -->
-                <div id="sn-lab-15-6-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs">
-                    <div class="font-bold text-sky-300 mb-2">ITSM Priority Matrix (Impact &times; Urgency)</div>
-                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">P1 &mdash; Building / Org Down</strong>Whole building/organisation down or urgent safety/fire risk.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">P2 &mdash; Dept / Server / Multi-User</strong>Department, floor, shared server, or multiple users impacted.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">P3 &mdash; Team / Workshop Blocker</strong>Small team, pod, or shared team device blocked.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-200 block">P4 &mdash; Single User</strong>One individual user or single workstation affected.</div>
-                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-slate-400 block">P5 &mdash; Low / Non-Urgent</strong>Minor request, workaround available, or routine advice.</div>
+                <div id="sn-lab-15-6-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-bold text-sky-300">ITIL Priority Triage Scale (P1 to P5)</div>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30 text-[10px] font-mono">Based on Business Impact</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">Never assign priority by caller tone or personal feelings. Measure <strong class="text-white">Business Impact</strong> &mdash; how many people, departments, or critical services are affected (plus urgent safety risks):</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-[11px]">
+                        <div class="p-2.5 rounded-lg bg-rose-500/[0.08] border border-rose-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[10px]">P1 &ndash; CRITICAL</span>
+                            <div class="font-bold text-white">Whole Org Down / Safety</div>
+                            <p class="text-slate-300 leading-snug">Total loss of core business services or urgent fire/safety hazard.</p>
+                            <div class="text-[10px] text-slate-400">e.g. Core router down; payroll server crash; swollen battery</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-amber-500/[0.08] border border-amber-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">P2 &ndash; HIGH</span>
+                            <div class="font-bold text-white">Entire Dept / Floor / Server</div>
+                            <p class="text-slate-300 leading-snug">Severe disruption across a whole department, floor, or shared server.</p>
+                            <div class="text-[10px] text-slate-400">e.g. Whole floor MFD down; Marketing pod offline; app server down</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-sky-500/[0.08] border border-sky-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold text-[10px]">P3 &ndash; MEDIUM</span>
+                            <div class="font-bold text-white">Team / Shared Resource</div>
+                            <p class="text-slate-300 leading-snug">Moderate issue affecting a small team, pod, or shared team resource.</p>
+                            <div class="text-[10px] text-slate-400">e.g. 4-person HR team printer down; Support Pod VoIP choppy</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-netcom-lime/[0.06] border border-netcom-lime/30 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono font-bold text-[10px]">P4 &ndash; LOW</span>
+                            <div class="font-bold text-white">Single User Workstation</div>
+                            <p class="text-slate-300 leading-snug">Disruption isolated to one individual user, desk, or personal device.</p>
+                            <div class="text-[10px] text-slate-400">e.g. One PC print spooler stuck; one tablet touch drift</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-purple-500/[0.08] border border-purple-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono font-bold text-[10px]">P5 &ndash; REQUEST</span>
+                            <div class="font-bold text-white">Service Request / Non-Urgent</div>
+                            <p class="text-slate-300 leading-snug">Standard setup request or minor fault where normal work continues.</p>
+                            <div class="text-[10px] text-slate-400">e.g. New printer IP setup SR; stapler jam while printing works</div>
+                        </div>
                     </div>
                 </div>
 
@@ -1980,11 +2038,11 @@
         const kbUnlocked = snIsKbUnlocked(inc, ans);
         const domainOpts = q.domains.map(d => `<option value="${d}" ${ans.domain === d ? 'selected' : ''}>${d}</option>`).join('');
         const prioOpts = [
-            ['P1', 'P1 - Building / Organisation Down'],
-            ['P2', 'P2 - Department / Server / Multi-User'],
-            ['P3', 'P3 - Team / Workshop Blocker'],
-            ['P4', 'P4 - Single User'],
-            ['P5', 'P5 - Low / Non-Urgent']
+            ['P1', 'P1 - Critical: Whole Org / Safety'],
+            ['P2', 'P2 - High: Dept / Server / Multi-User'],
+            ['P3', 'P3 - Medium: Team / Shared Resource'],
+            ['P4', 'P4 - Low: Single User Workstation'],
+            ['P5', 'P5 - Request: Setup / Non-Urgent']
         ].map(([val, lbl]) => `<option value="${val}" ${ans.priority === val ? 'selected' : ''}>${lbl}</option>`).join('');
         const filteredTargets = snGetFilteredTargets(inc, ans.routing);
         const targetOpts = filteredTargets.map(t => `<option value="${t.value}" ${ans.target === t.value ? 'selected' : ''}>${t.text}</option>`).join('');
