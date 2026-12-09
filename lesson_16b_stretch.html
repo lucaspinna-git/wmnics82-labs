@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 16b: Stretch Challenge — 20-Ticket ServiceNow Queue | Netcom Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        netcom: {
+                            dark: '#12072b',
+                            surface: '#1c0d3f',
+                            card: '#23134a',
+                            lime: '#73f54a',
+                            teal: '#00a8b3',
+                            lavender: '#c6c2cf',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #12072b; color: #f8fafc; }
+        .nav-lo-link.active {
+            background: rgba(115, 245, 74, 0.14);
+            color: #73f54a;
+            border-left-color: #73f54a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f0721; }
+        ::-webkit-scrollbar-thumb { background: #3b286b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #73f54a; }
+        @keyframes snLineFade {
+            from { opacity: 0; transform: translateY(2px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sn-line {
+            opacity: 0;
+            animation: snLineFade 0.22s ease forwards;
+        }
+        @keyframes snBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .sn-cursor {
+            display: inline-block;
+            width: 7px;
+            height: 12px;
+            background: #ffffff;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: snBlink 1s steps(1, end) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row font-sans selection:bg-netcom-lime selection:text-netcom-dark">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-50 bg-[#0c061a]/95 backdrop-blur border-b border-netcom-lime/20 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-netcom-lime shadow-[0_0_8px_#73f54a]"></span>
+            <span class="font-extrabold text-sm tracking-wide text-white">NETCOM</span>
+            <span class="text-[11px] text-netcom-lime bg-netcom-lime/10 px-2 py-0.5 rounded border border-netcom-lime/30 font-bold">WMNICS82</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 w-72 bg-[#0f0721] p-5 border-r border-white/10 overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs">N</div>
+                    <span class="font-black text-white text-sm">Lesson 16b Menu</span>
+                </div>
+                <button id="closeMobileDrawer" class="text-slate-400 hover:text-white p-1" aria-label="Close Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-1.5 text-xs">
+                <a href="#sn-lab-16-stretch" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">16b 20-Ticket Stretch Queue</a>
+                <a href="index.html" class="block p-2 rounded bg-white/5 text-netcom-lavender hover:text-white mt-4">&larr; Back to Lab Hub</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-[260px] min-w-[260px] bg-[#0f0721] border-r border-white/10 sticky top-0 h-screen overflow-y-auto shrink-0 z-40 transition-all duration-300">
+        <div class="p-4 border-b border-white/10 bg-gradient-to-b from-netcom-surface/50 to-transparent">
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs shadow-[0_0_8px_rgba(115,245,74,0.3)]">
+                    N
+                </div>
+                <div>
+                    <div class="text-xs font-black tracking-wide text-white leading-none">Netcom <span class="text-netcom-lime">Training</span></div>
+                    <div class="text-[10px] text-netcom-lime font-bold tracking-wider uppercase mt-0.5">WMNICS82 &bull; Unit 2 &bull; Stretch Lab</div>
+                </div>
+            </div>
+            <div class="text-[11px] text-netcom-lavender font-medium mt-2">Lesson 16b &bull; Interactive Explainer</div>
+        </div>
+
+        <nav class="flex-1 px-2 py-3 space-y-1" id="navLinks">
+            <div class="px-2 pb-2 text-[10px] font-extrabold tracking-wider text-netcom-lavender/50 uppercase">Outcomes &amp; Subtopics</div>
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#sn-lab-16-stretch" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">16b</span>
+                        <span class="truncate font-bold">20-Ticket Stretch Queue</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    
+                </div>
+            </div>
+        </nav>
+
+        <div class="p-3 border-t border-white/10 bg-black/20">
+            <a href="index.html" class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-netcom-lavender hover:text-white transition">
+                &larr; Back to Lab Hub
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-netcom-surface via-netcom-card to-[#0f0721] border border-netcom-lime/30 p-6 sm:p-8 shadow-2xl">
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-netcom-lime/15 border border-netcom-lime/40 text-netcom-lime text-xs font-extrabold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-netcom-lime"></span>
+                    CompTIA A+ Core 1 &bull; Early Finishers &bull; Lesson 16b
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+                    Lesson 16b: <span class="text-netcom-lime">Stretch Challenge: 20-Ticket ServiceNow Triage</span>
+                </h1>
+                <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Independent multi-domain capstone queue covering Hardware, Software, Storage & RAID, Networking, Print/MFD, Laptops & Mobile, Virtualisation & Cloud, and Security.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">20 Shuffled Tickets</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">Incident / SR / Security</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">5 User Screenshots</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">100-Article KB Library</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16.5 STRETCH CHALLENGE: 20-TICKET MULTI-DOMAIN SERVICENOW QUEUE -->
+        <section id="sn-lab-16-stretch" class="scroll-mt-12 bg-netcom-card border border-netcom-lime/30 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">16.5 STRETCH LAB</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Early Finishers &bull; Core 1 Multi-Domain Queue</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Stretch Challenge: 20-Ticket Multi-Domain Queue</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Identify the hidden <strong class="text-white">Ticket Type</strong> (Incident, Service Request, or Security Incident), choose the right <strong class="text-white">Domain</strong> and <strong class="text-white">Priority</strong>, inspect attached user screenshots and device diagnostics, and consult the <strong class="text-white">100-article Knowledge Library</strong> &mdash; it is a single searchable resource that may or may not hold clues for a ticket, and you do <strong class="text-netcom-lime">not</strong> need to attach articles to tickets.</p>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">20 Tickets &bull; 12 Resolve &bull; 8 Redirect &bull; 100 KBs</span>
+            </div>
+
+            <div id="sn-lab-16-stretch-console" class="rounded-2xl border-2 border-slate-700 bg-[#0b1120] shadow-2xl overflow-hidden font-sans">
+                <!-- ServiceNow Banner -->
+                <div class="bg-[#1b2430] border-b border-slate-700 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-black tracking-wider text-white uppercase">ServiceNow</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-black text-[10px] uppercase tracking-wide">Stretch Triage</span>
+                        <span class="text-[11px] font-mono text-slate-300">CORE 1 CAPSTONE</span>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-2">
+                        <span id="sn-lab-16-stretch-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 20 Triaged</span>
+                        <button type="button" onclick="sn16ToggleGuide('dguide')" class="px-2.5 py-1 rounded bg-purple-500/20 text-purple-200 border border-purple-400/30 hover:bg-purple-500/30 text-xs font-bold transition">Domain &amp; Type Guide</button>
+                        <button type="button" onclick="sn16ToggleGuide('pguide')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 text-xs font-bold transition">P1&ndash;P5 Guide</button>
+                        <button type="button" onclick="sn16ResetQueue()" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
+                        <button type="button" onclick="sn16ValidateQueue()" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:brightness-110 transition">Validate &amp; Score</button>
+                    </div>
+                </div>
+
+                <!-- Collapsible Domain & Ticket Type Guide -->
+                <div id="sn-lab-16-stretch-dguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-bold text-purple-300">Ticket Type &amp; Technical Domain Guide</div>
+                        <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-200 border border-purple-400/30 text-[10px] font-mono">Read Symptoms Before Classifying</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px]">
+                        <div class="p-2.5 rounded-lg bg-sky-500/[0.08] border border-sky-400/30 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold text-[10px]">INCIDENT</span>
+                            <div class="font-bold text-white">Unexpected Fault or Outage</div>
+                            <p class="text-slate-300 leading-snug">Something that normally works has broken, slowed down, or stopped working (e.g. failed POST, stuck print job, dropped Wi-Fi).</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-netcom-lime/[0.07] border border-netcom-lime/30 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono font-bold text-[10px]">SERVICE REQUEST</span>
+                            <div class="font-bold text-white">Planned Setup or Access Request</div>
+                            <p class="text-slate-300 leading-snug">A user or manager asks for new equipment, a new account, guest Wi-Fi, or configuration via an approved Service Request form.</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-rose-500/[0.08] border border-rose-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[10px]">SECURITY INCIDENT</span>
+                            <div class="font-bold text-white">Threat, Malware or Policy Breach</div>
+                            <p class="text-slate-300 leading-snug">Phishing clicks, rogue wireless devices, adware/malware infections, or unauthorised network connections.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-netcom-lime block">Hardware</strong>RAM, CPU, cooling, motherboard, POST, AV/display</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-cyan-300 block">Software</strong>OS errors, drivers, apps, browsers, software updates</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">Storage &amp; RAID</strong>HDD, NVMe SSD, SMART health, RAID arrays</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">Networking</strong>DHCP/APIPA, DNS, IP conflicts, cabling, Wi-Fi</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-purple-300 block">Print / MFD</strong>Ricoh MFDs, drivers/PDL, static IP setup</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-emerald-300 block">Laptop &amp; Mobile</strong>Batteries, digitisers, iOS/Android, MDM/email</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-indigo-300 block">Virtual &amp; Cloud</strong>VMs, hypervisors, snapshots, vSwitches</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">Security</strong>Phishing, rogue APs, adware, suspicious ports</div>
+                    </div>
+                </div>
+
+                <!-- Collapsible P1-P5 Priority Guide -->
+                <div id="sn-lab-16-stretch-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-bold text-sky-300">Priority Triage Scale (P1 to P5)</div>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30 text-[10px] font-mono">Based on Business Impact</span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 leading-relaxed">Never assign priority by caller tone or personal feelings. Measure <strong class="text-white">Business Impact</strong> &mdash; how many people, departments, or critical services are affected (plus urgent safety or active security risks):</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-[11px]">
+                        <div class="p-2.5 rounded-lg bg-rose-500/[0.08] border border-rose-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[10px]">P1 &ndash; CRITICAL</span>
+                            <div class="font-bold text-white">Whole Org / Active Safety</div>
+                            <p class="text-slate-300 leading-snug">Total loss of core business services, active C2 breach, or urgent fire/safety hazard.</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-amber-500/[0.08] border border-amber-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">P2 &ndash; HIGH</span>
+                            <div class="font-bold text-white">Entire Dept / Floor / Server</div>
+                            <p class="text-slate-300 leading-snug">Severe disruption across a whole department, floor, rogue AP, or shared server.</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-sky-500/[0.08] border border-sky-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold text-[10px]">P3 &ndash; MEDIUM</span>
+                            <div class="font-bold text-white">Team / Shared Resource</div>
+                            <p class="text-slate-300 leading-snug">Moderate issue affecting a small team or shared meeting room / team printer.</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-netcom-lime/[0.06] border border-netcom-lime/30 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono font-bold text-[10px]">P4 &ndash; LOW</span>
+                            <div class="font-bold text-white">Single User Workstation</div>
+                            <p class="text-slate-300 leading-snug">Disruption isolated to one individual user, desk, or personal device.</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-purple-500/[0.08] border border-purple-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono font-bold text-[10px]">P5 &ndash; REQUEST</span>
+                            <div class="font-bold text-white">Service Request / Planned</div>
+                            <p class="text-slate-300 leading-snug">Standard planned setup, onboarding, hardware upgrade, or guest access request.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queue Table (scrollable cleanly for 20 tickets) -->
+                <div class="overflow-x-auto max-h-[340px] overflow-y-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-[#111827] text-slate-400 font-mono uppercase text-[10px] border-b border-slate-700 sticky top-0 z-10">
+                            <tr>
+                                <th class="px-3 py-2.5">Number</th>
+                                <th class="px-3 py-2.5">Short Description</th>
+                                <th class="px-3 py-2.5">Caller &amp; Channel</th>
+                                <th class="px-3 py-2.5">Type</th>
+                                <th class="px-3 py-2.5">Domain</th>
+                                <th class="px-3 py-2.5">Priority</th>
+                                <th class="px-3 py-2.5">Routing</th>
+                                <th class="px-3 py-2.5">State</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sn-lab-16-stretch-tbody" class="divide-y divide-slate-800 text-slate-200 font-normal"></tbody>
+                    </table>
+                </div>
+
+                <!-- Validation Result Box -->
+                <div id="sn-lab-16-stretch-validation" class="hidden p-4 border-t border-slate-700 text-xs leading-relaxed"></div>
+
+                <!-- Active Record Container -->
+                <div id="sn-lab-16-stretch-detail" class="p-5 bg-[#0b1120] border-t border-slate-700 space-y-5"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imgLightbox" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeLightbox()">
+        <div class="relative max-w-5xl w-full bg-[#0f0721] border border-netcom-lime/40 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-3">
+            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
+                <div>
+                    <h3 id="lightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
+                    <p id="lightboxCaption" class="text-xs text-slate-300 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/30 text-white text-xs font-bold transition shrink-0">Close (ESC)</button>
+            </div>
+            <div class="flex items-center justify-center bg-slate-950/90 rounded-xl p-2 max-h-[75vh] overflow-auto">
+                <img id="lightboxImg" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+        if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+            if (closeMobileDrawer) closeMobileDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            mobileDrawer.addEventListener('click', (e) => { if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden'); });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            });
+        }
+
+        function openLightbox(src, title, caption) {
+            const modal = document.getElementById('imgLightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = title || '';
+            document.getElementById('lightboxCaption').textContent = caption || '';
+            modal.classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('imgLightbox').classList.add('hidden');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        const navLinks = document.querySelectorAll('.nav-lo-link');
+        const subLinks = document.querySelectorAll('.nav-sub-link');
+        const sections = document.querySelectorAll('main section[id]');
+        const subSections = document.querySelectorAll('main [id^="lo16b-"]');
+        if (typeof IntersectionObserver !== 'undefined') {
+            if (sections.length) {
+                const secObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -65% 0px' });
+                sections.forEach(sec => secObserver.observe(sec));
+            }
+            if (subSections.length) {
+                const subObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            subLinks.forEach(link => {
+                                const isMatch = link.getAttribute('href') === '#' + id;
+                                link.classList.toggle('text-netcom-lime', isMatch);
+                                link.classList.toggle('bg-white/5', isMatch);
+                                link.classList.toggle('font-semibold', isMatch);
+                                link.classList.toggle('text-slate-400', !isMatch);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-15% 0px -70% 0px' });
+                subSections.forEach(sub => subObserver.observe(sub));
+            }
+        }
+    </script>
+
+<script>
+(function () {
+    const LAB_ID = 'sn-lab-16-stretch';
+    const Q = {"domains": ["Hardware", "Software", "Storage & RAID", "Networking", "Print / MFD", "Laptop & Mobile", "Virtual & Cloud", "Security"], "types": ["Incident", "Service Request", "Security Incident"], "categories": ["Hardware & BIOS", "Software & Apps", "Storage & RAID", "Networking & IP", "Printers & MFDs", "Laptops & Mobile", "Virtualisation & Cloud", "Security & Access", "Service Requests & SOPs"], "kbArticles": [{"id": "KB-1651", "category": "Security & Access", "title": "Rogue Wireless Access Point Response (SEC-WLAN-03)", "tags": "rogue ap wifi open ssid switch port Gi1/0/14", "appliesTo": "Wireless IDS flags an unauthorised open SSID or consumer router plugged into a wall port.", "cause": "Staff bringing in personal routers creates an unencrypted backdoor onto the corporate LAN.", "steps": ["Never connect a corporate device to the rogue SSID.", "Note the switch name, wall port ID, and physical room location.", "Escalate immediately to Network / Security Team to shut the switch port and remove the hardware."], "guidance": "P2 Redirect -> Network / Security Team."}, {"id": "KB-1659", "category": "Hardware & BIOS", "title": "CMOS Thermal Warning Thresholds", "tags": "bios thermal alert", "appliesTo": "Checking safe operating temperatures in UEFI.", "cause": "Modern desktop CPUs throttle near 95-100 C and trip power off above 105 C.", "steps": ["Never disable thermal protection in BIOS."], "guidance": "Safety Rule."}, {"id": "KB-1693", "category": "Software & Apps", "title": "Windows + P Duplicate vs. Extend Display Shortcut", "tags": "win p duplicate extend projector", "appliesTo": "Laptop connects to projector but only shows empty desktop wallpaper.", "cause": "Display mode set to 'Extend' instead of 'Duplicate'.", "steps": ["Press Win + P and select Duplicate."], "guidance": "1st-Line Resolve."}, {"id": "KB-1654", "category": "Networking & IP", "title": "AP Power Over Ethernet (PoE) Injector Check", "tags": "poe access point no power", "appliesTo": "Ceiling access point has no status LEDs.", "cause": "PoE switch port disabled or faulty PoE injector.", "steps": ["Check switch port PoE budget and status LEDs."], "guidance": "Escalate to Network Team if PoE dead."}, {"id": "KB-1615", "category": "Networking & IP", "title": "Half-Duplex vs. Full-Duplex Speed Mismatch", "tags": "duplex speed slow link", "appliesTo": "Workstation Ethernet capped at 10 Mbps Half-Duplex.", "cause": "Damaged Cat5e/Cat6 pair or forced NIC speed setting.", "steps": ["Set Link Speed & Duplex to Auto-Negotiate and test with a known-good Cat6 cable."], "guidance": "1st-Line Resolve: Check cable & Auto-Negotiate."}, {"id": "KB-1688", "category": "Networking & IP", "title": "MAC Address Filtering Limitations", "tags": "mac filtering bypass", "appliesTo": "Why MAC filtering alone is weak Wi-Fi security.", "cause": "MAC addresses are broadcast in plaintext and easily spoofed.", "steps": ["Use WPA2/WPA3 encryption + VLAN isolation."], "guidance": "Security Note."}, {"id": "KB-1622", "category": "Storage & RAID", "title": "RAID 0 vs. RAID 1 vs. RAID 10 Quick Reference", "tags": "raid 0 1 10 striping mirroring redundancy", "appliesTo": "Comparing RAID levels for performance vs. fault tolerance.", "cause": "RAID 0 stripes for speed with zero redundancy; RAID 1 mirrors; RAID 10 combines both.", "steps": ["Never use RAID 0 on critical business file servers."], "guidance": "Reference Guide."}, {"id": "KB-1691", "category": "Software & Apps", "title": "Payroll ERP Crash After Update (APP-UPD-502)", "tags": "payroll erp crash dll update 0x80070005 APP-UPD-502", "appliesTo": "Multiple team workstations crashing on launch after an overnight application patch with APP-UPD-502.", "cause": "Vendor patch deployed an unsigned or mismatched erp_core.dll dependency.", "steps": ["Confirm the exact faulting module and error code (APP-UPD-502) in Application Event Logs.", "Do NOT download unverified DLL files from third-party websites.", "Escalate to Tier 2 Application Support / Vendor to push the signed rollback package."], "guidance": "P3 Redirect -> Tier 2 Application Support / Vendor."}, {"id": "KB-1617", "category": "Security & Access", "title": "Multi-Factor Authentication (MFA) Push Fatigue Warning", "tags": "mfa prompt fatigue authenticator", "appliesTo": "User receives repeated unexpected MFA approve prompts at night.", "cause": "Attacker has user's password and is spamming MFA prompts hoping for an accidental tap.", "steps": ["Deny all unexpected prompts, reset the user's password immediately, and notify Security."], "guidance": "1st-Line Resolve + Security Log."}, {"id": "KB-1639", "category": "Networking & IP", "title": "Subnet Mask Typo Isolating Single Host", "tags": "subnet mask 255.255.0.0", "appliesTo": "Manually configured PC cannot communicate with local peers.", "cause": "Wrong subnet mask places host in wrong network boundary.", "steps": ["Correct Subnet Mask to 255.255.255.0 for /24 office LAN."], "guidance": "1st-Line Resolve: Fix Subnet Mask."}, {"id": "KB-1641", "category": "Printers & MFDs", "title": "Garbled '%!PS-Adobe' Print Output (PDL Driver Mismatch)", "tags": "garbled symbols postscript pcl6 pdl driver mismatch", "appliesTo": "Printer spits out dozens of pages of random characters or %!PS-Adobe headers.", "cause": "Workstation/print server is using a PostScript driver for a PCL6-only printer (or vice versa).", "steps": ["Cancel all active jobs in the print queue.", "Remove the mismatched PostScript driver and install the vendor's PCL6 Universal driver.", "Send a single-page test print to verify clean output."], "guidance": "1st-Line Resolve (P3): Reinstall matching PCL6 driver."}, {"id": "KB-1603", "category": "Hardware & BIOS", "title": "Continuous Power Cycling (CMOS Battery Depleted)", "tags": "cmos cr2032 date time reset bios", "appliesTo": "PC loses BIOS clock/boot order every time AC mains power is removed.", "cause": "Dead CR2032 motherboard coin-cell battery.", "steps": ["Power down, swap the CR2032 3V lithium cell, and reset BIOS date/time."], "guidance": "1st-Line Resolve: Replace CR2032 battery."}, {"id": "KB-1687", "category": "Networking & IP", "title": "Captive Portal Redirect Not Appearing", "tags": "captive portal login wifi", "appliesTo": "Guest connects to Netcom-Guest but browser does not open voucher page.", "cause": "HTTPS sites block captive portal interception.", "steps": ["Browse to http://neverssl.com or gateway IP to trigger the portal."], "guidance": "1st-Line Resolve."}, {"id": "KB-1662", "category": "Storage & RAID", "title": "HDD Clicking ('Click of Death') Emergency Steps", "tags": "clicking hdd head crash", "appliesTo": "Mechanical hard drive makes repetitive loud clicking noises.", "cause": "Failing actuator arm or read/write head.", "steps": ["Power off immediately if data recovery is needed; do not repeatedly reboot."], "guidance": "Escalate for Data Recovery / Replacement."}, {"id": "KB-1602", "category": "Hardware & BIOS", "title": "AMI / UEFI 1 Short Beep Normal Boot Indicator", "tags": "post beep normal boot bios", "appliesTo": "Single short beep during startup followed by normal OS login.", "cause": "Standard Power-On Self-Test pass signal.", "steps": ["No hardware action required unless OS fails to load after POST."], "guidance": "Informational: No fault."}, {"id": "KB-1628", "category": "Laptops & Mobile", "title": "iOS / Android Cellular Data Roaming Caps", "tags": "roaming cellular data sync limit", "appliesTo": "Travelling user hits mobile data cap due to cloud photo sync.", "cause": "Automatic cellular backup of large videos while roaming.", "steps": ["Restrict cloud photo sync to Wi-Fi Only in device settings."], "guidance": "1st-Line Resolve: Restrict sync to Wi-Fi."}, {"id": "KB-1679", "category": "Security & Access", "title": "Least Privilege: Why Users Run as Standard Accounts", "tags": "least privilege standard admin uac", "appliesTo": "Why standard users cannot install software without UAC prompt.", "cause": "Prevents accidental malware/adware from gaining system-wide persistence.", "steps": ["Never grant permanent local admin rights for convenience."], "guidance": "Security Policy."}, {"id": "KB-1644", "category": "Printers & MFDs", "title": "Toner Spill Cleanup & HEPA Vacuum Safety", "tags": "toner spill vacuum hepa", "appliesTo": "Toner cartridge leaked inside printer cavity.", "cause": "Standard vacuums blow fine toner dust into the air and can create static sparks.", "steps": ["Use only an ESD-safe HEPA toner vacuum or damp cloth; never a regular vacuum."], "guidance": "Safety SOP."}, {"id": "KB-1664", "category": "Storage & RAID", "title": "SSD Nearly Full Causing Severe Slowdown", "tags": "ssd full 99% slow", "appliesTo": "NVMe SSD drops to crawl when less than 5% free space remains.", "cause": "SSD controller lacks free blocks for wear-levelling and write caching.", "steps": ["Clear temp files/Downloads to keep at least 15% free space."], "guidance": "1st-Line Resolve: Free disk space."}, {"id": "KB-1658", "category": "Hardware & BIOS", "title": "Liquid AIO Cooler Pump Failure Signs", "tags": "aio pump liquid cpu hot", "appliesTo": "AIO water-cooled workstation hits 100 C even with radiator fans spinning.", "cause": "Dead liquid pump or air bubble trapped in pump block.", "steps": ["Listen/feel for pump vibration and check PUMP_FAN header RPM."], "guidance": "Escalate for cooler replacement."}, {"id": "KB-1621", "category": "Storage & RAID", "title": "RAID 5 Degraded Array Hot-Swap & Rebuild Procedure", "tags": "raid 5 degraded failed drive amber hot swap rebuild", "appliesTo": "Server RAID 5 shows 1 failed drive (amber LED) while remaining drives are online.", "cause": "Single disk failure in RAID 5; data remains online via parity, but a second failure will destroy the volume.", "steps": ["Confirm the exact failed drive bay ID (amber LED) in the RAID controller.", "Hot-swap the failed drive with a matching capacity/speed SAS/SATA spare.", "Verify the controller automatically begins the RAID 5 rebuild (never reformat!)."], "guidance": "1st-Line / On-Site Resolve (P2): Hot-swap & rebuild."}, {"id": "KB-1607", "category": "Printers & MFDs", "title": "Ricoh MFD Tray 1 Paper Size Mismatch Error", "tags": "ricoh tray paper size a4 letter", "appliesTo": "Printer beeps and pauses asking for Letter paper when A4 is loaded.", "cause": "Tray guide sensor or driver paper size does not match physical paper.", "steps": ["Adjust blue tray guides snugly to A4 and match Tray Paper Settings on the touchscreen."], "guidance": "1st-Line Resolve: Align tray paper size."}, {"id": "KB-1683", "category": "Virtualisation & Cloud", "title": "Guest Additions / VMware Tools Missing", "tags": "vm tools mouse lag resolution", "appliesTo": "VM screen stuck at 800x600 and mouse feels sluggish.", "cause": "Hypervisor guest integration tools not installed inside guest OS.", "steps": ["Install VMware Tools / VirtualBox Guest Additions."], "guidance": "1st-Line Resolve."}, {"id": "KB-1616", "category": "Security & Access", "title": "Phishing Click & Suspected C2 Outbound Connection (SEC-01)", "tags": "phishing credential netstat 4444 powershell isolate soc", "appliesTo": "User clicked a suspicious link, entered credentials, or netstat shows unknown external ports (e.g. 4444).", "cause": "Active malware or credential compromise attempting command-and-control (C2) communication.", "steps": ["Do NOT simply clear browser cache or reboot the machine.", "Immediately disconnect the laptop from Wi-Fi and unplug Ethernet to stop lateral spread.", "Escalate immediately to Security / SOC Team to revoke M365 tokens and forensically image."], "guidance": "P1 Redirect -> Security / SOC Team."}, {"id": "KB-1656", "category": "Hardware & BIOS", "title": "CPU Overheating & Thermal Protection Shutdowns", "tags": "cpu overheat 98c fan 0 rpm thermal paste", "appliesTo": "PC powers off under load with CPU temps above 90 C or 0 RPM fan alert.", "cause": "Seized CPU fan, unplugged CPU_FAN header, or dried thermal paste.", "steps": ["Inspect CPU fan blades and confirm 4-pin lead is seated on CPU_FAN.", "Replace failed fan or clean dust/reapply thermal paste; verify idle temp drops below 50 C."], "guidance": "1st-Line Resolve: Fix CPU fan/cooling."}, {"id": "KB-1625", "category": "Storage & RAID", "title": "M.2 NVMe vs. M.2 SATA Keying Compatibility", "tags": "m.2 nvme sata b-key m-key", "appliesTo": "Newly installed M.2 SSD is not detected in motherboard M.2 slot.", "cause": "Slot supports PCIe NVMe only while drive is M.2 SATA (or vice versa).", "steps": ["Verify M.2 slot specification in the motherboard manual."], "guidance": "Hardware Compatibility Check."}, {"id": "KB-1690", "category": "Service Requests & SOPs", "title": "Visitor Device Acceptable Use Agreement", "tags": "visitor aup guest", "appliesTo": "Standard terms displayed on Guest Wi-Fi splash screen.", "cause": "Visitors agree to lawful internet use before receiving bandwidth.", "steps": ["Automatic on VLAN 99 portal."], "guidance": "SOP Reference."}, {"id": "KB-1661", "category": "Storage & RAID", "title": "SMART Drive Failure & Bad Sector Escalation (STO-02)", "tags": "smart failing reallocated sectors event 7 nvme ssd backup", "appliesTo": "Drive reports SMART status FAILING, high Reallocated Sector Count, or Disk Event ID 7.", "cause": "Physical flash/platter degradation; drive can fail completely at any moment.", "steps": ["Do NOT run defragmenter or heavy disk stress tests on a failing drive!", "Immediately back up critical user files to network storage/OneDrive.", "Escalate to Tier 2 Hardware Team for warranty SSD/HDD replacement."], "guidance": "P4 Redirect -> Tier 2 Hardware Team."}, {"id": "KB-1685", "category": "Virtualisation & Cloud", "title": "Thick vs. Thin Provisioned Virtual Disks", "tags": "thin thick provisioning storage", "appliesTo": "Understanding why thin disks can suddenly fill a datastore.", "cause": "Thin disks grow on demand and can overcommit physical storage if unmonitored.", "steps": ["Monitor datastore free space alerts closely."], "guidance": "Reference Guide."}, {"id": "KB-1627", "category": "Laptops & Mobile", "title": "Manual IMAP / SMTP Setup for Legacy ISP Mail", "tags": "imap 993 smtp 587 manual email", "appliesTo": "Non-corporate ISP email fails automatic discovery.", "cause": "Third-party mail server lacks Autodiscover DNS records.", "steps": ["Enter IMAP port 993 (SSL/TLS) and SMTP port 587 (STARTTLS) manually."], "guidance": "1st-Line Resolve: Manual mail ports."}, {"id": "KB-1638", "category": "Networking & IP", "title": "Default Gateway Misconfiguration Check", "tags": "default gateway local lan no internet", "appliesTo": "PC reaches local file server but cannot reach internet or ping 8.8.8.8.", "cause": "Missing or wrong Default Gateway IP.", "steps": ["Verify Default Gateway matches subnet router (10.10.20.1)."], "guidance": "1st-Line Resolve: Fix Default Gateway."}, {"id": "KB-1665", "category": "Storage & RAID", "title": "USB External Drive Safe Eject Policy", "tags": "eject unsafe removal corruption", "appliesTo": "Files corrupted after pulling USB drive out mid-save.", "cause": "Write-caching delayed flushing data to flash.", "steps": ["Always use Safely Remove Hardware before unplugging."], "guidance": "User Guidance."}, {"id": "KB-1620", "category": "Security & Access", "title": "Tailgating & Physical Badge Access Policy", "tags": "badge tailgating physical security", "appliesTo": "Visitor seen holding door open for unbadged individuals.", "cause": "Physical tailgating bypasses building access controls.", "steps": ["Remind staff to challenge unbadged visitors and log with Reception/Security."], "guidance": "Physical Security SOP."}, {"id": "KB-1655", "category": "Security & Access", "title": "Evil Twin Access Point Awareness", "tags": "evil twin hotspot", "appliesTo": "Fake hotspot mimicking corporate SSID name at coffee shop/airport.", "cause": "Attacker spoofs trusted SSID to intercept traffic.", "steps": ["Always require corporate VPN when connecting outside the office."], "guidance": "User Security Guidance."}, {"id": "KB-1676", "category": "Security & Access", "title": "Browser Adware / PUP Cleanup Procedure", "tags": "adware pup browser popups extension defender", "appliesTo": "Single PC showing fake virus pop-ups or hijacked homepage after freeware install.", "cause": "Potentially Unwanted Program (PUP) / malicious browser extension.", "steps": ["Remove suspicious browser extensions and recently installed toolbars.", "Run a full Microsoft Defender scan and reset browser settings."], "guidance": "1st-Line Resolve: Remove PUP & scan."}, {"id": "KB-1640", "category": "Networking & IP", "title": "Hosts File Override Blocking Corporate Sites", "tags": "hosts file block redirect", "appliesTo": "One PC redirects a valid domain to 127.0.0.1.", "cause": "Manual or unwanted entry inside C:\\Windows\\System32\\drivers\\etc\\hosts.", "steps": ["Inspect hosts file and remove unauthorised overrides."], "guidance": "1st-Line Resolve: Clean hosts file."}, {"id": "KB-1697", "category": "Networking & IP", "title": "T568A vs. T568B Straight-Through Cabling", "tags": "t568a t568b ethernet pinout", "appliesTo": "Crimping or testing Cat6 patch cables.", "cause": "Both ends must use the same standard (usually T568B) for straight-through leads.", "steps": ["Use factory-moulded Cat6 leads where possible."], "guidance": "Reference Guide."}, {"id": "KB-1670", "category": "Hardware & BIOS", "title": "Dual-Monitor VESA Arm Mounting Safety", "tags": "vesa monitor arm desk", "appliesTo": "Installing dual heavy monitors on thin desks.", "cause": "Thin particleboard desks can crack under clamp pressure.", "steps": ["Use a reinforcement plate under VESA desk clamps."], "guidance": "Facilities Note."}, {"id": "KB-1694", "category": "Software & Apps", "title": "Verifying Installer File Hashes & Digital Signatures", "tags": "hash sha256 digital signature software", "appliesTo": "Confirming downloaded software installers have not been tampered with.", "cause": "Comparing SHA-256 hash and publisher signature protects against trojanised installers.", "steps": ["Check Digital Signatures tab on Properties before running."], "guidance": "Security SOP."}, {"id": "KB-1667", "category": "Hardware & BIOS", "title": "DisplayPort Daisy-Chaining (MST) Requirements", "tags": "displayport mst dual monitor", "appliesTo": "Connecting two monitors to one DisplayPort.", "cause": "Both DisplayPort 1.2+ monitors and GPU must support Multi-Stream Transport.", "steps": ["Verify monitor DP-Out port availability."], "guidance": "Reference Guide."}, {"id": "KB-1699", "category": "Networking & IP", "title": "Wall Jack Dead Port Tone & Probe Check", "tags": "wall jack dead port switch", "appliesTo": "Known-good cable still gives Media Disconnected on a wall outlet.", "cause": "Wall outlet not patched to switch in comms cabinet.", "steps": ["Log port number on faceplate and escalate to Network Team to patch."], "guidance": "Redirect -> Network Team if wall port dead."}, {"id": "KB-1686", "category": "Service Requests & SOPs", "title": "Guest Wi-Fi Voucher & VLAN 99 Isolation SOP", "tags": "guest wifi voucher vlan 99 visitors", "appliesTo": "Approved SRs for temporary visitor/auditor internet access.", "cause": "Guests must be isolated from internal 10.10.x.x corporate resources.", "steps": ["Generate time-limited vouchers on Netcom-Guest (VLAN 99) only.", "Never share internal Netcom-Staff credentials with external visitors."], "guidance": "1st-Line Resolve (P5 SR)."}, {"id": "KB-1695", "category": "Software & Apps", "title": "Software Licence Seat Limit Reached", "tags": "licence license seat limit app", "appliesTo": "User cannot activate paid CAD/design software.", "cause": "All concurrent company seats are currently checked out.", "steps": ["Check licence server usage or log seat expansion request."], "guidance": "1st-Line Resolve / Procurement."}, {"id": "KB-1669", "category": "Service Requests & SOPs", "title": "Standard Workstation Issue Spec (SOP-HW-01)", "tags": "standard office pc spec", "appliesTo": "Approved baseline spec for general admin staff.", "cause": "16 GB RAM, 500 GB NVMe, integrated graphics.", "steps": ["Use standard build unless Engineering/Design SR is approved."], "guidance": "SOP Reference."}, {"id": "KB-1698", "category": "Networking & IP", "title": "Cat5e vs. Cat6 vs. Cat6a Speed & Distance", "tags": "cat5e cat6 cat6a 10gbps", "appliesTo": "Selecting patch cables for 1 Gbps / 10 Gbps office runs.", "cause": "Cat5e handles 1 Gbps; Cat6 supports 10 Gbps up to 55m; Cat6a up to 100m.", "steps": ["Match patch cable category to switch port speed."], "guidance": "Reference Guide."}, {"id": "KB-1682", "category": "Virtualisation & Cloud", "title": "VM Snapshot vs. Full Backup Difference", "tags": "snapshot backup vm", "appliesTo": "Users asking if a VM snapshot replaces daily backups.", "cause": "Snapshots depend on the parent disk; if the host dies, snapshots die with it.", "steps": ["Snapshots are short-term rollback points only, never backups."], "guidance": "Informational."}, {"id": "KB-1700", "category": "Networking & IP", "title": "Powerline / USB Ethernet Adapter Driver Check", "tags": "usb ethernet adapter driver", "appliesTo": "Ultrabook without RJ45 port fails to recognise USB-C Ethernet dongle.", "cause": "Missing Realtek/ASIX USB NIC driver.", "steps": ["Check Device Manager and reinstall dongle driver."], "guidance": "1st-Line Resolve."}, {"id": "KB-1634", "category": "Laptops & Mobile", "title": "Dim Laptop Screen / Inverter & Backlight Fault", "tags": "dim screen faint backlight", "appliesTo": "Image is faintly visible with a torch shone onto LCD.", "cause": "Failed LED backlight strip or display inverter.", "steps": ["Test on external HDMI monitor; if external works, escalate for LCD panel replacement."], "guidance": "Escalate for Screen Replacement."}, {"id": "KB-1663", "category": "Storage & RAID", "title": "BitLocker Recovery Key Prompt After BIOS Update", "tags": "bitlocker recovery key tpm", "appliesTo": "Workstation asks for 48-digit BitLocker key after firmware update.", "cause": "TPM PCR hash changed during BIOS flash.", "steps": ["Retrieve the recovery key from Azure AD / Intune admin portal."], "guidance": "1st-Line Resolve: Provide BitLocker key."}, {"id": "KB-1681", "category": "Virtualisation & Cloud", "title": "Hypervisor Host RAM & Datastore Exhaustion (VIRT-01)", "tags": "hypervisor hv-01 ram 99 datastore snapshots paused vms", "appliesTo": "Multiple VMs paused/frozen on a host with ~99% RAM or 0 GB datastore free.", "cause": "Unconsolidated VM snapshots and memory overcommitment stalled the host.", "steps": ["NEVER delete live VM files or snapshot disks manually — this corrupts VM chains!", "Escalate immediately to Server / Infrastructure Team to consolidate snapshots or migrate VMs."], "guidance": "P2 Redirect -> Server / Infrastructure Team."}, {"id": "KB-1646", "category": "Virtualisation & Cloud", "title": "Provisioning Isolated Sandbox VMs (vSwitch Rules)", "tags": "vm sandbox virtual switch internal isolated hypervisor", "appliesTo": "Service Requests to create training or testing VMs on lab hosts.", "cause": "Binding a test VM to an External vSwitch exposes experimental configs to the corporate LAN.", "steps": ["Verify host has sufficient free vCPU, RAM, and NVMe space.", "Create the VM and bind its network adapter to the Internal-Only / Private virtual switch.", "Never bridge unapproved test VMs onto Production or Finance VLANs."], "guidance": "1st-Line Resolve (P5 SR): Bind to Internal-Only vSwitch."}, {"id": "KB-1648", "category": "Virtualisation & Cloud", "title": "Enabling Intel VT-x / AMD-V in UEFI BIOS", "tags": "vt-x amd-v virtualisation disabled", "appliesTo": "Hypervisor refuses to start 64-bit guest VMs.", "cause": "Hardware virtualisation extensions disabled by default in BIOS.", "steps": ["Reboot to UEFI BIOS and enable Intel Virtualisation Technology / SVM Mode."], "guidance": "1st-Line Resolve: Enable VT-x/AMD-V."}, {"id": "KB-1609", "category": "Printers & MFDs", "title": "Impact Dot-Matrix Tractor Feed Jam Recovery", "tags": "dot matrix ribbon tractor jam", "appliesTo": "Multi-part continuous stationery tearing on warehouse impact printer.", "cause": "Misaligned tractor sprocket holes or worn ink ribbon.", "steps": ["Realign left/right tractor sprockets evenly and inspect ribbon cartridge."], "guidance": "1st-Line Resolve: Realign tractor feed."}, {"id": "KB-1631", "category": "Laptops & Mobile", "title": "Swollen Lithium-Ion Battery Safety Procedure (BAT-SWL-01)", "tags": "swollen battery bulging trackpad hot fire lithium e-waste BAT-SWL-01", "appliesTo": "Laptops or phones showing chassis bulging, trackpad lifting, overheating, or BAT-SWL-01.", "cause": "Degraded lithium-ion cells release gas; puncturing or charging risks thermal runaway fire.", "steps": ["Unplug AC power immediately and shut the device completely off.", "NEVER press the trackpad/screen back down or attempt to pry out a glued battery.", "Quarantine in a fire-safe hazardous e-waste container and issue a spare device."], "guidance": "1st-Line Resolve (P1 Safety): Power off & quarantine."}, {"id": "KB-1684", "category": "Virtualisation & Cloud", "title": "Virtual NIC Disconnected After Host Migration", "tags": "vnic disconnected vm", "appliesTo": "VM boots fine but has no network icon.", "cause": "Virtual network adapter 'Connected' checkbox unticked in VM settings.", "steps": ["Tick 'Connected' and attach to correct vSwitch."], "guidance": "1st-Line Resolve."}, {"id": "KB-1643", "category": "Printers & MFDs", "title": "Laser Printer Smearing Toner (Fuser Assembly)", "tags": "smear toner rub off fuser", "appliesTo": "Printed text rubs off the page easily with a finger.", "cause": "Worn or under-temperature fuser assembly failing to melt toner.", "steps": ["Escalate to MFD Engineer / Vendor for fuser replacement."], "guidance": "Redirect -> MFD Hardware Vendor."}, {"id": "KB-1657", "category": "Hardware & BIOS", "title": "Chassis Airflow: Positive vs. Negative Pressure", "tags": "airflow intake exhaust dust", "appliesTo": "Workstation running warm inside enclosed under-desk cabinet.", "cause": "Blocked rear exhaust or missing front intake airflow.", "steps": ["Move tower out of enclosed cabinet so hot air vents freely."], "guidance": "1st-Line Resolve: Improve ventilation."}, {"id": "KB-1613", "category": "Networking & IP", "title": "Tracert Hop Timeout Troubleshooting", "tags": "tracert timeout firewall icmp", "appliesTo": "Running tracert 8.8.8.8 shows * * * on intermediate router hops.", "cause": "Routers often drop ICMP TTL-exceeded packets while still forwarding traffic.", "steps": ["Check whether the final destination responds; ignore * * * on mid-path hops if final hop replies."], "guidance": "Informational: Not always a fault."}, {"id": "KB-1623", "category": "Storage & RAID", "title": "External USB Drive Not Initialised (MBR vs. GPT)", "tags": "mbr gpt disk management 2tb", "appliesTo": "New 4 TB drive only shows 2 TB usable space.", "cause": "Drive was initialised with legacy MBR instead of GPT.", "steps": ["Back up any data and convert/initialise as GPT for 2 TB+ volumes."], "guidance": "1st-Line Resolve: Initialise as GPT."}, {"id": "KB-1637", "category": "Networking & IP", "title": "Flushing Stale Windows DNS Resolver Cache", "tags": "ipconfig flushdns stale", "appliesTo": "Workstation still resolves an old server IP after a DNS migration.", "cause": "Local DNS cache holds expired entry until TTL expires.", "steps": ["Run ipconfig /flushdns in Command Prompt."], "guidance": "1st-Line Resolve: Flush DNS cache."}, {"id": "KB-1630", "category": "Laptops & Mobile", "title": "GPS vs. IPS Indoor Location Services", "tags": "gps ips location find my", "appliesTo": "Indoor asset tracking accuracy questions.", "cause": "GPS uses satellites outdoors; IPS uses Wi-Fi/Bluetooth beacons indoors.", "steps": ["Ensure Wi-Fi & Bluetooth are enabled for accurate indoor location."], "guidance": "Informational."}, {"id": "KB-1673", "category": "Laptops & Mobile", "title": "Stylus / Apple Pencil Pairing & Nib Replacement", "tags": "stylus pencil nib bluetooth", "appliesTo": "Stylus draws intermittently or skips strokes.", "cause": "Worn nib tip or flat stylus battery.", "steps": ["Replace nib tip and verify Bluetooth charge level."], "guidance": "1st-Line Resolve: Replace nib / charge."}, {"id": "KB-1677", "category": "Security & Access", "title": "Ransomware File Extension & Network Disconnect", "tags": "ransomware encrypted readme", "appliesTo": "User sees files renamed with .locked/.enc and a ransom note.", "cause": "Active ransomware encrypting local and mapped network shares.", "steps": ["Pull network cable / disable Wi-Fi immediately and escalate P1 to SOC."], "guidance": "P1 Redirect -> Security / SOC."}, {"id": "KB-1680", "category": "Security & Access", "title": "Social Engineering & Tech Support Scams", "tags": "scam popup fake microsoft number", "appliesTo": "User sees full-screen browser warning telling them to call a fake support number.", "cause": "Scareware website using full-screen browser mode.", "steps": ["Close browser via Task Manager (Ctrl+Shift+Esc) and warn user never to call."], "guidance": "1st-Line Resolve: Kill browser tab."}, {"id": "KB-1632", "category": "Laptops & Mobile", "title": "Laptop Overheating & Blocked Intake Vents", "tags": "laptop hot fan dust vent", "appliesTo": "Laptop fans run at 100% and underside gets warm without battery swelling.", "cause": "Dust-clogged cooling fins or soft surfaces blocking bottom air intake.", "steps": ["Blow compressed air gently through exhaust/intake vents and advise desk use."], "guidance": "1st-Line Resolve: Clean cooling vents."}, {"id": "KB-1668", "category": "Hardware & BIOS", "title": "PCIe x16 Slot vs. x1/x4 Expansion Slots", "tags": "pcie x16 gpu slot", "appliesTo": "Installing expansion cards onto motherboards.", "cause": "Discrete GPUs require full-length PCIe x16 slots; NICs/capture cards fit x1/x4.", "steps": ["Check physical clearance in chassis before ordering."], "guidance": "Reference Guide."}, {"id": "KB-1601", "category": "Hardware & BIOS", "title": "POST Beep Codes & DRAM Q-LED Troubleshooting", "tags": "post beep dram memory ddr5 reseat a2 b2", "appliesTo": "Workstations failing POST with 3 long beeps, no video, and an amber/yellow DRAM Q-LED.", "cause": "Unseated DDR4/DDR5 memory module or mismatched channel slot (e.g. A1/A2 instead of A2/B2).", "steps": ["Power off the PC, switch off the PSU, and ground yourself.", "Confirm modules sit in the motherboard manual's primary dual-channel slots (usually A2 and B2).", "Press evenly until both end latches click shut, then test POST."], "guidance": "1st-Line Resolve (P4): Reseat memory modules in A2/B2."}, {"id": "KB-1608", "category": "Printers & MFDs", "title": "Thermal Receipt Printer Blank Output Check", "tags": "thermal receipt blank upside down", "appliesTo": "Retail/desk thermal printer feeds blank paper after roll change.", "cause": "Thermal paper roll loaded upside down (heat-sensitive coating facing away from printhead).", "steps": ["Open cover, flip the thermal paper roll, and run a test feed."], "guidance": "1st-Line Resolve: Flip thermal roll."}, {"id": "KB-1696", "category": "Networking & IP", "title": "Layer 1 'Media Disconnected' & Cat6 Patch Cable Check", "tags": "media disconnected red x patch cable clip nic led", "appliesTo": "PC shows 'Media Disconnected' in ipconfig and NIC link LED is off.", "cause": "Unplugged/damaged Cat6 patch lead (broken RJ45 clip) or dead wall port.", "steps": ["Inspect RJ45 clips at both PC NIC and wall socket.", "Swap with a known-good Cat6 patch lead and verify solid green NIC LED."], "guidance": "1st-Line Resolve: Replace patch cable."}, {"id": "KB-1624", "category": "Storage & RAID", "title": "SATA Power vs. Data Cable Loose Connection", "tags": "sata drive missing bios", "appliesTo": "Internal 3.5-inch HDD disappears intermittently from Windows.", "cause": "Loose L-shaped SATA data or 15-pin SATA power cable.", "steps": ["Power off and firmly reseat both SATA cables on drive and motherboard."], "guidance": "1st-Line Resolve: Reseat SATA cables."}, {"id": "KB-1652", "category": "Networking & IP", "title": "2.4 GHz vs. 5 GHz Channel Interference", "tags": "2.4 5 ghz interference microwave", "appliesTo": "Wi-Fi drops intermittently near kitchen microwaves or crowded offices.", "cause": "2.4 GHz has only 3 non-overlapping channels (1, 6, 11) and suffers heavy interference.", "steps": ["Prefer 5 GHz Netcom-Staff SSID for higher speed and cleaner channels."], "guidance": "1st-Line Resolve: Prefer 5 GHz."}, {"id": "KB-1653", "category": "Security & Access", "title": "WPA2-Enterprise vs. Open / WEP Encryption", "tags": "wpa2 wpa3 wep open encryption", "appliesTo": "Wireless security standards check.", "cause": "WEP and Open networks allow trivial eavesdropping; corporate Wi-Fi requires WPA2/WPA3.", "steps": ["Report any unencrypted corporate-looking SSID to Security."], "guidance": "Security Standard."}, {"id": "KB-1636", "category": "Networking & IP", "title": "DNS Resolution Failure (Ping IP Works, Websites Fail)", "tags": "dns nslookup 10.10.20.10 websites fail", "appliesTo": "User can ping 8.8.8.8 or gateway IP, but web browsers and nslookup fail.", "cause": "Incorrect static DNS server address or stalled DNS Client service.", "steps": ["Run nslookup bbc.co.uk and ipconfig /all in CLI.", "Set DNS to 10.10.20.10 (or Obtain DNS automatically via DHCP)."], "guidance": "1st-Line Resolve: Fix DNS server IP."}, {"id": "KB-1614", "category": "Networking & IP", "title": "VLAN Tagging & Access Port Mismatch", "tags": "vlan switch port access trunk", "appliesTo": "Newly patched desk port receives wrong subnet IP.", "cause": "Switch port configured on wrong VLAN.", "steps": ["Confirm switch port VLAN assignment with Network Team."], "guidance": "Redirect -> Network Team for switch config."}, {"id": "KB-1605", "category": "Hardware & BIOS", "title": "DisplayPort vs. HDMI Integrated GPU Output Check", "tags": "no display monitor cable gpu", "appliesTo": "PC boots cleanly into Windows (keyboard CapsLock toggles) but monitor stays blank.", "cause": "Monitor plugged into disabled motherboard port instead of discrete GPU (or vice versa).", "steps": ["Move display cable to the active GPU output and select the matching monitor input."], "guidance": "1st-Line Resolve: Verify display cable & input."}, {"id": "KB-1671", "category": "Laptops & Mobile", "title": "Touch Screen Drift & Digitiser Calibration", "tags": "touch screen drift digitiser protector bubbles calibration", "appliesTo": "Tablets/phones where taps miss target while chassis is flat and cool.", "cause": "Trapped air bubbles under peeling screen protector, grease, or digitiser calibration drift.", "steps": ["First verify chassis is flat/cool (rule out swollen battery KB-1631).", "Remove damaged/peeling screen protector, clean glass, and reboot/recalibrate."], "guidance": "1st-Line Resolve: Clean & recalibrate."}, {"id": "KB-1642", "category": "Printers & MFDs", "title": "Windows Print Spooler Service Stuck", "tags": "spooler stuck pending print", "appliesTo": "All print jobs sit in 'Printing' or 'Deleting' forever.", "cause": "Corrupted spool file stalling the Windows Print Spooler service.", "steps": ["Stop Print Spooler, clear C:\\Windows\\System32\\spool\\PRINTERS, and restart Spooler."], "guidance": "1st-Line Resolve: Restart Print Spooler."}, {"id": "KB-1626", "category": "Service Requests & SOPs", "title": "Corporate iPhone Onboarding & Autodiscover Checklist", "tags": "iphone onboarding mdm autodiscover email", "appliesTo": "Approved SR for issuing a new company smartphone.", "cause": "Standardises MDM enrolment and Exchange email setup.", "steps": ["Enrol device in MDM, join Netcom-Staff Wi-Fi, and sign into Outlook using Autodiscover."], "guidance": "1st-Line Resolve (P5 SR)."}, {"id": "KB-1666", "category": "Service Requests & SOPs", "title": "Workstation GPU & PSU Upgrade Procurement Rule", "tags": "gpu upgrade 300w psu dual 4k procurement", "appliesTo": "Requests for dedicated GPUs or multi-monitor workstation upgrades.", "cause": "Office OEM PSUs (300W) lack 8-pin PCIe leads and wattage for discrete GPUs.", "steps": ["Check existing PSU wattage and stock availability.", "Escalate non-stock hardware upgrades to IT Procurement / Tier 2."], "guidance": "Redirect -> IT Procurement / Tier 2."}, {"id": "KB-1650", "category": "Virtualisation & Cloud", "title": "Private vs. Public vs. Hybrid Cloud Storage", "tags": "private public hybrid cloud", "appliesTo": "Deciding where sensitive finance data may reside.", "cause": "Sensitive regulated workloads stay on Private/on-prem cloud or encrypted Hybrid links.", "steps": ["Never upload restricted payroll backups to unapproved public personal drives."], "guidance": "Compliance Policy."}, {"id": "KB-1604", "category": "Hardware & BIOS", "title": "PSU Paperclip & Rail Voltage Check Procedure", "tags": "psu power supply no spin fans dead", "appliesTo": "Desktop shows zero fan spin, zero motherboard LEDs, and no response to power button.", "cause": "Tripped PSU protection, faulty wall kettle lead, or dead power supply.", "steps": ["Verify wall socket and kettle lead, then check 24-pin ATX and 8-pin EPS connectors."], "guidance": "Escalate for PSU replacement if rails fail."}, {"id": "KB-1647", "category": "Virtualisation & Cloud", "title": "Type-1 (Bare-Metal) vs. Type-2 (Hosted) Hypervisors", "tags": "type 1 type 2 hypervisor esxi hyper-v virtualbox", "appliesTo": "Choosing the right hypervisor architecture.", "cause": "Type-1 runs directly on hardware for production servers; Type-2 runs inside a host OS for desktop labs.", "steps": ["Use Type-1 for server workloads, Type-2 for individual desktop testing."], "guidance": "Reference Guide."}, {"id": "KB-1645", "category": "Printers & MFDs", "title": "MFD Vertical Streak on Scans (ADF Glass Cleaning)", "tags": "streak line scan adf glass", "appliesTo": "Black vertical line appears on every scanned/copied page (not direct prints).", "cause": "Speck of correction fluid or dirt on the narrow ADF slit glass.", "steps": ["Wipe the narrow ADF scan glass strip with lint-free alcohol wipe."], "guidance": "1st-Line Resolve: Clean ADF glass."}, {"id": "KB-1660", "category": "Hardware & BIOS", "title": "PSU Fan Dust Clogging & Burning Smell", "tags": "psu smell dust", "appliesTo": "Faint burning dust smell from rear of PC.", "cause": "Lint buildup inside PSU or failing capacitor.", "steps": ["Power off immediately and unplug mains before inspecting."], "guidance": "Safety SOP."}, {"id": "KB-1689", "category": "Networking & IP", "title": "DNS Captive Portal Bypass Prevention", "tags": "vlan 99 firewall", "appliesTo": "Confirming guest VLAN blocks internal DNS/file shares.", "cause": "Firewall ACLs on VLAN 99 drop RFC1918 internal subnets.", "steps": ["Verify client receives 192.168.99.x IP."], "guidance": "Reference Guide."}, {"id": "KB-1635", "category": "Laptops & Mobile", "title": "Laptop Wi-Fi Kill Switch / Fn Airplane Mode", "tags": "airplane mode fn wifi off", "appliesTo": "Laptop shows no Wi-Fi networks available anywhere.", "cause": "Hardware wireless switch or Fn key toggled Airplane Mode on.", "steps": ["Toggle Airplane Mode off via Fn key or Windows quick settings."], "guidance": "1st-Line Resolve: Disable Airplane Mode."}, {"id": "KB-1606", "category": "Service Requests & SOPs", "title": "Ricoh IM C3000 Static IP Configuration & Availability Check", "tags": "ricoh static ip service request ping conflict 10.10.20", "appliesTo": "Service Requests to assign a static IPv4 address to a new Ricoh MFD.", "cause": "Assigning a duplicate IP causes an IP conflict that knocks an existing floor printer offline.", "steps": ["BEFORE touching the MFD panel, run ping <requested_ip> in CLI to verify no other device replies.", "If ping receives a reply (TTL=64), DO NOT configure the printer — the IP is already taken!", "Return the Service Request to the Network Team requesting a fresh unused IP.", "Only if ping times out, enter IPv4, Subnet Mask, and Gateway in Ricoh System Settings > Interface Settings."], "guidance": "If ping replies: Redirect -> Network Team for a new free IP."}, {"id": "KB-1674", "category": "Laptops & Mobile", "title": "Mobile Charging Port Lint Obstruction", "tags": "charging port lint usb-c lightning", "appliesTo": "Cable wobbles and refuses to click fully into phone port.", "cause": "Compacted pocket lint at the bottom of the charging port.", "steps": ["Power off and gently clear lint with a non-conductive wooden/plastic toothpick."], "guidance": "1st-Line Resolve: Clean port gently."}, {"id": "KB-1629", "category": "Laptops & Mobile", "title": "MDM Remote Wipe vs. MAM App-Only Wipe", "tags": "mdm mam byod wipe", "appliesTo": "Leaver owns personal BYOD phone vs. company-owned device.", "cause": "MDM wipes the entire device; MAM wipes only corporate apps/data.", "steps": ["Use MAM selective wipe on BYOD personal phones; MDM full wipe on lost company devices."], "guidance": "Policy Check."}, {"id": "KB-1633", "category": "Laptops & Mobile", "title": "Laptop Docking Station USB-C Power Delivery Mismatch", "tags": "dock usb-c charging slow", "appliesTo": "Laptop drains slowly while connected to external USB-C dock.", "cause": "Dock supplies only 45W PD while workstation laptop requires 90W-130W.", "steps": ["Connect the original high-wattage AC charger alongside the dock."], "guidance": "1st-Line Resolve: Use OEM charger."}, {"id": "KB-1678", "category": "Security & Access", "title": "Checking Windows Defender Definition Updates", "tags": "defender definitions update", "appliesTo": "Ensuring offline or remote PCs have current malware signatures.", "cause": "Outdated virus definitions miss recent threats.", "steps": ["Run Update-MpSignature or check Windows Security > Protection Updates."], "guidance": "1st-Line Resolve."}, {"id": "KB-1675", "category": "Laptops & Mobile", "title": "Auto-Brightness & Display Timeout Battery Drain", "tags": "screen brightness battery drain", "appliesTo": "Warehouse tablet dies halfway through an 8-hour shift.", "cause": "Screen brightness pinned at 100% with 30-minute sleep timeout.", "steps": ["Enable Auto-Brightness and set screen timeout to 2 minutes."], "guidance": "1st-Line Resolve: Adjust display power."}, {"id": "KB-1618", "category": "Security & Access", "title": "Account Lockout After Password Change on Mobile", "tags": "account lockout ad cached password", "appliesTo": "AD account locks every 15 minutes right after a password change.", "cause": "User's phone mail app is retrying the old password in the background.", "steps": ["Update the password in the mobile mail app, then unlock the AD account."], "guidance": "1st-Line Resolve: Update mobile mail password."}, {"id": "KB-1619", "category": "Security & Access", "title": "USB Mass Storage Policy (AUP-USB-02)", "tags": "usb block policy unknown flash drive", "appliesTo": "User requests access to read an unlabelled USB stick found in the car park.", "cause": "Unknown USB drives frequently carry malware or BadUSB payloads.", "steps": ["Never plug unknown external drives into corporate PCs; hand in to Security."], "guidance": "Security Policy Enforcement."}, {"id": "KB-1612", "category": "Networking & IP", "title": "Static IP vs. DHCP Reservation Best Practices", "tags": "dhcp reservation static ip printer server", "appliesTo": "Choosing between manual static IP and DHCP reservation.", "cause": "Manual static IPs outside the exclusion range risk conflicts.", "steps": ["Always request static IPs from the Network Team's reserved exclusion block."], "guidance": "Reference SOP for Network Team requests."}, {"id": "KB-1610", "category": "Service Requests & SOPs", "title": "Standard Print Queue Naming Convention (SOP-PRN-04)", "tags": "naming convention queue mfd", "appliesTo": "Creating a new Windows print server queue after IP assignment.", "cause": "Standardises location codes across floors.", "steps": ["Name queues as MFD-FLR<floor>-<dept> using Standard TCP/IP Port."], "guidance": "Apply only after Network Team confirms free IP."}, {"id": "KB-1672", "category": "Laptops & Mobile", "title": "Shattered LCD Glass Safety & Replacement", "tags": "cracked screen glass digitiser", "appliesTo": "Cracked tablet glass causing phantom touches or sharp edges.", "cause": "Physical impact cracked the capacitive digitiser layer.", "steps": ["Apply clear packing tape over loose shards and log warranty screen repair."], "guidance": "Escalate for Screen Repair."}, {"id": "KB-1611", "category": "Networking & IP", "title": "APIPA (169.254.x.x) Single PC vs. Floor-Wide Scope Exhaustion", "tags": "apipa 169.254 dhcp renew scope exhausted", "appliesTo": "Workstations receiving 169.254.x.x addresses with blank Default Gateway.", "cause": "Windows assigns APIPA when it cannot obtain a lease from the DHCP server.", "steps": ["Test ipconfig /release then ipconfig /renew on one affected workstation.", "If only 1 PC fails, check its wall port/cable; if an entire floor/VLAN fails and DHCP scope is 100% full, escalate."], "guidance": "Escalate to Network Team if DHCP pool is exhausted."}, {"id": "KB-1649", "category": "Virtualisation & Cloud", "title": "Cloud Models: IaaS vs. PaaS vs. SaaS", "tags": "iaas paas saas cloud", "appliesTo": "Understanding responsibility boundaries in cloud services.", "cause": "IaaS provides VMs/storage; PaaS provides app runtimes; SaaS provides ready-to-use apps.", "steps": ["Refer to cloud contract before troubleshooting vendor-managed SaaS."], "guidance": "Reference Guide."}, {"id": "KB-1692", "category": "Software & Apps", "title": "64-bit vs. 32-bit Application Compatibility (WoW64)", "tags": "64-bit 32-bit wow64 app architecture", "appliesTo": "Checking whether legacy 32-bit software runs on 64-bit Windows.", "cause": "64-bit Windows runs 32-bit apps via WoW64, but 64-bit apps cannot run on 32-bit OS.", "steps": ["Verify OS architecture in System > About before deploying installers."], "guidance": "Reference Guide."}], "incidents": [{"id": "TKT-1607", "shortDesc": "Laptop LPT-088 trackpad lifting and chassis hot near battery", "caller": "Liam Carter", "callerRole": "Field Sales Rep", "department": "Sales", "callerEmail": "l.carter@netcom-training.co.uk", "channel": "Walk-up", "assetId": "ASSET-LPT-088", "symptoms": "User brought in their company laptop because the palmrest and trackpad are bulging upwards and the underside feels very hot even when idle.", "deviceType": "laptop", "tools": {"battery": {"name": "Power &amp; Battery", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Diagnostic Code: BAT-SWL-01</div><div>Battery Temp: 57 C (Thermal Warning)</div><div>Chassis Check: Visible palmrest bulge &amp; trackpad lifting</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Intel Wi-Fi 6E &amp; Bluetooth: Working properly</div><div>Touchpad / HID &amp; Display: OK</div><div>No driver errors</div></div>"}, "wireless": {"name": "Wi-Fi &amp; VPN", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>SSID: Netcom-Staff (5 GHz, WPA2-Enterprise)</div><div>Signal: -56 dBm &bull; VPN Client: Ready</div><div>Link Speed: 866 Mbps</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>Wi-Fi IPv4: 10.10.20.114 (DHCP)</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "Security / Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Endpoint Defender: Active, no threats</div><div>netstat: Standard HTTPS (443) only</div><div>System Log: Normal</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Laptop & Mobile", "expectedPriority": "P1", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Unplug, power off immediately, quarantine in fire-safe e-waste & issue spare laptop", "requiredKbId": "KB-1631", "targets": [{"value": "Resolve: Unplug, power off immediately, quarantine in fire-safe e-waste & issue spare laptop", "text": "Resolve: Unplug, power off immediately, quarantine in fire-safe e-waste & issue spare laptop"}, {"value": "Resolve: Press the trackpad firmly flat and leave on charge overnight", "text": "Resolve: Press the trackpad firmly flat and leave on charge overnight"}, {"value": "Redirect -> Network Team", "text": "Redirect -> Network Team"}], "explain": "Swollen lithium-ion battery (BAT-SWL-01) is a P1 fire/safety hazard. KB-1631 mandates unplugging, powering off immediately, and placing in fire-safe hazardous e-waste."}, {"id": "TKT-1605", "shortDesc": "File server SRV-FILE02 RAID 5 array degraded (1 drive amber)", "caller": "System Alert (iDRAC)", "callerRole": "Automated Monitoring", "department": "Infrastructure", "callerEmail": "alerts@netcom-training.co.uk", "channel": "Monitoring Alert", "assetId": "ASSET-SRV-FILE02", "symptoms": "Server SRV-FILE02 reports Drive Bay 2 failed (amber LED) in a 3-drive RAID 5 array. Shared company folders are still online and accessible.", "deviceType": "server", "tools": {"raid": {"name": "RAID / Storage", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Controller: PERC H750 &bull; Volume: RAID 5 (3x 4TB SAS)</div><div>Bay 0: Online &bull; Bay 1: Online &bull; Bay 2: FAILED (Amber LED)</div><div>Array State: Degraded (still serving files via parity; 0 more faults tolerated)</div></div>"}, "hypervisor": {"name": "Hypervisor / VMs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Host HV-NODE: 64 GB RAM (42% used)</div><div>CPU Load: 28% &bull; vSwitch0: Trunk OK</div><div>Guest VMs: Running normally</div></div>"}, "hardware": {"name": "Server Hardware", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Hot-Swap Drive Bays: Accessible on front bezel</div><div>Spare 4TB SAS Drive: In server room rack drawer</div><div>PSUs &amp; Cooling: Normal</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>NIC Teaming: Active (10 Gbps)</div><div>IPv4: 10.10.10.25 (Static) &bull; GW: 10.10.10.1</div></div>"}, "services": {"name": "Server Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>System Log: No critical faults</div><div>DHCP / File Services: Running</div><div>Backup Agent: Last job OK</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Storage & RAID", "expectedPriority": "P2", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Hot-swap failed Bay 2 drive with matching 4TB SAS & start RAID 5 rebuild", "requiredKbId": "KB-1621", "targets": [{"value": "Resolve: Hot-swap failed Bay 2 drive with matching 4TB SAS & start RAID 5 rebuild", "text": "Resolve: Hot-swap failed Bay 2 drive with matching 4TB SAS & start RAID 5 rebuild"}, {"value": "Resolve: Reformat the RAID 5 array to clear the amber LED", "text": "Resolve: Reformat the RAID 5 array to clear the amber LED"}, {"value": "Redirect -> Print Support Team", "text": "Redirect -> Print Support Team"}], "explain": "Department/shared file server running degraded (P2 Incident). RAID 5 survives 1 failed drive via parity; KB-1621 instructs hot-swapping the failed drive immediately to rebuild before a second drive fails."}, {"id": "TKT-1613", "shortDesc": "Workstation WS-301 NVMe SSD SMART failure warning & bad sectors", "caller": "Amira Khan", "callerRole": "Data Analyst", "department": "Analytics", "callerEmail": "a.khan@netcom-training.co.uk", "channel": "Walk-up", "assetId": "ASSET-WS-301", "screenshot": {"src": "images/l16_err_smart.jpg", "title": "User Screenshot (TKT-1613): Windows Storage Reliability Warning", "caption": "Windows System warning on ASSET-WS-301 reporting SMART Failing on the NVMe Samsung 1TB SSD."}, "symptoms": "One analyst's PC froze twice today and displayed a Windows storage reliability warning before rebooting slowly.", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>UEFI Firmware: v2403 &bull; Secure Boot: Enabled</div><div>POST Status: Normal</div><div>CPU Temp: 44 C &bull; Fan: 1,420 RPM</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>NVMe Samsung 1TB SSD: SMART Status = FAILING</div><div>Reallocated Sectors / Media Errors: 412 (Critical)</div><div>Remaining Spare Blocks: 4%</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>PSU Rails: +12V / +5V / +3.3V Normal</div><div>Chassis Fans &amp; Heatsink: Clean</div><div>Cables &amp; DIMMs: Seated</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>IPv4: 10.10.20.88 (DHCP) &bull; Mask: 255.255.255.0</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Disk Event ID 7: Bad block detected on \\Device\\Harddisk0\\DR0</div><div>NTFS Event: Delayed write failed</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Storage & RAID", "expectedPriority": "P4", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> Tier 2 Hardware Team (urgent data backup & NVMe SSD warranty replacement)", "requiredKbId": "KB-1661", "targets": [{"value": "Resolve: Run Disk Defragmenter 5 times to repair bad sectors", "text": "Resolve: Run Disk Defragmenter 5 times to repair bad sectors"}, {"value": "Redirect -> Tier 2 Hardware Team (urgent data backup & NVMe SSD warranty replacement)", "text": "Redirect -> Tier 2 Hardware Team (urgent data backup & NVMe SSD warranty replacement)"}, {"value": "Redirect -> Security / SOC Team", "text": "Redirect -> Security / SOC Team"}], "explain": "Single workstation with imminent NVMe SSD failure (P4 Incident, SMART FAILING / 412 media errors). KB-1661 requires backing up user data and escalating to Tier 2 for SSD replacement."}, {"id": "TKT-1609", "shortDesc": "4-person HR team printer outputting pages of garbled symbols", "caller": "Sophie Turner", "callerRole": "HR Coordinator", "department": "Human Resources", "callerEmail": "s.turner@netcom-training.co.uk", "channel": "Teams Chat", "assetId": "ASSET-PRN-HR01", "symptoms": "All 4 members of the HR team report that every document sent to their shared Ricoh printer prints pages of random characters starting with %!PS-Adobe.", "deviceType": "printer", "tools": {"printer": {"name": "MFD Status", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Model: Ricoh IM C3000 &bull; Status: Ready</div><div>Paper Trays 1-2: A4 Loaded</div><div>Toner: K 78%, C 65%, M 70%, Y 68%</div></div>"}, "driver": {"name": "Spooler &amp; Driver", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Print Spooler: Running</div><div>Installed Driver: Generic PostScript (PDL Mismatch)</div><div>Printer Hardware Emulation: PCL6 Only</div></div>"}, "hardware": {"name": "Fuser &amp; Rollers", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Paper Path: Clear (no jammed sheets)</div><div>Fuser Unit: 185 C (Normal)</div><div>Transfer Belt &amp; Pickup Rollers: Clean</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>Workstation IP: 10.10.20.88</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Print / MFD", "expectedPriority": "P3", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Clear queue & install matching Ricoh PCL6 driver (fix PDL mismatch)", "requiredKbId": "KB-1641", "targets": [{"value": "Resolve: Clear queue & install matching Ricoh PCL6 driver (fix PDL mismatch)", "text": "Resolve: Clear queue & install matching Ricoh PCL6 driver (fix PDL mismatch)"}, {"value": "Resolve: Replace the fuser assembly and toner cartridges", "text": "Resolve: Replace the fuser assembly and toner cartridges"}, {"value": "Redirect -> Network Team", "text": "Redirect -> Network Team"}], "explain": "4-person team printer affected (P3 Incident). Garbled %!PS-Adobe output is a classic Page Description Language (PDL) driver mismatch; KB-1641 resolves it by installing the PCL6 driver."}, {"id": "TKT-1619", "shortDesc": "Payroll ERP desktop app crashes on launch for 5 Payroll staff", "caller": "Rachel Green", "callerRole": "Payroll Team Lead", "department": "Payroll", "callerEmail": "r.green@netcom-training.co.uk", "channel": "Phone", "assetId": "ASSET-APP-ERP01", "screenshot": {"src": "images/l16_err_erp_dll.jpg", "title": "User Screenshot (TKT-1619): PayrollERP.exe System Error", "caption": "PayrollERP.exe crash dialog showing faulting erp_core.dll verification error (APP-UPD-502)."}, "symptoms": "All 5 Payroll team PCs crash immediately when opening the Payroll ERP client after an overnight runtime update (Error 0x80070005 / missing signed DLL).", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>UEFI Firmware: v2403 &bull; Secure Boot: Enabled</div><div>POST Status: Normal</div><div>CPU Temp: 44 C &bull; Fan: 1,420 RPM</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Display &amp; Network adapters: Working properly</div><div>Storage controllers: NVMe / SATA OK</div><div>No driver warning triangles</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>PSU Rails: +12V / +5V / +3.3V Normal</div><div>Chassis Fans &amp; Heatsink: Clean</div><div>Cables &amp; DIMMs: Seated</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>IPv4: 10.10.20.88 (DHCP) &bull; Mask: 255.255.255.0</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Application Log: PayrollERP.exe crashed (Faulting module: erp_core.dll)</div><div>Error Code: APP-UPD-502 (Signed vendor patch mismatch)</div><div>Affected Users: 5 Payroll team workstations</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Software", "expectedPriority": "P3", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> Tier 2 Application Support / Vendor (APP-UPD-502 signed DLL rollback)", "requiredKbId": "KB-1691", "targets": [{"value": "Resolve: Replace the CPU cooler fan and reseat RAM", "text": "Resolve: Replace the CPU cooler fan and reseat RAM"}, {"value": "Redirect -> Tier 2 Application Support / Vendor (APP-UPD-502 signed DLL rollback)", "text": "Redirect -> Tier 2 Application Support / Vendor (APP-UPD-502 signed DLL rollback)"}, {"value": "Redirect -> Network Cabling Team", "text": "Redirect -> Network Cabling Team"}], "explain": "5-person Payroll team blocked by a broken application update (P3 Software Incident, APP-UPD-502). KB-1691 requires escalating to Tier 2 Application Support / Vendor for a signed DLL rollback."}, {"id": "TKT-1620", "shortDesc": "Single workstation shows 'Media Disconnected' after desk move", "caller": "Kevin Morris", "callerRole": "Sales Support", "department": "Sales", "callerEmail": "k.morris@netcom-training.co.uk", "channel": "Walk-up", "assetId": "ASSET-WS-077", "screenshot": {"src": "images/l16_err_cable.jpg", "title": "User Screenshot (TKT-1620): Ethernet Not Connected", "caption": "Windows Settings on ASSET-WS-077 showing Ethernet Not connected (Network cable unplugged)."}, "symptoms": "User moved to a new desk this morning and plugged in their desktop PC. Windows shows a red X on the network icon.", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>UEFI Firmware: v2403 &bull; Secure Boot: Enabled</div><div>POST Status: Normal</div><div>CPU Temp: 44 C &bull; Fan: 1,420 RPM</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Display &amp; Network adapters: Working properly</div><div>Storage controllers: NVMe / SATA OK</div><div>No driver warning triangles</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>NIC Link LED: OFF (No physical link)</div><div>Cat6 Patch Cable: Clip broken; half-unplugged from wall outlet</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>Ethernet adapter Ethernet: Media State . . . : Media disconnected</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>System Log: Normal</div><div>DHCP / DNS Client: Running</div><div>Windows Defender: Active, up to date</div></div>"}}, "cliResponses": {"ipconfig": ["Ethernet adapter Ethernet:", "   Media State . . . . . . . . . . . : Media disconnected"]}, "expectedType": "Incident", "expectedDomain": "Networking", "expectedPriority": "P4", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Replace damaged Cat6 patch cable & verify green NIC link LED", "requiredKbId": null, "targets": [{"value": "Resolve: Replace damaged Cat6 patch cable & verify green NIC link LED", "text": "Resolve: Replace damaged Cat6 patch cable & verify green NIC link LED"}, {"value": "Redirect -> Security / SOC Team", "text": "Redirect -> Security / SOC Team"}, {"value": "Redirect -> Server / Hypervisor Team", "text": "Redirect -> Server / Hypervisor Team"}], "explain": "Single workstation after desk move (P4 Incident). 'Media disconnected' + broken Cat6 clip is a Layer 1 physical cabling fault — replace the patch lead at Tier 1."}, {"id": "TKT-1618", "shortDesc": "Visiting auditors request 2-day Guest Wi-Fi on isolated VLAN", "caller": "Claire Foster", "callerRole": "Compliance Lead", "department": "Compliance", "callerEmail": "c.foster@netcom-training.co.uk", "channel": "Service Portal", "assetId": "ASSET-WLAN-GUEST", "srForm": {"Request Reference": "REQ-SR-4440 (Approved by Compliance)", "Visitors": "3 External Auditors (Thu-Fri)", "Requested Access": "Internet-only Guest Wi-Fi (Netcom-Guest, VLAN 99)", "Isolation Rule": "Must NOT access internal 10.10.x.x corporate subnets."}, "symptoms": "Approved Service Request to generate 48-hour Guest Wi-Fi vouchers for 3 visiting auditors.", "deviceType": "network", "tools": {"switch": {"name": "Switch / Port", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Core Switch SW-FLR2: Up</div><div>Port Gi1/0/14: Link Up (1000 Mbps)</div><div>VLAN Assignment: VLAN 20 (Staff)</div></div>"}, "wireless": {"name": "RF / Access Point", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>SSID Netcom-Guest: Active on VLAN 99 (Client Isolation ON)</div><div>Internet Access: Permitted &bull; Internal LAN: Blocked</div><div>Guest Portal Voucher Generator: Ready</div></div>"}, "hardware": {"name": "Cabling &amp; Physical", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Cat6 Patch Lead: Tested OK</div><div>Wall Jack RJ45 Pins: Intact</div><div>Link LED: Solid Green</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>IPv4: 10.10.20.88 (DHCP)</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "DHCP &amp; DNS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>DHCP Scope 10.10.20.x: Healthy</div><div>DNS Server 10.10.20.10: Resolving</div><div>Firewall Logs: Normal</div></div>"}}, "expectedType": "Service Request", "expectedDomain": "Networking", "expectedPriority": "P5", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Generate 48-hour Netcom-Guest (VLAN 99) vouchers for visitors", "requiredKbId": null, "targets": [{"value": "Resolve: Generate 48-hour Netcom-Guest (VLAN 99) vouchers for visitors", "text": "Resolve: Generate 48-hour Netcom-Guest (VLAN 99) vouchers for visitors"}, {"value": "Resolve: Give auditors the Staff WPA2-Enterprise password", "text": "Resolve: Give auditors the Staff WPA2-Enterprise password"}, {"value": "Redirect -> Hardware Warranty Vendor", "text": "Redirect -> Hardware Warranty Vendor"}], "explain": "Standard P5 Guest Access Service Request. Netcom-Guest on VLAN 99 already isolates visitors from internal subnets — generate the 48-hour vouchers directly."}, {"id": "TKT-1614", "shortDesc": "Request dual 4K monitors & workstation GPU upgrade (Engineering)", "caller": "Ben Gallagher", "callerRole": "CAD Engineer", "department": "Engineering", "callerEmail": "b.gallagher@netcom-training.co.uk", "channel": "Service Portal", "assetId": "ASSET-WS-408", "srForm": {"Request Reference": "REQ-SR-4431 (Pending Budget & Tier 2 Fit)", "Target Workstation": "ASSET-WS-408 (Standard 300W PSU, Integrated Graphics)", "Requested Upgrade": "Dual 27-inch 4K Monitors + Dedicated Workstation GPU", "Notes": "Requires PSU capacity check, procurement order, and hardware install."}, "symptoms": "Service Request submitted for a dedicated GPU and dual 4K monitors on a 300W office PC.", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>UEFI Firmware: v2403 &bull; Secure Boot: Enabled</div><div>POST Status: Normal</div><div>CPU Temp: 44 C &bull; Fan: 1,420 RPM</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Display &amp; Network adapters: Working properly</div><div>Storage controllers: NVMe / SATA OK</div><div>No driver warning triangles</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Current PSU: 300W OEM (No 8-pin PCIe GPU power lead)</div><div>Monitors: 1x 1080p DisplayPort</div><div>Stock Room: No dedicated GPUs held at 1st-Line</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>IPv4: 10.10.20.88 (DHCP) &bull; Mask: 255.255.255.0</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>System Log: Normal</div><div>DHCP / DNS Client: Running</div><div>Windows Defender: Active, up to date</div></div>"}}, "expectedType": "Service Request", "expectedDomain": "Hardware", "expectedPriority": "P5", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> IT Procurement / Tier 2 Hardware Team (requires PSU + GPU purchase & install)", "requiredKbId": null, "targets": [{"value": "Resolve: Issue a DisplayPort splitter cable for 3D CAD rendering", "text": "Resolve: Issue a DisplayPort splitter cable for 3D CAD rendering"}, {"value": "Redirect -> IT Procurement / Tier 2 Hardware Team (requires PSU + GPU purchase & install)", "text": "Redirect -> IT Procurement / Tier 2 Hardware Team (requires PSU + GPU purchase & install)"}, {"value": "Redirect -> Security / SOC Team", "text": "Redirect -> Security / SOC Team"}], "explain": "P5 Hardware Upgrade Service Request requiring GPU/PSU procurement and Tier 2 installation — 1st-Line cannot fulfil from stock."}, {"id": "TKT-1611", "shortDesc": "Rogue open Wi-Fi SSID 'FreeOfficeWiFi' detected in Meeting Room 3", "caller": "Wireless IDS Alert", "callerRole": "Network Monitoring", "department": "Security", "callerEmail": "noc@netcom-training.co.uk", "channel": "Monitoring Alert", "assetId": "ASSET-SW-FLR2-P14", "symptoms": "Wireless controller flagged an unauthorised access point broadcasting an unencrypted SSID on Floor 2, connected to wall port Gi1/0/14.", "deviceType": "network", "tools": {"switch": {"name": "Switch / Port", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Switch SW-FLR2 Port Gi1/0/14: Active Link</div><div>MAC Table: Consumer router detected on Staff VLAN 20</div></div>"}, "wireless": {"name": "RF / Access Point", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Rogue SSID Detected: FreeOfficeWiFi (Open / No Encryption)</div><div>MAC OUI: TP-Link Consumer Router</div><div>Signal Peak: Meeting Room 3</div></div>"}, "hardware": {"name": "Cabling &amp; Physical", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Cat6 Patch Lead: Tested OK</div><div>Wall Jack RJ45 Pins: Intact</div><div>Link LED: Solid Green</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>IPv4: 10.10.20.88 (DHCP)</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "DHCP &amp; DNS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>DHCP Scope 10.10.20.x: Healthy</div><div>DNS Server 10.10.20.10: Resolving</div><div>Firewall Logs: Normal</div></div>"}}, "expectedType": "Security Incident", "expectedDomain": "Security", "expectedPriority": "P2", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> Network / Security Team (shut switch port Gi1/0/14 & confiscate rogue AP)", "requiredKbId": "KB-1651", "targets": [{"value": "Resolve: Connect your own laptop to FreeOfficeWiFi to test internet speed", "text": "Resolve: Connect your own laptop to FreeOfficeWiFi to test internet speed"}, {"value": "Redirect -> Network / Security Team (shut switch port Gi1/0/14 & confiscate rogue AP)", "text": "Redirect -> Network / Security Team (shut switch port Gi1/0/14 & confiscate rogue AP)"}, {"value": "Redirect -> Print Support Team", "text": "Redirect -> Print Support Team"}], "explain": "Unauthorised rogue wireless AP bridged to the corporate Staff VLAN (P2 Security Incident). KB-1651 requires escalating immediately to Network / Security to disable port Gi1/0/14 and remove the device."}, {"id": "TKT-1601", "shortDesc": "Workstation WS-204 fails to boot after RAM upgrade (3 long beeps)", "caller": "Tariq Mahmood", "callerRole": "CAD Technician", "department": "Design", "callerEmail": "t.mahmood@netcom-training.co.uk", "channel": "Phone", "assetId": "ASSET-WS-204", "symptoms": "One user upgraded RAM on their desktop PC this morning. Pressing power spins the fans, emits 3 long POST beeps, and lights the amber DRAM Q-LED with no display output.", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>POST Result: FAILED (3 Long Beeps)</div><div>Motherboard Q-LED: DRAM Amber Solid</div><div>Display Output: No Signal (cannot reach OS)</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>[Tool Unavailable] &mdash; Device offline or powered off.</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Installed RAM: Slot A1 (16GB DDR5) + Slot A2 (16GB DDR5)</div><div>Note: Slot A2 latch slightly popped up on one end</div><div>PSU &amp; Fans: Spinning normally</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>[Tool Unavailable] &mdash; Device offline or powered off.</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>[Tool Unavailable] &mdash; Device offline or powered off.</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Hardware", "expectedPriority": "P4", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Reseat DDR5 modules in A2/B2 slots until latches click", "requiredKbId": "KB-1601", "targets": [{"value": "Resolve: Reseat DDR5 modules in A2/B2 slots until latches click", "text": "Resolve: Reseat DDR5 modules in A2/B2 slots until latches click"}, {"value": "Resolve: Clear CMOS jumper and replace graphics card", "text": "Resolve: Clear CMOS jumper and replace graphics card"}, {"value": "Redirect -> Tier 2 Server Team", "text": "Redirect -> Tier 2 Server Team"}, {"value": "Redirect -> Security / SOC Team", "text": "Redirect -> Security / SOC Team"}], "explain": "Single desktop workstation (P4 Incident) with unseated DDR5 RAM causing 3 long POST beeps and an amber DRAM Q-LED. KB-1601 confirms reseating into slots A2/B2 resolves it at Tier 1."}, {"id": "TKT-1617", "shortDesc": "Hypervisor host HV-01 at 99% RAM; 6 Finance VMs frozen", "caller": "Monitoring Alert", "callerRole": "Infrastructure Alert", "department": "Finance", "callerEmail": "alerts@netcom-training.co.uk", "channel": "Monitoring Alert", "assetId": "ASSET-HV-01", "symptoms": "Departmental hypervisor HV-01 hit 99% memory commitment and 0 GB datastore free space, pausing 6 Finance virtual machines.", "deviceType": "server", "tools": {"raid": {"name": "RAID / Storage", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>PERC Controller: Optimal</div><div>Virtual Disk 0 (RAID 5): 3/3 Drives Online</div><div>SMART Health: All drives Good</div></div>"}, "hypervisor": {"name": "Hypervisor / VMs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Host HV-01 RAM: 127.4 / 128 GB (99.5% Committed)</div><div>Datastore Free Space: 0.2 GB (Snapshots bloated)</div><div>Affected Guests: 6 Finance VMs paused/unresponsive</div></div>"}, "hardware": {"name": "Server Hardware", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Redundant PSUs: PSU1 OK, PSU2 OK</div><div>Drive Bays 0-5: Green status LEDs</div><div>Rack Airflow: 23 C intake</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>NIC Teaming: Active (10 Gbps)</div><div>IPv4: 10.10.10.25 (Static) &bull; GW: 10.10.10.1</div></div>"}, "services": {"name": "Server Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>System Log: No critical faults</div><div>DHCP / File Services: Running</div><div>Backup Agent: Last job OK</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Virtual & Cloud", "expectedPriority": "P2", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> Server / Infrastructure Team (host RAM/datastore exhausted; consolidate snapshots)", "requiredKbId": "KB-1681", "targets": [{"value": "Resolve: Delete the 6 Finance VMs to free disk space", "text": "Resolve: Delete the 6 Finance VMs to free disk space"}, {"value": "Redirect -> Server / Infrastructure Team (host RAM/datastore exhausted; consolidate snapshots)", "text": "Redirect -> Server / Infrastructure Team (host RAM/datastore exhausted; consolidate snapshots)"}, {"value": "Redirect -> Print Support Team", "text": "Redirect -> Print Support Team"}], "explain": "6 departmental Finance VMs paused due to exhausted hypervisor RAM/datastore (P2 Incident). KB-1681 states 1st-Line must never delete live VM files — escalate to Server / Infrastructure."}, {"id": "TKT-1602", "shortDesc": "Configure static IP 10.10.20.220 on new Ricoh IM C3000 MFD", "caller": "Hannah Price", "callerRole": "Facilities Coordinator", "department": "Operations", "callerEmail": "h.price@netcom-training.co.uk", "channel": "Service Portal", "assetId": "ASSET-PRN-309", "srForm": {"Request Reference": "REQ-SR-4412 (Approved by Facilities Lead)", "Device & Location": "New Ricoh IM C3000 MFD — 2nd Floor Copy Hub", "Provided IPv4 Address": "10.10.20.220", "Provided Subnet / Gateway": "255.255.255.0 / 10.10.20.1", "Requested Task": "Verify IP availability, enter static IP at MFD panel, and confirm queue."}, "symptoms": "Standard Service Request form submitted to assign static IP 10.10.20.220 to a newly delivered Ricoh MFD before staff start using it.", "deviceType": "printer", "tools": {"printer": {"name": "MFD Status", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>New Unit: Ricoh IM C3000 (ASSET-PRN-309)</div><div>Current IP: 0.0.0.0 (Unconfigured)</div><div>Warning: Confirm provided IP is free in CLI before applying!</div></div>"}, "driver": {"name": "Spooler &amp; Driver", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Print Spooler Service: Running</div><div>Active Driver: Ricoh PCL6 Universal</div><div>Queue Jobs: 0 stuck</div></div>"}, "hardware": {"name": "Fuser &amp; Rollers", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Paper Path: Clear (no jammed sheets)</div><div>Fuser Unit: 185 C (Normal)</div><div>Transfer Belt &amp; Pickup Rollers: Clean</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>Workstation IP: 10.10.20.88</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}}, "cliResponses": {"ping 10.10.20.220": ["Pinging 10.10.20.220 with 32 bytes of data:", "Reply from 10.10.20.220: bytes=32 time=1ms TTL=64", "Reply from 10.10.20.220: bytes=32 time=1ms TTL=64", "WARNING: 10.10.20.220 is ALREADY active on MFD-FLOOR2!"]}, "expectedType": "Service Request", "expectedDomain": "Print / MFD", "expectedPriority": "P5", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> Network Team (10.10.20.220 already in use; request new free static IP)", "requiredKbId": "KB-1606", "targets": [{"value": "Resolve: Enter 10.10.20.220 directly into Ricoh System Settings", "text": "Resolve: Enter 10.10.20.220 directly into Ricoh System Settings"}, {"value": "Redirect -> Network Team (10.10.20.220 already in use; request new free static IP)", "text": "Redirect -> Network Team (10.10.20.220 already in use; request new free static IP)"}, {"value": "Redirect -> Hardware Warranty Vendor", "text": "Redirect -> Hardware Warranty Vendor"}], "explain": "P5 Service Request with a trap: KB-1606 requires pinging the supplied IP first. Ping 10.10.20.220 replies (already in use!), so you must return the SR to the Network Team for a clean IP."}, {"id": "TKT-1615", "shortDesc": "Warehouse tablet touch taps register 2 cm off target", "caller": "Samira Ali", "callerRole": "Stock Controller", "department": "Warehouse", "callerEmail": "s.ali@netcom-training.co.uk", "channel": "Walk-up", "assetId": "ASSET-TAB-09", "symptoms": "One barcode-scanning tablet registers touches inaccurately. Screen is flat against the frame and feels cool.", "deviceType": "mobile", "tools": {"mdm": {"name": "MDM / Account", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Device Enrolment: Pending / Supervised</div><div>Work Email Profile: Autodiscover Ready</div><div>Passcode &amp; Encryption: Enforced</div></div>"}, "display": {"name": "Screen &amp; Touch", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Chassis / Screen: Flat and cool (no battery swelling)</div><div>Screen Protector: Thick tempered film peeling with trapped dust/bubbles</div><div>Digitiser: Calibration offset detected</div></div>"}, "battery": {"name": "Battery &amp; Port", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Battery Health: 91% &bull; Temp: 28 C (Normal)</div><div>Diagnostic Code: None</div></div>"}, "wireless": {"name": "Wi-Fi &amp; Cellular", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Corporate Wi-Fi: Netcom-Staff Ready</div><div>5G / LTE Signal: 4/5 bars</div><div>Bluetooth: Enabled</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Diagnostic Ping from AP Controller:</div><div>DHCP Lease Pool: Available</div><div>MDM Gateway Reachable: Yes</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Laptop & Mobile", "expectedPriority": "P4", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Remove peeling protector, clean glass & recalibrate digitiser", "requiredKbId": null, "targets": [{"value": "Resolve: Remove peeling protector, clean glass & recalibrate digitiser", "text": "Resolve: Remove peeling protector, clean glass & recalibrate digitiser"}, {"value": "Resolve: Quarantine device in hazardous battery bin", "text": "Resolve: Quarantine device in hazardous battery bin"}, {"value": "Redirect -> Tier 2 Server Team", "text": "Redirect -> Tier 2 Server Team"}], "explain": "Single tablet with flat/cool chassis and a peeling protector (P4 Incident) — not a swollen battery; clean glass and recalibrate digitiser at Tier 1."}, {"id": "TKT-1606", "shortDesc": "New starter iPhone 15 corporate Wi-Fi & email setup", "caller": "Chloe Bennett", "callerRole": "HR Advisor", "department": "Human Resources", "callerEmail": "c.bennett@netcom-training.co.uk", "channel": "Service Portal", "assetId": "ASSET-MOB-412", "srForm": {"Request Reference": "REQ-SR-4419 (Approved by HR Director)", "New Starter": "Oliver Grant (Sales Executive)", "Device": "Company-issued Apple iPhone 15 (ASSET-MOB-412)", "Requested Services": "Enrol in MDM, connect to Netcom-Staff Wi-Fi, configure corporate Outlook via Autodiscover."}, "symptoms": "Approved onboarding Service Request for a new starter's company iPhone prior to their Monday start date.", "deviceType": "mobile", "tools": {"mdm": {"name": "MDM / Account", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>User Account: o.grant@netcom-training.co.uk (Active)</div><div>MDM Profile: Ready for QR enrolment</div><div>Exchange Autodiscover: Enabled</div></div>"}, "display": {"name": "Screen &amp; Touch", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Digitiser Test: Responsive across all zones</div><div>Screen Protector: Clean, no air bubbles</div><div>Chassis / Frame: Flat and cool</div></div>"}, "battery": {"name": "Battery &amp; Port", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Battery Health: 96% &bull; Temp: 29 C</div><div>Lightning / USB-C Port: Clean, pins intact</div><div>Charging Current: Normal</div></div>"}, "wireless": {"name": "Wi-Fi &amp; Cellular", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Corporate Wi-Fi: Netcom-Staff Ready</div><div>5G / LTE Signal: 4/5 bars</div><div>Bluetooth: Enabled</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Diagnostic Ping from AP Controller:</div><div>DHCP Lease Pool: Available</div><div>MDM Gateway Reachable: Yes</div></div>"}}, "expectedType": "Service Request", "expectedDomain": "Laptop & Mobile", "expectedPriority": "P5", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Enrol iPhone in MDM, join Netcom-Staff Wi-Fi & sync email via Autodiscover", "requiredKbId": null, "targets": [{"value": "Resolve: Enrol iPhone in MDM, join Netcom-Staff Wi-Fi & sync email via Autodiscover", "text": "Resolve: Enrol iPhone in MDM, join Netcom-Staff Wi-Fi & sync email via Autodiscover"}, {"value": "Redirect -> Security / SOC Team", "text": "Redirect -> Security / SOC Team"}, {"value": "Redirect -> Network Cabling Team", "text": "Redirect -> Network Cabling Team"}], "explain": "Standard P5 onboarding Service Request with an active account and Autodiscover ready — 1st-Line resolves directly."}, {"id": "TKT-1610", "shortDesc": "Provision isolated sandbox VM with 2 vCPU & 8 GB RAM for lab", "caller": "David Kim", "callerRole": "IT Instructor", "department": "Training", "callerEmail": "d.kim@netcom-training.co.uk", "channel": "Service Portal", "assetId": "ASSET-HV-LAB02", "srForm": {"Request Reference": "REQ-SR-4425 (Approved by Curriculum Lead)", "Target Host": "Training Host HV-LAB02 (64 GB RAM free, 12 cores free)", "Requested VM Spec": "2 vCPU, 8 GB RAM, 80 GB virtual disk, Internal-Only Virtual Switch", "Purpose": "Isolated Core 1 testing sandbox with no corporate LAN access."}, "symptoms": "Approved Service Request to spin up an isolated sandbox VM on training host HV-LAB02.", "deviceType": "server", "tools": {"raid": {"name": "RAID / Storage", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>PERC Controller: Optimal</div><div>Virtual Disk 0 (RAID 5): 3/3 Drives Online</div><div>SMART Health: All drives Good</div></div>"}, "hypervisor": {"name": "Hypervisor / VMs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Host HV-LAB02: Type-2/Type-1 Hypervisor Ready</div><div>Free Resources: 12 vCPU, 42 GB RAM, 1.2 TB NVMe</div><div>Virtual Switches: External (LAN) &amp; Internal-Only (Isolated)</div></div>"}, "hardware": {"name": "Server Hardware", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Redundant PSUs: PSU1 OK, PSU2 OK</div><div>Drive Bays 0-5: Green status LEDs</div><div>Rack Airflow: 23 C intake</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>NIC Teaming: Active (10 Gbps)</div><div>IPv4: 10.10.10.25 (Static) &bull; GW: 10.10.10.1</div></div>"}, "services": {"name": "Server Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>System Log: No critical faults</div><div>DHCP / File Services: Running</div><div>Backup Agent: Last job OK</div></div>"}}, "expectedType": "Service Request", "expectedDomain": "Virtual & Cloud", "expectedPriority": "P5", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Create VM with 2 vCPU / 8 GB RAM bound to Internal-Only vSwitch", "requiredKbId": "KB-1646", "targets": [{"value": "Resolve: Create VM with 2 vCPU / 8 GB RAM bound to Internal-Only vSwitch", "text": "Resolve: Create VM with 2 vCPU / 8 GB RAM bound to Internal-Only vSwitch"}, {"value": "Resolve: Bridge VM directly to Production Finance VLAN", "text": "Resolve: Bridge VM directly to Production Finance VLAN"}, {"value": "Redirect -> Hardware Procurement", "text": "Redirect -> Hardware Procurement"}], "explain": "Approved P5 Virtualisation Service Request. Host resources are available; KB-1646 specifies binding to the Internal-Only virtual switch for isolation."}, {"id": "TKT-1612", "shortDesc": "Desktop PC WS-114 shuts down after 10 minutes; CPU at 98 C", "caller": "Owen Hughes", "callerRole": "Video Editor", "department": "Marketing", "callerEmail": "o.hughes@netcom-training.co.uk", "channel": "Phone", "assetId": "ASSET-WS-114", "symptoms": "One Marketing PC powers off abruptly whenever rendering video. Case feels hot and no fan noise is heard from the CPU cooler.", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>CPU Package Temp: 98 C (Thermal Trip Threshold)</div><div>CPU_FAN Header RPM: 0 RPM (Fan Stall Warning)</div><div>Last Shutdown Reason: Thermal Protection</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Display &amp; Network adapters: Working properly</div><div>Storage controllers: NVMe / SATA OK</div><div>No driver warning triangles</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>CPU Cooler Fan: Blades seized / cable unseated from CPU_FAN</div><div>PSU Rails: +12V / +5V Normal</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>IPv4: 10.10.20.88 (DHCP) &bull; Mask: 255.255.255.0</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>System Log: Normal</div><div>DHCP / DNS Client: Running</div><div>Windows Defender: Active, up to date</div></div>"}}, "expectedType": "Incident", "expectedDomain": "Hardware", "expectedPriority": "P4", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Reconnect or replace CPU cooler fan & verify safe idle temps", "requiredKbId": null, "targets": [{"value": "Resolve: Reconnect or replace CPU cooler fan & verify safe idle temps", "text": "Resolve: Reconnect or replace CPU cooler fan & verify safe idle temps"}, {"value": "Resolve: Disable thermal shutdown in BIOS", "text": "Resolve: Disable thermal shutdown in BIOS"}, {"value": "Redirect -> Network Team", "text": "Redirect -> Network Team"}], "explain": "Single desktop workstation (P4 Incident). Zero CPU fan RPM and 98 C thermal trips indicate a failed/unseated CPU fan — straightforward Tier 1 hardware repair."}, {"id": "TKT-1616", "shortDesc": "Single PC showing fake virus pop-ups & hijacked browser", "caller": "Gareth Owen", "callerRole": "Admin Assistant", "department": "Admin", "callerEmail": "g.owen@netcom-training.co.uk", "channel": "Phone", "assetId": "ASSET-WS-055", "screenshot": {"src": "images/l16_err_adware.jpg", "title": "User Screenshot (TKT-1616): Fake Virus Browser Pop-Up", "caption": "Browser on ASSET-WS-055 displaying a fake '14 Threats Found' scareware banner and unwanted PDF toolbar."}, "symptoms": "One admin PC keeps opening fake 'Your PC is infected!' browser tabs after user installed a free PDF toolbar yesterday.", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>UEFI Firmware: v2403 &bull; Secure Boot: Enabled</div><div>POST Status: Normal</div><div>CPU Temp: 44 C &bull; Fan: 1,420 RPM</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Display &amp; Network adapters: Working properly</div><div>Storage controllers: NVMe / SATA OK</div><div>No driver warning triangles</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>PSU Rails: +12V / +5V / +3.3V Normal</div><div>Chassis Fans &amp; Heatsink: Clean</div><div>Cables &amp; DIMMs: Seated</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>IPv4: 10.10.20.88 (DHCP) &bull; Mask: 255.255.255.0</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Defender Scan: PUP/Adware.PDFToolbar detected (contained to browser)</div><div>Network / netstat: No C2 ports or lateral spread</div><div>Account: Standard user (no admin rights)</div></div>"}}, "expectedType": "Security Incident", "expectedDomain": "Security", "expectedPriority": "P4", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Remove malicious browser extension, run full Defender scan & reset browser", "requiredKbId": null, "targets": [{"value": "Resolve: Remove malicious browser extension, run full Defender scan & reset browser", "text": "Resolve: Remove malicious browser extension, run full Defender scan & reset browser"}, {"value": "Redirect -> Network Cabling Team", "text": "Redirect -> Network Cabling Team"}, {"value": "Redirect -> Facilities / Printer Vendor", "text": "Redirect -> Facilities / Printer Vendor"}], "explain": "Contained browser adware on a single standard-user PC with no lateral spread (P4 Security Incident). Remove the extension, run Defender, and reset browser settings."}, {"id": "TKT-1604", "shortDesc": "Finance laptop clicked fake invoice link; outbound port 4444 active", "caller": "Priya Patel", "callerRole": "Payroll Officer", "department": "Finance", "callerEmail": "p.patel@netcom-training.co.uk", "channel": "Phone", "assetId": "ASSET-LPT-119", "symptoms": "User opened an urgent PDF invoice email and entered their Microsoft 365 password on a pop-up page. Laptop now has an active unknown outbound connection.", "deviceType": "laptop", "tools": {"battery": {"name": "Power &amp; Battery", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Battery Health: 92% (118 cycles)</div><div>Chassis &amp; Trackpad: Flat, normal temperature</div><div>AC Adapter: 65W USB-C PD Connected</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Intel Wi-Fi 6E &amp; Bluetooth: Working properly</div><div>Touchpad / HID &amp; Display: OK</div><div>No driver errors</div></div>"}, "wireless": {"name": "Wi-Fi &amp; VPN", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>SSID: Netcom-Staff (5 GHz, WPA2-Enterprise)</div><div>Signal: -56 dBm &bull; VPN Client: Ready</div><div>Link Speed: 866 Mbps</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig</div><div>Wi-Fi IPv4: 10.10.20.114 (DHCP)</div><div>Gateway: 10.10.20.1 &bull; DNS: 10.10.20.10</div></div>"}, "services": {"name": "Security / Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Defender Alert: Suspicious PowerShell script blocked/pending</div><div>netstat -a: TCP 10.10.20.114:51822 -> 185.220.101.9:4444 ESTABLISHED</div><div>User entered M365 credentials on lookalike domain</div></div>"}}, "cliResponses": {"netstat -a": ["TCP 10.10.20.114:51822  185.220.101.9:4444  ESTABLISHED  [unknown_agent.exe]"]}, "expectedType": "Security Incident", "expectedDomain": "Security", "expectedPriority": "P1", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> Security / SOC Team (isolate laptop from network & revoke M365 session)", "requiredKbId": "KB-1616", "targets": [{"value": "Resolve: Clear browser cache and ask user to ignore the email", "text": "Resolve: Clear browser cache and ask user to ignore the email"}, {"value": "Redirect -> Security / SOC Team (isolate laptop from network & revoke M365 session)", "text": "Redirect -> Security / SOC Team (isolate laptop from network & revoke M365 session)"}, {"value": "Redirect -> Print / Facilities Team", "text": "Redirect -> Print / Facilities Team"}], "explain": "Active credential theft + outbound C2 connection on port 4444 on a Finance payroll laptop (P1 Security Incident). Follow KB-1616: disconnect from Wi-Fi/LAN immediately and escalate to Security / SOC."}, {"id": "TKT-1608", "shortDesc": "Single reception PC loads internal IP sites but no domain names", "caller": "Megan Brooks", "callerRole": "Receptionist", "department": "Front Desk", "callerEmail": "m.brooks@netcom-training.co.uk", "channel": "Phone", "assetId": "ASSET-WS-012", "screenshot": {"src": "images/l16_err_dns.jpg", "title": "User Screenshot (TKT-1608): DNS_PROBE_FINISHED_BAD_CONFIG", "caption": "Microsoft Edge on ASSET-WS-012 fails to resolve bbc.co.uk with DNS_PROBE_FINISHED_BAD_CONFIG."}, "symptoms": "One reception PC cannot open any websites by name (e.g. bbc.co.uk), though pinging external IP 8.8.8.8 succeeds.", "deviceType": "desktop", "tools": {"post": {"name": "POST / BIOS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>UEFI Firmware: v2403 &bull; Secure Boot: Enabled</div><div>POST Status: Normal</div><div>CPU Temp: 44 C &bull; Fan: 1,420 RPM</div></div>"}, "devmgr": {"name": "Device Manager", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Display &amp; Network adapters: Working properly</div><div>Storage controllers: NVMe / SATA OK</div><div>No driver warning triangles</div></div>"}, "hardware": {"name": "Hardware / PSU", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>PSU Rails: +12V / +5V / +3.3V Normal</div><div>Chassis Fans &amp; Heatsink: Clean</div><div>Cables &amp; DIMMs: Seated</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig /all</div><div>IPv4: 10.10.20.45 (Static)</div><div>Gateway: 10.10.20.1 &bull; DNS Server: 10.10.20.99 (Unreachable)</div></div>"}, "services": {"name": "Event Logs", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>System Log: Normal</div><div>DHCP / DNS Client: Running</div><div>Windows Defender: Active, up to date</div></div>"}}, "cliResponses": {"ipconfig /all": ["IPv4 Address: 10.10.20.45 (Static)", "Default Gateway: 10.10.20.1", "DNS Servers: 10.10.20.99"], "nslookup bbc.co.uk": ["DNS request timed out.", "Server: UnKnown (10.10.20.99)", "*** Request to UnKnown timed out"], "ping 10.10.20.1": ["Reply from 10.10.20.1: bytes=32 time=1ms TTL=64"]}, "expectedType": "Incident", "expectedDomain": "Networking", "expectedPriority": "P4", "expectedRouting": "Resolve", "expectedTarget": "Resolve: Correct DNS server IP to 10.10.20.10 (or enable DHCP DNS)", "requiredKbId": null, "targets": [{"value": "Resolve: Correct DNS server IP to 10.10.20.10 (or enable DHCP DNS)", "text": "Resolve: Correct DNS server IP to 10.10.20.10 (or enable DHCP DNS)"}, {"value": "Redirect -> ISP Fibre Fault Team", "text": "Redirect -> ISP Fibre Fault Team"}, {"value": "Redirect -> Security / SOC Team", "text": "Redirect -> Security / SOC Team"}], "explain": "Single workstation (P4 Incident). IP connectivity works, but DNS points to an invalid static IP (10.10.20.99 instead of 10.10.20.10) — quick Tier 1 fix."}, {"id": "TKT-1603", "shortDesc": "Entire Accounts floor (18 PCs) stuck on 169.254.x.x APIPA addresses", "caller": "Martin Shaw", "callerRole": "Finance Manager", "department": "Accounts", "callerEmail": "m.shaw@netcom-training.co.uk", "channel": "Phone", "assetId": "ASSET-FLR1-LAN", "symptoms": "All 18 workstations across the Accounts department lost network shares and internet access after rebooting at 09:00. Every PC shows an APIPA address.", "deviceType": "network", "tools": {"switch": {"name": "Switch / Port", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Core Switch SW-FLR2: Up</div><div>Port Gi1/0/14: Link Up (1000 Mbps)</div><div>VLAN Assignment: VLAN 20 (Staff)</div></div>"}, "wireless": {"name": "RF / Access Point", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Controller Status: 14 Managed APs Online</div><div>Channel 36/149 (5 GHz): Clean</div><div>Rogue SSID Alerts: None</div></div>"}, "hardware": {"name": "Cabling &amp; Physical", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>Cat6 Patch Lead: Tested OK</div><div>Wall Jack RJ45 Pins: Intact</div><div>Link LED: Solid Green</div></div>"}, "network": {"name": "Network / CLI", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>C:\\&gt; ipconfig /all</div><div>DHCP Enabled: Yes</div><div>Autoconfiguration IPv4: 169.254.42.19 (APIPA)</div><div>Default Gateway: (blank)</div></div>"}, "services": {"name": "DHCP &amp; DNS", "html": "<div class=\"p-3.5 bg-slate-950 rounded-xl border border-slate-800 space-y-1 font-mono text-[11px] text-white min-h-[165px]\"><div>DHCP Server 10.10.20.10: Pool 10.10.20.50-200 = 100% EXHAUSTED</div><div>DHCP Lease Requests: Timing out across VLAN 20</div><div>18 Accounts PCs affected simultaneously</div></div>"}}, "cliResponses": {"ipconfig /all": ["Autoconfiguration IPv4 Address: 169.254.42.19", "DHCP Enabled: Yes", "Default Gateway: (blank)"], "ipconfig /renew": ["An error occurred while renewing interface Ethernet: unable to contact your DHCP server. Request has timed out."]}, "expectedType": "Incident", "expectedDomain": "Networking", "expectedPriority": "P2", "expectedRouting": "Redirect", "expectedTarget": "Redirect -> Network Team (DHCP server pool exhausted across Accounts floor)", "requiredKbId": null, "targets": [{"value": "Resolve: Run ipconfig /renew on one workstation", "text": "Resolve: Run ipconfig /renew on one workstation"}, {"value": "Redirect -> Network Team (DHCP server pool exhausted across Accounts floor)", "text": "Redirect -> Network Team (DHCP server pool exhausted across Accounts floor)"}, {"value": "Redirect -> Hardware Warranty Vendor", "text": "Redirect -> Hardware Warranty Vendor"}], "explain": "Entire department impacted (P2 Incident). Diagnostics show the central DHCP scope is 100% exhausted and /renew times out, so escalate to the Network Team."}]};
+    const CLI_CMDS = ['ipconfig', 'ipconfig /all', 'ipconfig /release', 'ipconfig /renew', 'ping 10.10.20.1', 'ping 10.10.20.220', 'nslookup bbc.co.uk', 'netstat -a', 'cls', 'help'];
+
+    const ST = {
+        selectedIdx: 0,
+        activeRecordTab: 'details',
+        activeToolKey: '',
+        kbSearch: '',
+        kbCategory: 'All',
+        kbFeedback: '',
+        cliTimers: [],
+        answers: Q.incidents.map(() => ({
+            ticketType: '', domain: '', priority: '', routing: '', target: '', attachedKb: '',
+            cliHistory: [], cliHistIdx: -1
+        }))
+    };
+
+    function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function clearTimers() {
+        ST.cliTimers.forEach(id => clearTimeout(id));
+        ST.cliTimers = [];
+    }
+
+    window.sn16ToggleGuide = function (which) {
+        const el = document.getElementById(LAB_ID + '-' + which);
+        if (el) el.classList.toggle('hidden');
+    };
+
+    window.sn16ResetQueue = function () {
+        clearTimers();
+        ST.selectedIdx = 0;
+        ST.activeRecordTab = 'details';
+        ST.activeToolKey = '';
+        ST.kbSearch = '';
+        ST.kbCategory = 'All';
+        ST.kbFeedback = '';
+        ST.answers = Q.incidents.map(() => ({
+            ticketType: '', domain: '', priority: '', routing: '', target: '', attachedKb: '',
+            cliHistory: [], cliHistIdx: -1
+        }));
+        const valEl = document.getElementById(LAB_ID + '-validation');
+        if (valEl) valEl.classList.add('hidden');
+        renderQueue();
+    };
+
+    function getFilteredTargets(inc, routing) {
+        if (!routing) return inc.targets;
+        return inc.targets.filter(t => {
+            if (routing === 'Resolve') return t.text.startsWith('Resolve:');
+            if (routing === 'Redirect') return t.text.startsWith('Redirect ->');
+            return true;
+        });
+    }
+
+    function isKbUnlocked(inc, ans) {
+        if (!inc.requiredKbId) return true;
+        return ans.attachedKb === inc.requiredKbId;
+    }
+
+    window.sn16SelectTicket = function (idx) {
+        clearTimers();
+        ST.selectedIdx = idx;
+        ST.kbFeedback = '';
+        const inc = Q.incidents[idx];
+        const toolKeys = Object.keys(inc.tools);
+        if (!toolKeys.includes(ST.activeToolKey)) ST.activeToolKey = toolKeys[0];
+        renderQueue();
+    };
+
+    window.sn16SwitchTab = function (tab) {
+        ST.activeRecordTab = tab;
+        renderDetail();
+    };
+
+    window.sn16SwitchTool = function (toolKey) {
+        ST.activeToolKey = toolKey;
+        renderDetail();
+    };
+
+    window.sn16UpdateField = function (field, val) {
+        const inc = Q.incidents[ST.selectedIdx];
+        const ans = ST.answers[ST.selectedIdx];
+        ans[field] = val;
+        if (field === 'routing') {
+            const valid = getFilteredTargets(inc, val).map(t => t.value);
+            if (!valid.includes(ans.target)) ans.target = '';
+        }
+        renderQueue();
+    };
+
+    window.sn16SetKbSearch = function (q) {
+        ST.kbSearch = q;
+        renderKbList();
+    };
+
+    window.sn16SetKbCategory = function (cat) {
+        ST.kbCategory = cat;
+        renderKbList();
+    };
+
+    window.sn16AttachKb = function (kbId) {
+        const inc = Q.incidents[ST.selectedIdx];
+        const ans = ST.answers[ST.selectedIdx];
+        if (ans.attachedKb === kbId) {
+            ans.attachedKb = '';
+            ST.kbFeedback = `Removed ${kbId} from ${inc.id}.`;
+        } else {
+            ans.attachedKb = kbId;
+            ST.kbFeedback = `Attached ${kbId} to ${inc.id}.`;
+        }
+        renderQueue();
+    };
+
+    function getCliOutput(inc, rawCmd) {
+        const cmd = rawCmd.trim().toLowerCase();
+        const custom = inc.cliResponses || {};
+        const defaults = {
+            'ipconfig': ['Windows IP Configuration', 'Ethernet adapter Ethernet:', '   IPv4 Address . . . : 10.10.20.88 (DHCP)', '   Subnet Mask  . . . : 255.255.255.0', '   Default Gateway  . : 10.10.20.1'],
+            'ipconfig /all': ['Windows IP Configuration', '   Host Name  . . . . : NETCOM-WS01', '   DHCP Enabled . . . : Yes', '   IPv4 Address . . . : 10.10.20.88(Preferred)', '   Default Gateway  . : 10.10.20.1', '   DNS Servers  . . . : 10.10.20.10'],
+            'ipconfig /release': ['Windows IP Configuration', '   IPv4 address released. Adapter currently has no IP lease.'],
+            'ipconfig /renew': ['Windows IP Configuration', '   IPv4 Address . . . : 10.10.20.88', '   Default Gateway  . : 10.10.20.1'],
+            'ping 10.10.20.1': ['Pinging 10.10.20.1 with 32 bytes of data:', 'Reply from 10.10.20.1: bytes=32 time=1ms TTL=64', 'Reply from 10.10.20.1: bytes=32 time=1ms TTL=64'],
+            'ping 10.10.20.220': ['Pinging 10.10.20.220 with 32 bytes of data:', 'Reply from 10.10.20.220: bytes=32 time=1ms TTL=64 (MFD-FLOOR2 Active)'],
+            'nslookup bbc.co.uk': ['Server:  dc01.netcom.local', 'Address:  10.10.20.10', 'Non-authoritative answer:', 'Name:    bbc.co.uk', 'Address:  151.101.0.81'],
+            'netstat -a': ['Active Connections', '  Proto  Local Address          Foreign Address        State', '  TCP    10.10.20.88:50112      10.10.20.10:445        ESTABLISHED'],
+            'help': ['Available commands: ' + CLI_CMDS.join(', ')]
+        };
+        if (custom[cmd]) return custom[cmd];
+        if (defaults[cmd]) return defaults[cmd];
+        if (cmd.startsWith('ping ')) return ['Pinging ' + rawCmd.trim().slice(5) + ' with 32 bytes of data:', 'Request timed out.'];
+        return ["'" + rawCmd.trim() + "' is not recognized. Type 'help' for commands."];
+    }
+
+    window.sn16RunCli = function (presetCmd) {
+        const inc = Q.incidents[ST.selectedIdx];
+        const ans = ST.answers[ST.selectedIdx];
+        const inp = document.getElementById(LAB_ID + '-cli-input');
+        const raw = presetCmd || (inp ? inp.value : '');
+        const cmd = raw.trim();
+        if (!cmd) return;
+        if (cmd.toLowerCase() === 'cls') {
+            ans.cliHistory = [];
+            ans.cliHistIdx = -1;
+            renderDetail();
+            return;
+        }
+        const lines = getCliOutput(inc, cmd);
+        ans.cliHistory.push({ cmd, lines, pending: true });
+        ans.cliHistIdx = -1;
+        if (inp) inp.value = '';
+        renderDetail();
+        const entry = ans.cliHistory[ans.cliHistory.length - 1];
+        const tid = setTimeout(() => {
+            entry.pending = false;
+            renderDetail();
+        }, 260);
+        ST.cliTimers.push(tid);
+    };
+
+    window.sn16ClearCli = function () {
+        clearTimers();
+        const ans = ST.answers[ST.selectedIdx];
+        ans.cliHistory = [];
+        ans.cliHistIdx = -1;
+        renderDetail();
+    };
+
+    function renderKbList() {
+        const ans = ST.answers[ST.selectedIdx];
+        const listEl = document.getElementById(LAB_ID + '-kblist');
+        if (!listEl) return;
+        const term = (ST.kbSearch || '').trim().toLowerCase();
+        const cat = ST.kbCategory || 'All';
+        const articles = Q.kbArticles.filter(a => {
+            if (cat !== 'All' && a.category !== cat) return false;
+            if (!term) return true;
+            const blob = [a.id, a.category, a.title, a.tags, a.appliesTo || '', a.cause || '', (a.steps || []).join(' '), a.guidance || ''].join(' ').toLowerCase();
+            return blob.includes(term);
+        });
+        const countEl = document.getElementById(LAB_ID + '-kbcount');
+        if (countEl) countEl.textContent = `Showing ${articles.length} of ${Q.kbArticles.length} articles`;
+        if (!articles.length) {
+            listEl.innerHTML = '<div class="p-3 text-xs text-slate-400">No Knowledge Articles match your filter/search.</div>';
+            return;
+        }
+        listEl.innerHTML = articles.slice(0, 30).map(a => {
+            const stepsHtml = (a.steps && a.steps.length)
+                ? `<div class="space-y-1"><div class="text-[10px] font-mono uppercase text-sky-300">Procedure &amp; Checks</div><ol class="list-decimal pl-4 space-y-0.5 text-slate-300">${a.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`
+                : '';
+            return `<div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+                <div class="flex items-start justify-between gap-2 flex-wrap border-b border-slate-800/80 pb-2">
+                    <div class="space-y-0.5">
+                        <div>
+                            <span class="font-mono font-bold text-sky-300 mr-1.5">${a.id}</span>
+                            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px] mr-1.5">${a.category}</span>
+                            <span class="font-bold text-white">${a.title}</span>
+                        </div>
+                    </div>
+                </div>
+                <div><span class="text-[10px] font-mono uppercase text-amber-300">Applies To: </span><span class="text-slate-300">${a.appliesTo}</span></div>
+                <p class="text-slate-300 leading-relaxed"><span class="text-[10px] font-mono uppercase text-slate-400 mr-1">Cause:</span>${a.cause}</p>
+                ${stepsHtml}
+                <div class="text-[11px] font-mono text-slate-300 bg-slate-900/90 px-2.5 py-1.5 rounded border border-slate-800">Action Rule: <span class="text-white font-semibold">${a.guidance}</span></div>
+            </div>`;
+        }).join('') + (articles.length > 30 ? `<div class="p-2.5 text-center text-[11px] font-mono text-slate-400">Showing top 30 matches. Select a Category or type a keyword to narrow down (${articles.length} total matches).</div>` : '');
+    }
+
+    function renderQueue() {
+        const tbody = document.getElementById(LAB_ID + '-tbody');
+        const prog = document.getElementById(LAB_ID + '-progress');
+        if (!tbody) return;
+        let doneCount = 0;
+        tbody.innerHTML = Q.incidents.map((inc, idx) => {
+            const ans = ST.answers[idx];
+            const isComplete = ans.ticketType && ans.domain && ans.priority && ans.routing && ans.target;
+            if (isComplete) doneCount++;
+            const isSel = ST.selectedIdx === idx;
+            const stateBadge = isComplete
+                ? '<span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-bold text-[10px]">Triaged</span>'
+                : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px]">New</span>';
+            return `<tr onclick="sn16SelectTicket(${idx})" class="cursor-pointer transition ${isSel ? 'bg-slate-800/90 border-l-4 border-l-netcom-lime' : 'hover:bg-slate-800/40'}">
+                <td class="px-3 py-2.5 font-mono font-bold text-sky-300 whitespace-nowrap">${inc.id}</td>
+                <td class="px-3 py-2.5 text-white font-semibold">${inc.shortDesc}</td>
+                <td class="px-3 py-2.5 text-slate-300 text-[11px]">${inc.caller}<div class="text-[10px] text-slate-400">${inc.channel}</div></td>
+                <td class="px-3 py-2.5 font-mono text-[11px] text-purple-300">${ans.ticketType || '&mdash;'}</td>
+                <td class="px-3 py-2.5 font-mono text-[11px] text-slate-300">${ans.domain || '&mdash;'}</td>
+                <td class="px-3 py-2.5 font-mono text-[11px] text-slate-300">${ans.priority || '&mdash;'}</td>
+                <td class="px-3 py-2.5 font-mono text-[11px] ${ans.routing === 'Resolve' ? 'text-netcom-lime' : ans.routing === 'Redirect' ? 'text-sky-300' : 'text-slate-400'}">${ans.routing || '&mdash;'}</td>
+                <td class="px-3 py-2.5">${stateBadge}</td>
+            </tr>`;
+        }).join('');
+        if (prog) prog.textContent = `${doneCount} / ${Q.incidents.length} Triaged`;
+        renderDetail();
+    }
+
+    function renderDetail() {
+        const inc = Q.incidents[ST.selectedIdx];
+        const ans = ST.answers[ST.selectedIdx];
+        const container = document.getElementById(LAB_ID + '-detail');
+        if (!container) return;
+
+        const toolKeys = Object.keys(inc.tools);
+        if (!toolKeys.includes(ST.activeToolKey)) ST.activeToolKey = toolKeys[0];
+        if (ST.activeRecordTab === 'screenshot' && !inc.screenshot) ST.activeRecordTab = 'details';
+
+        const typeOpts = Q.types.map(t => `<option value="${t}" ${ans.ticketType === t ? 'selected' : ''}>${t}</option>`).join('');
+        const domainOpts = Q.domains.map(d => `<option value="${d}" ${ans.domain === d ? 'selected' : ''}>${d}</option>`).join('');
+        const prioOpts = [
+            ['P1', 'P1 - Critical: Whole Org / Safety'],
+            ['P2', 'P2 - High: Dept / Server / Rogue AP'],
+            ['P3', 'P3 - Medium: Team / Shared Resource'],
+            ['P4', 'P4 - Low: Single User Workstation'],
+            ['P5', 'P5 - Request: Planned Setup / Upgrade']
+        ].map(([v, l]) => `<option value="${v}" ${ans.priority === v ? 'selected' : ''}>${l}</option>`).join('');
+        const filteredTargets = getFilteredTargets(inc, ans.routing);
+        const targetOpts = filteredTargets.map(t => `<option value="${t.value}" ${ans.target === t.value ? 'selected' : ''}>${t.text}</option>`).join('');
+
+        let tabBody = '';
+        if (ST.activeRecordTab === 'details') {
+            const srBlock = inc.srForm ? `
+                <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/30 space-y-2">
+                    <div class="text-[10px] font-mono uppercase text-sky-300 font-bold">Submitted Request Form Details</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        ${Object.entries(inc.srForm).map(([k, v]) => `<div><span class="text-slate-400 font-mono text-[10px] block">${k}</span><span class="text-white font-semibold">${v}</span></div>`).join('')}
+                    </div>
+                </div>` : '';
+            tabBody = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1">
+                        <div class="text-[10px] font-mono uppercase text-slate-400">Caller &amp; Asset</div>
+                        <div class="font-bold text-white">${inc.caller}</div>
+                        <div class="text-slate-300">${inc.callerRole} (${inc.department})</div>
+                        <div class="text-sky-300 font-mono text-[11px]">${inc.callerEmail}</div>
+                        <div class="text-netcom-lime font-mono text-[11px]">Asset: ${inc.assetId}</div>
+                    </div>
+                    <div class="md:col-span-2 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 leading-relaxed space-y-2.5">
+                        <div>
+                            <div class="text-[10px] font-mono uppercase text-slate-400 mb-1">Reported Details / Symptoms</div>
+                            ${inc.symptoms}
+                        </div>
+                        ${srBlock}
+                    </div>
+                </div>`;
+        } else if (ST.activeRecordTab === 'screenshot' && inc.screenshot) {
+            const s = inc.screenshot;
+            const safeTitle = s.title.replace(/'/g, "\'");
+            const safeCap = s.caption.replace(/'/g, "\'");
+            tabBody = `
+                <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="text-xs font-bold text-white">${s.title}</div>
+                        <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30 font-mono text-[10px]">User Attachment</span>
+                    </div>
+                    <button type="button" onclick="openLightbox('${s.src}', '${safeTitle}', '${safeCap}')" class="group relative block w-full bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="${s.src}" alt="${s.caption}" class="w-full max-h-[380px] object-contain mx-auto rounded-lg group-hover:scale-[1.01] transition duration-300">
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/85 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <p class="text-xs text-slate-300">${s.caption}</p>
+                </div>`;
+        } else if (ST.activeRecordTab === 'tools') {
+            const toolTabsHtml = toolKeys.map(k => {
+                const active = ST.activeToolKey === k;
+                return `<button type="button" onclick="sn16SwitchTool('${k}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${active ? 'bg-netcom-lime text-netcom-dark' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">${inc.tools[k].name}</button>`;
+            }).join('');
+            const activeToolHtml = (inc.tools[ST.activeToolKey] && inc.tools[ST.activeToolKey].html) || '';
+            const cliLogHtml = ans.cliHistory.length
+                ? ans.cliHistory.map(item => `
+                    <div class="space-y-0.5">
+                        <div><span class="text-netcom-lime">C:\&gt;</span> <span class="text-white font-bold">${esc(item.cmd)}</span></div>
+                        ${item.pending ? '<div class="text-slate-400 italic">Executing command...</div>' : item.lines.map(l => `<div class="text-white whitespace-pre-wrap">${esc(l)}</div>`).join('')}
+                    </div>`).join('')
+                : '<div class="text-slate-400">Type a command (e.g. ipconfig /all, ping 10.10.20.220, nslookup bbc.co.uk, netstat -a) or click a preset above.</div>';
+            const quickBtns = CLI_CMDS.filter(c => c !== 'cls' && c !== 'help').map(c =>
+                `<button type="button" onclick="sn16RunCli('${c}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-mono text-[10px]">${c}</button>`
+            ).join('');
+            tabBody = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap gap-1.5">${toolTabsHtml}</div>
+                    ${activeToolHtml}
+                    <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2.5 font-mono text-[11px]">
+                        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800 pb-2">
+                            <span class="text-sky-300 font-bold">Live Diagnostic CLI (C:\&gt;)</span>
+                            <button type="button" onclick="sn16ClearCli()" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:text-white text-[10px]">Clear</button>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">${quickBtns}</div>
+                        <div class="max-h-40 overflow-y-auto space-y-2 bg-black/50 p-2.5 rounded border border-slate-800/80">${cliLogHtml}</div>
+                        <div class="flex gap-2">
+                            <input id="${LAB_ID}-cli-input" type="text" placeholder="Type CLI command and press Enter..." onkeydown="if(event.key==='Enter'){event.preventDefault();sn16RunCli();}" class="flex-1 bg-slate-900 border border-slate-700 rounded px-2.5 py-1.5 text-white text-xs focus:outline-none focus:border-netcom-lime">
+                            <button type="button" onclick="sn16RunCli()" class="px-3 py-1.5 rounded bg-netcom-lime text-netcom-dark font-bold text-xs">Run</button>
+                        </div>
+                    </div>
+                </div>`;
+        } else {
+            const catPills = ['All', ...Q.categories].map(c => {
+                const active = ST.kbCategory === c;
+                return `<button type="button" onclick="sn16SetKbCategory('${c}')" class="px-2.5 py-1 rounded-full font-mono text-[10px] border transition ${active ? 'bg-netcom-lime text-netcom-dark border-netcom-lime font-bold' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">${c}</button>`;
+            }).join('');
+            tabBody = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs text-slate-300">Search or filter all <strong class="text-white">100 Knowledge Articles</strong> as a reference resource &mdash; articles may or may not apply to a ticket, and no attachment is required.</div>
+                        <span id="${LAB_ID}-kbcount" class="text-[11px] font-mono text-sky-300"></span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">${catPills}</div>
+                    <input type="text" value="${esc(ST.kbSearch)}" oninput="sn16SetKbSearch(this.value)" placeholder="Search KB title, error code, symptom, or command..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-netcom-lime">
+                    <div id="${LAB_ID}-kblist" class="space-y-2.5 max-h-[420px] overflow-y-auto pr-1"></div>
+                </div>`;
+        }
+
+        const screenshotBtnHtml = inc.screenshot
+            ? `<button type="button" onclick="sn16SwitchTab('screenshot')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ST.activeRecordTab === 'screenshot' ? 'bg-sky-500 text-black' : 'bg-amber-500/20 text-amber-200 border border-amber-400/35 hover:bg-amber-500/30'}">View Attached Screenshot</button>`
+            : '';
+
+        container.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-800 pb-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-mono font-bold text-sky-300 text-sm">${inc.id}</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">${inc.assetId}</span>
+                    </div>
+                    <div class="text-white font-bold text-sm mt-0.5">${inc.shortDesc}</div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="sn16SwitchTab('details')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ST.activeRecordTab === 'details' ? 'bg-sky-500 text-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">Ticket Details</button>
+                    ${screenshotBtnHtml}
+                    <button type="button" onclick="sn16SwitchTab('tools')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ST.activeRecordTab === 'tools' ? 'bg-sky-500 text-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">Live Diagnostics (${toolKeys.length} Tools + CLI)</button>
+                    <button type="button" onclick="sn16SwitchTab('kb')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${ST.activeRecordTab === 'kb' ? 'bg-sky-500 text-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">Knowledge Library (100)</button>
+                </div>
+            </div>
+            ${tabBody}
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+                <div class="text-[11px] font-mono uppercase text-slate-400 font-bold">1st-Line Triage Fields</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-purple-300 mb-1">Ticket Type</label>
+                        <select onchange="sn16UpdateField('ticketType', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                            <option value="">-- Select Type --</option>
+                            ${typeOpts}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Domain</label>
+                        <select onchange="sn16UpdateField('domain', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                            <option value="">-- Select Domain --</option>
+                            ${domainOpts}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Priority</label>
+                        <select onchange="sn16UpdateField('priority', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                            <option value="">-- Select Priority --</option>
+                            ${prioOpts}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Routing</label>
+                        <select onchange="sn16UpdateField('routing', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                            <option value="">-- Resolve or Redirect --</option>
+                            <option value="Resolve" ${ans.routing === 'Resolve' ? 'selected' : ''}>Resolve at Tier 1</option>
+                            <option value="Redirect" ${ans.routing === 'Redirect' ? 'selected' : ''}>Redirect / Escalate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-mono uppercase text-slate-400 mb-1">Resolution / Target</label>
+                        <select onchange="sn16UpdateField('target', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-2 text-white">
+                            <option value="">-- Select Action --</option>
+                            ${targetOpts}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        `;
+        if (ST.activeRecordTab === 'kb') renderKbList();
+    }
+
+    window.sn16ValidateQueue = function () {
+        const valEl = document.getElementById(LAB_ID + '-validation');
+        if (!valEl) return;
+        let correctCount = 0;
+        const rows = Q.incidents.map((inc, idx) => {
+            const a = ST.answers[idx];
+            const ok = a.ticketType === inc.expectedType
+                && a.domain === inc.expectedDomain
+                && a.priority === inc.expectedPriority
+                && a.routing === inc.expectedRouting
+                && a.target === inc.expectedTarget;
+            if (ok) correctCount++;
+            const misses = [];
+            if (a.ticketType !== inc.expectedType) misses.push(`Type (${inc.expectedType})`);
+            if (a.domain !== inc.expectedDomain) misses.push(`Domain (${inc.expectedDomain})`);
+            if (a.priority !== inc.expectedPriority) misses.push(`Priority (${inc.expectedPriority})`);
+            if (a.routing !== inc.expectedRouting) misses.push(`Routing (${inc.expectedRouting})`);
+            if (a.target !== inc.expectedTarget) misses.push(`Target`);
+            return `<div class="p-2.5 rounded-lg border ${ok ? 'bg-netcom-lime/10 border-netcom-lime/30' : 'bg-rose-500/10 border-rose-400/30'}">
+                <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${inc.id}: ${ok ? 'PASS' : 'Check ' + misses.join(', ')}</div>
+                <div class="text-slate-300 text-[11px] mt-0.5">${inc.explain}</div>
+            </div>`;
+        }).join('');
+        valEl.className = 'p-4 border-t border-slate-700 text-xs leading-relaxed bg-slate-950/90 space-y-3';
+        valEl.innerHTML = `
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="text-sm font-bold text-white">Stretch Challenge Score: <span class="${correctCount === Q.incidents.length ? 'text-netcom-lime' : 'text-amber-300'}">${correctCount} / ${Q.incidents.length}</span></div>
+                <button type="button" onclick="document.getElementById('${LAB_ID}-validation').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white">Hide Feedback</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-72 overflow-y-auto">${rows}</div>
+        `;
+    };
+
+    renderQueue();
+})();
+</script>
+
+</body>
+</html>
