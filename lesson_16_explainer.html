@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 16: Motherboard Project & Core 1 Reflection | Netcom Training</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        netcom: {
+                            dark: '#12072b',
+                            surface: '#1c0d3f',
+                            card: '#23134a',
+                            lime: '#73f54a',
+                            teal: '#00a8b3',
+                            lavender: '#c6c2cf',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #12072b; color: #f8fafc; }
+        .nav-lo-link.active {
+            background: rgba(115, 245, 74, 0.14);
+            color: #73f54a;
+            border-left-color: #73f54a;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f0721; }
+        ::-webkit-scrollbar-thumb { background: #3b286b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #73f54a; }
+        @keyframes snLineFade {
+            from { opacity: 0; transform: translateY(2px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .sn-line {
+            opacity: 0;
+            animation: snLineFade 0.22s ease forwards;
+        }
+        @keyframes snBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .sn-cursor {
+            display: inline-block;
+            width: 7px;
+            height: 12px;
+            background: #ffffff;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: snBlink 1s steps(1, end) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row font-sans selection:bg-netcom-lime selection:text-netcom-dark">
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden sticky top-0 z-50 bg-[#0c061a]/95 backdrop-blur border-b border-netcom-lime/20 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-netcom-lime shadow-[0_0_8px_#73f54a]"></span>
+            <span class="font-extrabold text-sm tracking-wide text-white">NETCOM</span>
+            <span class="text-[11px] text-netcom-lime bg-netcom-lime/10 px-2 py-0.5 rounded border border-netcom-lime/30 font-bold">WMNICS82</span>
+        </div>
+        <button id="mobileMenuBtn" class="text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Toggle Navigation Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden lg:hidden transition-opacity">
+        <div class="fixed inset-y-0 left-0 w-72 bg-[#0f0721] p-5 border-r border-white/10 overflow-y-auto space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs">N</div>
+                    <span class="font-black text-white text-sm">Lesson 16 Menu</span>
+                </div>
+                <button id="closeMobileDrawer" class="text-slate-400 hover:text-white p-1" aria-label="Close Menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="space-y-1.5 text-xs">
+                <a href="#lo-16-1" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">16.1 Motherboard Project</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo16-1-overview" class="mobile-nav-link block py-1 hover:text-netcom-lime">16.1.1 Project Brief & Diagram</a>
+                </div>
+                <a href="#lab-16-2-builder" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">16.2 Workstation Workbench</a>
+                <a href="#lo-16-3" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">16.3 Trainer & Peer Feedback</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo16-3-present" class="mobile-nav-link block py-1 hover:text-netcom-lime">16.3.1 Explaining & Peer Review</a>
+                </div>
+                <a href="#lo-16-4" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">16.4 Reflection & Next Steps</a>
+                <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
+                    <a href="#lo16-4-core2" class="mobile-nav-link block py-1 hover:text-netcom-lime">16.4.1 Core 1 Review & Core 2</a>
+                </div>
+                <a href="index.html" class="block p-2 rounded bg-white/5 text-netcom-lavender hover:text-white mt-4">&larr; Back to Lab Hub</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Desktop Sticky Sidebar Navigation -->
+    <aside id="sidebar" class="hidden lg:flex flex-col w-[260px] min-w-[260px] bg-[#0f0721] border-r border-white/10 sticky top-0 h-screen overflow-y-auto shrink-0 z-40 transition-all duration-300">
+        <div class="p-4 border-b border-white/10 bg-gradient-to-b from-netcom-surface/50 to-transparent">
+            <div class="flex items-center gap-2 mb-1.5">
+                <div class="w-6 h-6 rounded-md bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 flex items-center justify-center font-black text-xs shadow-[0_0_8px_rgba(115,245,74,0.3)]">
+                    N
+                </div>
+                <div>
+                    <div class="text-xs font-black tracking-wide text-white leading-none">Netcom <span class="text-netcom-lime">Training</span></div>
+                    <div class="text-[10px] text-netcom-lime font-bold tracking-wider uppercase mt-0.5">WMNICS82 &bull; Unit 2 &bull; Day 6</div>
+                </div>
+            </div>
+            <div class="text-[11px] text-netcom-lavender font-medium mt-2">Lesson 16 &bull; Interactive Explainer</div>
+        </div>
+
+        <nav class="flex-1 px-2 py-3 space-y-1" id="navLinks">
+            <div class="px-2 pb-2 text-[10px] font-extrabold tracking-wider text-netcom-lavender/50 uppercase">Outcomes &amp; Subtopics</div>
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-16-1" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">16.1</span>
+                        <span class="truncate font-bold">Motherboard Project</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo16-1-overview" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">16.1.1</span>
+                        <span class="truncate">Project Brief & Diagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lab-16-2-builder" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">16.2</span>
+                        <span class="truncate font-bold">Workstation Workbench</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-16-3" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">16.3</span>
+                        <span class="truncate font-bold">Trainer & Peer Feedback</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo16-3-present" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">16.3.1</span>
+                        <span class="truncate">Explaining & Peer Review</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="nav-lo-group space-y-0.5 mb-2">
+                <a href="#lo-16-4" class="nav-link nav-lo-link flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition border-l-2 border-transparent">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/10 text-netcom-lime shrink-0">16.4</span>
+                        <span class="truncate font-bold">Reflection & Next Steps</span>
+                    </div>
+                </a>
+                <div class="sub-nav-links ml-3 pl-2.5 border-l border-white/10 space-y-0.5 my-1">
+                    <a href="#lo16-4-core2" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
+                        <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">16.4.1</span>
+                        <span class="truncate">Core 1 Review & Core 2</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="p-3 border-t border-white/10 bg-black/20">
+            <a href="index.html" class="flex items-center justify-center gap-2 w-full py-2 px-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-netcom-lavender hover:text-white transition">
+                &larr; Back to Lab Hub
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 min-w-0 w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <!-- Hero Banner -->
+        <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-netcom-surface via-netcom-card to-[#0f0721] border border-netcom-lime/30 p-6 sm:p-8 shadow-2xl">
+            <div class="space-y-3">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-netcom-lime/15 border border-netcom-lime/40 text-netcom-lime text-xs font-extrabold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-netcom-lime"></span>
+                    CompTIA A+ Core 1 &bull; Project Day &bull; Lesson 16
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+                    Lesson 16: <span class="text-netcom-lime">Motherboard Research Project &amp; Unit 2 Review</span>
+                </h1>
+                <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">Baseline project guide covering the 20-component motherboard identification task, scenario-based system build, peer feedback, and transition to Core 2.</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">16.1 Motherboard Project</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">16.2 Project Support</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">16.3 Peer Feedback</span>
+                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">16.4 Core 2 Preview</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16.1 Motherboard Project -->
+        <section id="lo-16-1" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">16.1</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Unit 2: Day 6 &bull; Two-Part Research Project</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Motherboard &amp; System Build Research Project</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">90 Minutes &bull; 20 Components &bull; Client Build</span>
+            </div>
+
+            <div id="lo16-1-overview" class="scroll-mt-12 space-y-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
+                    <span class="font-mono text-xs text-netcom-lime">16.1.1</span> Project Overview &amp; Numbered Motherboard Diagram
+                </h3>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <button type="button" onclick="openLightbox('images/l16_motherboard_diagram.png', 'Motherboard Component Identification Diagram', 'Study the numbered motherboard areas, identify each component, and explain its function in your own words.')" class="lg:col-span-6 group relative block w-full bg-[#f1f5f9] rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/l16_motherboard_diagram.png" alt="Numbered motherboard component identification diagram" class="w-full h-auto block rounded-lg group-hover:scale-[1.02] transition duration-300">
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-black/85 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="p-5 sm:p-6 rounded-xl bg-slate-900/80 border border-white/10 space-y-4">
+                            <div class="font-bold text-netcom-lime text-base sm:text-lg">Part 1: Motherboard Component Identification</div>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Study the numbered motherboard diagram, research each indicated slot, header, socket, and chip, and complete your worksheet table with the <strong class="text-white">component name</strong> and a clear <strong class="text-white">function explanation in your own words</strong> (aim for at least <strong class="text-white">15 out of 20</strong>).</p>
+                            <p class="text-sky-200 text-xs sm:text-sm leading-relaxed bg-slate-950/60 border border-sky-400/20 rounded-lg px-3 py-2"><strong class="text-sky-300">Diagram Note:</strong> Numbers shown on a <strong class="text-white">blue background</strong> indicate a component replicated in multiple areas of the motherboard and only count as a <strong class="text-white">single identification</strong>.</p>
+                            <div class="p-4 sm:p-5 rounded-xl bg-sky-500/10 border border-sky-400/25 space-y-3">
+                                <div class="font-bold text-sky-300 text-xs sm:text-sm uppercase tracking-wider">Research Tip: Use Official Documentation</div>
+                                <p class="text-slate-300 text-sm leading-relaxed">Just as technicians rely on Knowledge Base (KB) articles when facing a gap in knowledge, identifying every exact header and layout on an unfamiliar board requires checking the <strong class="text-white">official manufacturer manual</strong>. Find the specific product support page for the <strong class="text-netcom-lime">ASUS TUF GAMING Z890-PRO WIFI</strong> on the <a href="https://www.asus.com/uk/support/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 underline font-bold">ASUS Support website (asus.com/uk/support) &nearr;</a>, and look for anything labelled <strong class="text-white">Manuals &amp; Documentation</strong> &mdash; just as you would when searching for a manual on any component or part.</p>
+                                <p class="text-slate-300 text-sm leading-relaxed">Make sure you locate the correct guide that you need, it will usually have something like &lsquo;user&rsquo;s manual&rsquo; in the name. Inside that, you will find a layout diagram that you need to correctly identify each numbered part of the motherboard.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Part 1 Rules (Full Width) -->
+            <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-400/30 space-y-2.5">
+                <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-sky-400 text-black font-extrabold text-[10px] uppercase tracking-wider">Part 1 Rules</span>
+                    <h4 class="text-xs sm:text-sm font-extrabold text-sky-200">Mandatory Research &amp; Integrity Standards</h4>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-200 leading-relaxed">
+                    <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                        <strong class="text-netcom-lime block mb-0.5">1. No AI Tools Permitted</strong>
+                        You are <strong class="text-white">NOT permitted</strong> to use any AI tools to analyse, research, or otherwise help you identify the parts of the motherboard.
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                        <strong class="text-netcom-lime block mb-0.5">2. Permitted Research</strong>
+                        Identify each component using the official <strong class="text-white">ASUS User&rsquo;s Manual</strong>. You <strong class="text-white">MAY</strong> use the explainer for any lesson as research to help explain each component&rsquo;s function.
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                        <strong class="text-netcom-lime block mb-0.5">3. Minimum Pass Requirement</strong>
+                        Completed motherboard table covering all <strong class="text-white">20 items</strong> (minimum <code class="text-netcom-lime">15/20</code> required to pass).
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                        <strong class="text-netcom-lime block mb-0.5">4. Own Words &amp; Technical Terms</strong>
+                        Every explanation must be written <strong class="text-white">in your own words</strong> and use proper computer terms (like &ldquo;slot&rdquo;, &ldquo;connector&rdquo;) in your explanations.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STOP-GAP CHECKPOINT BEFORE PART 2 -->
+        <div class="rounded-2xl p-5 sm:p-6 bg-amber-500/10 border-2 border-amber-400/50 shadow-lg flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="px-3.5 py-2 rounded-xl bg-amber-400 text-black font-black text-xs uppercase tracking-widest shrink-0 text-center">
+                STOP &bull; CHECKPOINT
+            </div>
+            <div class="space-y-1 text-xs sm:text-sm">
+                <div class="font-extrabold text-amber-300">Complete Part 1 Before Moving On to Part 2</div>
+                <p class="text-slate-200 leading-relaxed">Do not start the Part 2 Workstation Research Build until you have completed <strong class="text-white">Part 1 (Motherboard Component Identification)</strong> on your handout (aim for at least <strong class="text-white">15 out of 20</strong> components identified and explained in your own words).</p>
+            </div>
+        </div>
+
+
+            <!-- LAB: Workstation Research & £500 Budget Workbench -->
+            <section id="lab-16-2-builder" class="pt-6 scroll-mt-10 space-y-5">
+                <div class="glass-card rounded-2xl p-6 sm:p-8 border border-netcom-lime/25 shadow-2xl space-y-6">
+                    <!-- Lab Header -->
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30">Part 2 Research Workbench</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30">Live Retailer Lookup</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Part 2: Office Workstation Research Build (&pound;500 Max)</h3>
+                            <div class="space-y-2 text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+                                <p>You are to research and specify a complete, compatible office workstation within a strict <strong class="text-white">&pound;500.00 maximum budget</strong> per PC. Search the UK retailer storefronts below for each of the parts that you need, then enter each <strong class="text-white">part name</strong>, <strong class="text-white">price (&pound;)</strong>, and <strong class="text-white">exact product/part page link</strong> to verify your build before recording your parts, OS choice, and <strong class="text-white">250-word justification</strong> on your handout.</p>
+                                <p>You may use the space below to help you plan the build, but you must download and submit the completed assignment document from the <strong class="text-white">A+ Assignment project page on Canvas</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                            <button type="button" onclick="copyWorkstationSummary()" id="btnCopyBuildSummary" class="px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-netcom-lime hover:bg-lime-300 text-black transition shadow-lg">
+                                Copy Parts &amp; Cost Breakdown
+                            </button>
+                            <button type="button" onclick="resetPcBuild()" class="px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/10 transition">
+                                Reset Bench
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Client Scenario Summary -->
+                    <div class="p-4 sm:p-5 rounded-xl bg-slate-900/90 border border-white/10 space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-extrabold text-[10px] uppercase tracking-wider">Client Scenario</span>
+                            <span class="font-bold text-white">Small Business Office Workstation Brief</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">A small business client needs new office workstations for staff who regularly use <strong class="text-white">Microsoft 365</strong>, <strong class="text-white">emails</strong>, <strong class="text-white">cloud storage</strong>, <strong class="text-white">Teams meetings</strong>, and occasionally <strong class="text-white">medium-sized spreadsheets and accounting software</strong>. The business values <strong class="text-white">reliability, quiet operation, and long-term efficiency</strong>, with a strict budget of <strong class="text-white">no more than &pound;500.00 per workstation for the hardware</strong>. You must also <strong class="text-white">recommend an appropriate Operating System</strong> (the OS licence does not need to be purchased within the &pound;500.00 hardware budget).</p>
+                    </div>
+
+                    <!-- 4 UK Retailer Storefront Links (Homepages Only) -->
+                    <div class="p-4 sm:p-5 rounded-xl bg-netcom-lime/10 border border-netcom-lime/40 space-y-3 shadow-lg">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-netcom-lime text-black font-extrabold text-[10px] uppercase tracking-wider">Storefront Links</span>
+                                <span class="text-xs sm:text-sm font-extrabold text-white">UK PC Hardware Retailer Storefronts</span>
+                            </div>
+                            <span class="text-[11px] text-slate-200">Click a retailer to open their storefront, search for parts, and paste each product URL &amp; price below.</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+                            <a href="https://www.scan.co.uk/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/95 hover:bg-netcom-lime/15 border border-netcom-lime/30 hover:border-netcom-lime text-white font-bold transition shadow">
+                                <span>Scan.co.uk</span>
+                                <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime font-mono text-[10px]">Open &nearr;</span>
+                            </a>
+                            <a href="https://www.overclockers.co.uk/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/95 hover:bg-netcom-lime/15 border border-netcom-lime/30 hover:border-netcom-lime text-white font-bold transition shadow">
+                                <span>Overclockers UK</span>
+                                <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime font-mono text-[10px]">Open &nearr;</span>
+                            </a>
+                            <a href="https://www.cclonline.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/95 hover:bg-netcom-lime/15 border border-netcom-lime/30 hover:border-netcom-lime text-white font-bold transition shadow">
+                                <span>CCL Computers</span>
+                                <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime font-mono text-[10px]">Open &nearr;</span>
+                            </a>
+                            <a href="https://www.awd-it.co.uk/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-900/95 hover:bg-netcom-lime/15 border border-netcom-lime/30 hover:border-netcom-lime text-white font-bold transition shadow">
+                                <span>AWD-IT</span>
+                                <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime font-mono text-[10px]">Open &nearr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Part 2 Evidence & Pricing Rules -->
+                    <div class="p-4 rounded-xl bg-sky-500/10 border border-sky-400/30 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-sky-400 text-black font-extrabold text-[10px] uppercase tracking-wider">Part 2 Rules</span>
+                            <h4 class="text-xs sm:text-sm font-extrabold text-sky-200">Mandatory Sourcing &amp; Evidence Standards</h4>
+                        </div>
+                        <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs text-slate-200 leading-relaxed">
+                            <li class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                                <strong class="text-netcom-lime block mb-0.5">1. In Stock &amp; Available to Order</strong>
+                                Every chosen component must currently be <strong class="text-white">in stock and ready to order</strong>. Out-of-stock, pre-order, discontinued, or backorder listings are not valid for a workplace quote.
+                            </li>
+                            <li class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                                <strong class="text-netcom-lime block mb-0.5">2. Direct Product Page Link</strong>
+                                Your URL must link <strong class="text-white">directly to the exact product page</strong> for the component you named &mdash; never paste a retailer homepage, search results page, or category listing.
+                            </li>
+                            <li class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                                <strong class="text-netcom-lime block mb-0.5">3. Exact Price Match (Inc. VAT)</strong>
+                                The <strong class="text-white">GBP (&pound;) price inc. VAT</strong> you record must match the live price shown on that exact product page at the time of your check (no guessed or rounded estimates).
+                            </li>
+                            <li class="p-2.5 rounded-lg bg-slate-950/70 border border-white/10">
+                                <strong class="text-netcom-lime block mb-0.5">4. Full &pound;500.00 Hardware Accountability</strong>
+                                Every required <strong class="text-white">hardware</strong> component &mdash; including your <strong class="text-white">PC Case</strong> &mdash; must be listed and verified within the <strong class="text-white">&pound;500.00</strong> maximum budget, alongside your <strong class="text-white">recommended Operating System</strong> (no OS licence purchase required).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- £500.00 Live Budget Ceiling HUD -->
+                    <div class="p-4 sm:p-5 rounded-xl bg-slate-950/90 border border-white/10 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-4 text-xs">
+                                <div>
+                                    <span class="text-slate-400 uppercase tracking-wider text-[10px] font-bold block">Workstation Budget Ceiling</span>
+                                    <span id="lblBudgetCeiling" class="text-base font-extrabold text-white font-mono">&pound;500.00</span>
+                                </div>
+                                <div class="h-7 w-px bg-white/10 hidden sm:block"></div>
+                                <div>
+                                    <span class="text-slate-400 uppercase tracking-wider text-[10px] font-bold block">Entered Build Total</span>
+                                    <span id="lblLiveTotal" class="text-base font-extrabold text-sky-300 font-mono">&pound;0.00</span>
+                                </div>
+                                <div class="h-7 w-px bg-white/10 hidden sm:block"></div>
+                                <div>
+                                    <span class="text-slate-400 uppercase tracking-wider text-[10px] font-bold block">Budget Balance</span>
+                                    <span id="txtBudgetRemaining" class="text-sm font-bold text-netcom-lime font-mono">&pound;500.00 remaining</span>
+                                </div>
+                                <div class="h-7 w-px bg-white/10 hidden sm:block"></div>
+                                <div>
+                                    <span class="text-slate-400 uppercase tracking-wider text-[10px] font-bold block">Parts Logged</span>
+                                    <span id="lblSlotsFilled" class="text-sm font-bold text-slate-200 font-mono">0 / 9 slots</span>
+                                </div>
+                            </div>
+                            <span id="badgeBudgetStatus" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30">Within Budget</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-slate-900 border border-white/10 overflow-hidden">
+                            <div id="barBudgetFill" class="h-full rounded-full bg-netcom-lime transition-all duration-300" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Main Workbench Grid: 2D Schematic + Manual Parts Entry -->
+                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                        <!-- Left: 2D Workstation Schematic -->
+                        <div class="xl:col-span-5 space-y-4 xl:sticky xl:top-6">
+                            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">2D Workstation Layout</span>
+                                    <span class="text-[11px] text-slate-500">Click any zone to focus its row</span>
+                                </div>
+                                <svg viewBox="0 0 600 500" class="w-full h-auto rounded-xl bg-[#070d1d] border border-slate-800/80 select-none">
+                                    <!-- Outer Case Frame (Clickable) -->
+                                    <g onclick="focusPartSlot('case')" class="cursor-pointer">
+                                        <rect id="visual_case_bg" x="14" y="14" width="572" height="472" rx="16" fill="#0b1329" stroke="#334155" stroke-width="2" />
+                                        <text id="visual_case_label" x="30" y="36" fill="#94a3b8" font-size="10" font-family="monospace" font-weight="bold">CASE: [NOT ENTERED]</text>
+                                    </g>
+
+                                    <!-- Motherboard Slot Banner -->
+                                    <g onclick="focusPartSlot('mobo')" class="cursor-pointer">
+                                        <rect id="visual_mobo_bg" x="36" y="48" width="340" height="32" rx="6" fill="#111c44" stroke="#334155" stroke-width="1.5" />
+                                        <text id="visual_mobo_label" x="48" y="68" fill="#94a3b8" font-size="10" font-family="monospace" font-weight="bold">MOTHERBOARD: [NOT ENTERED]</text>
+                                    </g>
+
+                                    <!-- 8-Pin EPS Power -->
+                                    <g onclick="focusPartSlot('psu')" class="cursor-pointer">
+                                        <rect id="visual_eps_bg" x="36" y="96" width="90" height="28" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+                                        <text id="visual_eps_text" x="81" y="114" text-anchor="middle" fill="#fbbf24" font-size="9" font-family="monospace" font-weight="bold">8-PIN EPS</text>
+                                    </g>
+
+                                    <!-- CPU Socket -->
+                                    <g onclick="focusPartSlot('cpu')" class="cursor-pointer">
+                                        <rect id="visual_cpu_ihs" x="150" y="96" width="130" height="135" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+                                        <text id="visual_cpu_label" x="215" y="115" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-family="monospace" font-weight="bold">CPU: [EMPTY]</text>
+                                        <text id="visual_cpu_sub" x="215" y="129" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">CLICK TO ENTER</text>
+                                    </g>
+
+                                    <!-- Cooler Overlay -->
+                                    <g onclick="focusPartSlot('cooler')" class="cursor-pointer">
+                                        <circle cx="215" cy="170" r="28" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4 3" />
+                                        <g id="visual_cooler_fan_group">
+                                            <circle id="visual_cooler_hub" cx="215" cy="170" r="8" fill="#1e293b" />
+                                            <rect id="visual_cooler_blade1" x="212.5" y="146" width="5" height="15" rx="2" fill="#334155" />
+                                            <rect id="visual_cooler_blade2" x="212.5" y="179" width="5" height="15" rx="2" fill="#334155" />
+                                            <rect id="visual_cooler_blade3" x="191" y="167.5" width="15" height="5" rx="2" fill="#334155" />
+                                            <rect id="visual_cooler_blade4" x="224" y="167.5" width="15" height="5" rx="2" fill="#334155" />
+                                        </g>
+                                        <text id="visual_cooler_label" x="215" y="218" text-anchor="middle" fill="#64748b" font-size="8.5" font-family="monospace" font-weight="bold">COOLER: [EMPTY]</text>
+                                    </g>
+
+                                    <!-- RAM Slots -->
+                                    <g onclick="focusPartSlot('ram')" class="cursor-pointer">
+                                        <rect x="315" y="96" width="120" height="135" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+                                        <rect x="330" y="110" width="14" height="96" rx="2" fill="#1e293b" stroke="#334155" />
+                                        <rect id="visual_ram_slot2" x="352" y="110" width="14" height="96" rx="2" fill="#1e293b" stroke="#334155" />
+                                        <rect x="374" y="110" width="14" height="96" rx="2" fill="#1e293b" stroke="#334155" />
+                                        <rect id="visual_ram_slot4" x="396" y="110" width="14" height="96" rx="2" fill="#1e293b" stroke="#334155" />
+                                        <text id="visual_ram_label" x="375" y="222" text-anchor="middle" fill="#64748b" font-size="8.5" font-family="monospace" font-weight="bold">RAM: [EMPTY]</text>
+                                    </g>
+
+                                    <!-- 24-Pin ATX Power / PSU -->
+                                    <g onclick="focusPartSlot('psu')" class="cursor-pointer">
+                                        <rect id="visual_atx_bg" x="455" y="96" width="105" height="100" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+                                        <text id="visual_atx_text" x="507" y="140" text-anchor="middle" fill="#fbbf24" font-size="9" font-family="monospace" font-weight="bold">PSU / ATX</text>
+                                        <text id="visual_psu_label" x="507" y="159" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="monospace">[NOT ENTERED]</text>
+                                    </g>
+
+                                    <!-- M.2 NVMe Storage Slot -->
+                                    <g onclick="focusPartSlot('storage')" class="cursor-pointer">
+                                        <rect id="visual_nvme_bg" x="150" y="250" width="285" height="36" rx="6" fill="#1e293b" stroke="#a855f7" stroke-width="1.5" />
+                                        <text id="visual_nvme_text" x="292" y="272" text-anchor="middle" fill="#c084fc" font-size="9.5" font-family="monospace" font-weight="bold">STORAGE (SSD): [NOT ENTERED]</text>
+                                    </g>
+
+                                    <!-- PCIe x16 GPU Slot -->
+                                    <g onclick="focusPartSlot('gpu')" class="cursor-pointer">
+                                        <rect id="visual_gpu_slot_bg" x="150" y="302" width="285" height="44" rx="6" fill="#1e293b" stroke="#4ade80" stroke-width="1.5" />
+                                        <text id="visual_gpu_text" x="292" y="328" text-anchor="middle" fill="#4ade80" font-size="9.5" font-family="monospace" font-weight="bold">GRAPHICS (GPU / iGPU): [NOT ENTERED]</text>
+                                    </g>
+
+                                    <!-- Operating System -->
+                                    <g onclick="focusPartSlot('os')" class="cursor-pointer">
+                                        <rect id="visual_os_bg" x="150" y="362" width="285" height="42" rx="6" fill="#111c44" stroke="#38bdf8" stroke-width="1.5" />
+                                        <text id="visual_os_text" x="292" y="387" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-family="monospace" font-weight="bold">OS LICENCE: [NOT ENTERED]</text>
+                                    </g>
+
+                                    <!-- Status Summary Box -->
+                                    <rect x="455" y="250" width="105" height="154" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5" />
+                                    <text x="507" y="274" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="monospace" font-weight="bold">BUILD STATUS</text>
+                                    <text id="svgSlotsCount" x="507" y="312" text-anchor="middle" fill="#a3e635" font-size="16" font-family="monospace" font-weight="bold">0/9</text>
+                                    <text x="507" y="330" text-anchor="middle" fill="#64748b" font-size="8" font-family="monospace">SLOTS FILLED</text>
+                                    <text id="svgLinksCount" x="507" y="364" text-anchor="middle" fill="#38bdf8" font-size="14" font-family="monospace" font-weight="bold">0</text>
+                                    <text x="507" y="382" text-anchor="middle" fill="#64748b" font-size="8" font-family="monospace">URLs LOGGED</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Right: Manual Parts & Pricing Ledger -->
+                        <div class="xl:col-span-7 space-y-3" id="manualPartsLedger">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- 250-Word Justification Scratchpad -->
+                    <div class="p-5 rounded-2xl bg-slate-950/90 border border-white/10 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-white">Part 2 Justification Scratchpad (Target: 250 words &plusmn; 20%)</h4>
+                                <p class="text-[11px] text-slate-400">Draft your justification before transferring your final parts list, UK retailer prices/links, and reasoning onto your handout.</p>
+                            </div>
+                            <span id="justificationWordBadge" class="px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-800 text-slate-300 border border-white/10">0 / 250 words (target 200&ndash;300)</span>
+                        </div>
+                        <textarea id="justificationScratchpad" oninput="updateJustificationWordCount()" rows="5" placeholder="Draft why your chosen Motherboard, CPU, RAM, Storage, PSU, Case, and OS meet the office workstation brief within the £500.00 budget..." class="w-full rounded-xl bg-slate-900 border border-white/10 p-3.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-netcom-lime/60 leading-relaxed"></textarea>
+                    </div>
+                </div>
+            </section>
+
+
+        <section id="lo-16-3" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">16.3</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Presentation &amp; Review</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Trainer &amp; Peer Feedback</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Justify Choices &bull; Peer Review</span>
+            </div>
+
+            <div id="lo16-3-present" class="scroll-mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-netcom-lime text-sm">Explaining Your Project</div>
+                    <ul class="space-y-1 text-slate-300 list-disc pl-4 leading-relaxed">
+                        <li>How did you use the ASUS User&rsquo;s Manual to identify the 20 motherboard components?</li>
+                        <li>How do your chosen hardware parts and <strong class="text-white">operating system</strong> meet the office workstation brief within <strong class="text-white">&pound;500.00</strong>?</li>
+                        <li>Did you spot and resolve any socket, memory, wattage, or form-factor compatibility issues?</li>
+                        <li>How did you verify live stock, pricing, and direct UK retailer links?</li>
+                    </ul>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-sky-300 text-sm">Peer Feedback Prompts</div>
+                    <ul class="space-y-1 text-slate-300 list-disc pl-4 leading-relaxed">
+                        <li>Are the motherboard explanations clear, accurate, and written in their own words using technical terms?</li>
+                        <li>Do the selected parts and OS realistically match the office workload within the <strong class="text-white">&pound;500.00</strong> ceiling?</li>
+                        <li>Are all direct product links live, in stock, and matching the listed prices?</li>
+                        <li>What is one clear strength of their build proposal?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16.4 Module Reflection & Looking Ahead -->
+        <section id="lo-16-4" class="scroll-mt-12 bg-netcom-card border border-white/10 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="flex items-start justify-between border-b border-white/10 pb-5 flex-wrap gap-3">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <span class="px-2.5 py-0.5 rounded text-xs font-extrabold bg-netcom-lime text-netcom-dark font-mono">16.4</span>
+                        <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">Unit 2 Wrap-Up &amp; Core 2 Preview</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Module Reflection &amp; Looking Ahead to Core 2</h2>
+                </div>
+                <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Core 1 Complete &bull; Next: Core 2</span>
+            </div>
+
+            <div id="lo16-4-core2" class="scroll-mt-12 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-amber-300 text-sm">Unit 2 (Core 1) Reflection</div>
+                    <p class="text-slate-300 leading-relaxed">Review which hardware, networking, cloud, or troubleshooting topic you enjoyed most, which area felt hardest, and how today&rsquo;s build project brought those specifications together.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
+                    <div class="font-bold text-netcom-lime text-sm">Coming Next: CompTIA A+ Core 2 (Unit 3)</div>
+                    <ul class="space-y-1 text-slate-300 list-disc pl-4 leading-relaxed">
+                        <li>Installing and configuring Windows &amp; other operating systems</li>
+                        <li>Managing file systems, user accounts, and permissions</li>
+                        <li>Troubleshooting system performance and applications</li>
+                        <li>Implementing security, backups, and remote support</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div id="imgLightbox" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeLightbox()">
+        <div class="relative max-w-5xl w-full bg-[#0f0721] border border-netcom-lime/40 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-3">
+            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-3">
+                <div>
+                    <h3 id="lightboxTitle" class="text-base sm:text-lg font-bold text-white"></h3>
+                    <p id="lightboxCaption" class="text-xs text-slate-300 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-rose-500/30 text-white text-xs font-bold transition shrink-0">Close (ESC)</button>
+            </div>
+            <div class="flex items-center justify-center bg-slate-950/90 rounded-xl p-2 max-h-[75vh] overflow-auto">
+                <img id="lightboxImg" src="" alt="" class="max-h-[70vh] w-auto object-contain rounded">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const closeMobileDrawer = document.getElementById('closeMobileDrawer');
+        if (mobileMenuBtn && mobileDrawer) {
+            mobileMenuBtn.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+            if (closeMobileDrawer) closeMobileDrawer.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            mobileDrawer.addEventListener('click', (e) => { if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden'); });
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            });
+        }
+
+        function openLightbox(src, title, caption) {
+            const modal = document.getElementById('imgLightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxTitle').textContent = title || '';
+            document.getElementById('lightboxCaption').textContent = caption || '';
+            modal.classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('imgLightbox').classList.add('hidden');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        const navLinks = document.querySelectorAll('.nav-lo-link');
+        const subLinks = document.querySelectorAll('.nav-sub-link');
+        const sections = document.querySelectorAll('main section[id]');
+        const subSections = document.querySelectorAll('main [id^="lo16-"]');
+        if (typeof IntersectionObserver !== 'undefined') {
+            if (sections.length) {
+                const secObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            navLinks.forEach(link => {
+                                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-20% 0px -65% 0px' });
+                sections.forEach(sec => secObserver.observe(sec));
+            }
+            if (subSections.length) {
+                const subObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute('id');
+                            subLinks.forEach(link => {
+                                const isMatch = link.getAttribute('href') === '#' + id;
+                                link.classList.toggle('text-netcom-lime', isMatch);
+                                link.classList.toggle('bg-white/5', isMatch);
+                                link.classList.toggle('font-semibold', isMatch);
+                                link.classList.toggle('text-slate-400', !isMatch);
+                            });
+                        }
+                    });
+                }, { rootMargin: '-15% 0px -70% 0px' });
+                subSections.forEach(sub => subObserver.observe(sub));
+            }
+        }
+    </script>
+
+<script>
+const BUDGET_CEILING = 500.00;
+
+const PART_SLOTS = [
+    { key: 'mobo', label: 'Motherboard', placeholder: 'e.g. ASRock A520M-HVS Micro-ATX AM4' },
+    { key: 'cpu', label: 'CPU (Processor)', placeholder: 'e.g. AMD Ryzen 3 3200G / Intel Core i3-14100' },
+    { key: 'cooler', label: 'CPU Cooler', placeholder: 'e.g. Included Box Cooler / 120mm Tower Air' },
+    { key: 'ram', label: 'RAM (Memory)', placeholder: 'e.g. 16GB (2x8GB) DDR4-3200' },
+    { key: 'storage', label: 'Storage (SSD)', placeholder: 'e.g. 500GB / 1TB M.2 NVMe SSD' },
+    { key: 'gpu', label: 'Graphics (GPU / iGPU)', placeholder: 'e.g. CPU Integrated Graphics (or GPU model)' },
+    { key: 'psu', label: 'PSU (Power Supply)', placeholder: 'e.g. 450W / 550W 80+ Bronze ATX PSU' },
+    { key: 'case', label: 'PC Case (Chassis)', placeholder: 'e.g. Micro-ATX Mini Tower Case' },
+    { key: 'os', label: 'Recommended Operating System (No Purchase Required)', placeholder: 'e.g. Windows 11 Pro / Windows 11 Home / Ubuntu Desktop', noCost: true }
+];
+
+const RETAILERS = ['Scan.co.uk', 'Overclockers UK', 'CCL Computers', 'AWD-IT', 'Included / Free'];
+
+const benchState = {};
+PART_SLOTS.forEach(function(s) {
+    benchState[s.key] = { name: '', retailer: 'Scan.co.uk', price: '', url: '' };
+});
+
+function truncateLabel(str, maxLen) {
+    const clean = (str || '').trim().toUpperCase();
+    if (!clean) return '';
+    return clean.length > maxLen ? clean.slice(0, maxLen - 3) + '...' : clean;
+}
+
+function isValidHttpUrl(val) {
+    if (!val) return false;
+    return /^https?:\/\/.+\..+/i.test(val.trim());
+}
+
+function renderManualLedger() {
+    const container = document.getElementById('manualPartsLedger');
+    if (!container) return;
+    let html = '';
+    PART_SLOTS.forEach(function(slot) {
+        const entry = benchState[slot.key];
+        const hasName = entry.name.trim().length > 0;
+        const hasUrl = isValidHttpUrl(entry.url);
+        html += '<div id="slot_card_' + slot.key + '" class="p-3.5 rounded-xl bg-slate-950/90 border ' + (hasName ? 'border-netcom-lime/40' : 'border-white/10') + ' space-y-2.5 transition">';
+        html += '<div class="flex items-center justify-between gap-2">';
+        html += '<span class="text-xs font-extrabold ' + (hasName ? 'text-netcom-lime' : 'text-white') + '">' + slot.label + '</span>';
+        html += '<div class="flex items-center gap-2 text-[10px] font-mono">';
+        if (hasUrl) {
+            html += '<a href="' + entry.url.trim() + '" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-sky-200 underline">Open Link &nearr;</a>';
+        }
+        html += '<span class="px-2 py-0.5 rounded ' + (hasName ? 'bg-netcom-lime/15 text-netcom-lime' : 'bg-slate-800 text-slate-400') + '">' + (hasName ? 'Logged' : 'Empty') + '</span>';
+        html += '</div></div>';
+
+        html += '<div class="grid grid-cols-1 sm:grid-cols-12 gap-2">';
+        html += '<div class="' + (slot.noCost ? 'sm:col-span-12' : 'sm:col-span-6') + '">';
+        html += '<label class="block text-[10px] text-slate-400 mb-1">' + (slot.noCost ? 'Recommended OS Edition (Explain why in your justification)' : 'Component Name / Model') + '</label>';
+        html += '<input id="inp_name_' + slot.key + '" type="text" value="' + escapeAttr(entry.name) + '" oninput="updatePartField(\'' + slot.key + '\', \'name\', this.value)" placeholder="' + slot.placeholder + '" class="w-full rounded-lg bg-slate-900 border border-white/10 px-2.5 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-netcom-lime/60">';
+        html += '</div>';
+
+        if (!slot.noCost) {
+            html += '<div class="sm:col-span-3">';
+            html += '<label class="block text-[10px] text-slate-400 mb-1">Retailer</label>';
+            html += '<select id="inp_ret_' + slot.key + '" onchange="updatePartField(\'' + slot.key + '\', \'retailer\', this.value)" class="w-full rounded-lg bg-slate-900 border border-white/10 px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-netcom-lime/60">';
+            RETAILERS.forEach(function(r) {
+                html += '<option value="' + r + '"' + (entry.retailer === r ? ' selected' : '') + '>' + r + '</option>';
+            });
+            html += '</select>';
+            html += '</div>';
+
+            html += '<div class="sm:col-span-3">';
+            html += '<label class="block text-[10px] text-slate-400 mb-1">Price (&pound;)</label>';
+            html += '<input id="inp_price_' + slot.key + '" type="number" min="0" step="0.01" value="' + escapeAttr(entry.price) + '" oninput="updatePartField(\'' + slot.key + '\', \'price\', this.value)" placeholder="0.00" class="w-full rounded-lg bg-slate-900 border border-white/10 px-2.5 py-1.5 text-xs font-mono text-amber-300 placeholder-slate-500 focus:outline-none focus:border-netcom-lime/60">';
+            html += '</div>';
+            html += '</div>';
+
+            html += '<div>';
+            html += '<label class="block text-[10px] text-slate-400 mb-1">Exact Product Page URL</label>';
+            html += '<input id="inp_url_' + slot.key + '" type="url" value="' + escapeAttr(entry.url) + '" oninput="updatePartField(\'' + slot.key + '\', \'url\', this.value)" placeholder="https://www.scan.co.uk/products/..." class="w-full rounded-lg bg-slate-900 border border-white/10 px-2.5 py-1.5 text-[11px] font-mono text-sky-300 placeholder-slate-500 focus:outline-none focus:border-sky-400/60">';
+            html += '</div>';
+        } else {
+            html += '</div>';
+            html += '<div class="text-[11px] text-slate-400">OS licence cost is excluded from the &pound;500.00 hardware budget &mdash; recommend the best edition for the scenario.</div>';
+        }
+
+        html += '</div>';
+    });
+    container.innerHTML = html;
+}
+
+function escapeAttr(val) {
+    return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+window.focusPartSlot = function(key) {
+    const card = document.getElementById('slot_card_' + key);
+    const inp = document.getElementById('inp_name_' + key);
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (inp) setTimeout(function() { inp.focus(); }, 200);
+};
+
+window.updatePartField = function(key, field, value) {
+    if (!benchState[key]) return;
+    benchState[key][field] = value;
+    updateBenchVisuals();
+    updateBenchTelemetry();
+
+    const card = document.getElementById('slot_card_' + key);
+    const hasName = benchState[key].name.trim().length > 0;
+    if (card) {
+        card.className = 'p-3.5 rounded-xl bg-slate-950/90 border ' + (hasName ? 'border-netcom-lime/40' : 'border-white/10') + ' space-y-2.5 transition';
+    }
+};
+
+window.resetPcBuild = function() {
+    PART_SLOTS.forEach(function(s) {
+        benchState[s.key] = { name: '', retailer: 'Scan.co.uk', price: '', url: '' };
+    });
+    renderManualLedger();
+    updateBenchVisuals();
+    updateBenchTelemetry();
+};
+
+function updateBenchVisuals() {
+    const caseTxt = truncateLabel(benchState.case.name, 40);
+    const caseLbl = document.getElementById('visual_case_label');
+    const caseBg = document.getElementById('visual_case_bg');
+    if (caseLbl) {
+        caseLbl.textContent = caseTxt ? 'CASE: ' + caseTxt : 'CASE: [NOT ENTERED]';
+        caseLbl.setAttribute('fill', caseTxt ? '#a3e635' : '#94a3b8');
+    }
+    if (caseBg) caseBg.setAttribute('stroke', caseTxt ? '#a3e635' : '#334155');
+
+    const moboTxt = truncateLabel(benchState.mobo.name, 30);
+    const moboLbl = document.getElementById('visual_mobo_label');
+    const moboBg = document.getElementById('visual_mobo_bg');
+    if (moboLbl) {
+        moboLbl.textContent = moboTxt ? 'BOARD: ' + moboTxt : 'MOTHERBOARD: [NOT ENTERED]';
+        moboLbl.setAttribute('fill', moboTxt ? '#a3e635' : '#94a3b8');
+    }
+    if (moboBg) moboBg.setAttribute('stroke', moboTxt ? '#a3e635' : '#334155');
+
+    const cpuTxt = truncateLabel(benchState.cpu.name, 16);
+    const cpuLbl = document.getElementById('visual_cpu_label');
+    const cpuSub = document.getElementById('visual_cpu_sub');
+    const cpuIhs = document.getElementById('visual_cpu_ihs');
+    if (cpuLbl) cpuLbl.textContent = cpuTxt || 'CPU: [EMPTY]';
+    if (cpuSub) {
+        cpuSub.textContent = cpuTxt ? '[LOGGED]' : 'CLICK TO ENTER';
+        cpuSub.setAttribute('fill', cpuTxt ? '#a3e635' : '#94a3b8');
+    }
+    if (cpuIhs) cpuIhs.setAttribute('fill', cpuTxt ? '#1e293b' : '#0f172a');
+
+    const coolerTxt = truncateLabel(benchState.cooler.name, 16);
+    const coolerLbl = document.getElementById('visual_cooler_label');
+    const coolerHub = document.getElementById('visual_cooler_hub');
+    const blades = ['visual_cooler_blade1', 'visual_cooler_blade2', 'visual_cooler_blade3', 'visual_cooler_blade4'];
+    if (coolerLbl) {
+        coolerLbl.textContent = coolerTxt || 'COOLER: [EMPTY]';
+        coolerLbl.setAttribute('fill', coolerTxt ? '#a3e635' : '#64748b');
+    }
+    if (coolerHub) coolerHub.setAttribute('fill', coolerTxt ? '#0284c7' : '#1e293b');
+    blades.forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('fill', coolerTxt ? '#38bdf8' : '#334155');
+    });
+
+    const ramTxt = truncateLabel(benchState.ram.name, 16);
+    const rLbl = document.getElementById('visual_ram_label');
+    const r2 = document.getElementById('visual_ram_slot2');
+    const r4 = document.getElementById('visual_ram_slot4');
+    if (rLbl) {
+        rLbl.textContent = ramTxt || 'RAM: [EMPTY]';
+        rLbl.setAttribute('fill', ramTxt ? '#a3e635' : '#64748b');
+    }
+    if (r2) { r2.setAttribute('fill', ramTxt ? '#15803d' : '#1e293b'); r2.setAttribute('stroke', ramTxt ? '#a3e635' : '#334155'); }
+    if (r4) { r4.setAttribute('fill', ramTxt ? '#15803d' : '#1e293b'); r4.setAttribute('stroke', ramTxt ? '#a3e635' : '#334155'); }
+
+    const ssdTxt = truncateLabel(benchState.storage.name, 28);
+    const nvmeText = document.getElementById('visual_nvme_text');
+    const nvmeBg = document.getElementById('visual_nvme_bg');
+    if (nvmeText) {
+        nvmeText.textContent = ssdTxt ? 'SSD: ' + ssdTxt : 'STORAGE (SSD): [NOT ENTERED]';
+        nvmeText.setAttribute('fill', ssdTxt ? '#a3e635' : '#c084fc');
+    }
+    if (nvmeBg) nvmeBg.setAttribute('fill', ssdTxt ? '#3b0764' : '#1e293b');
+
+    const gpuTxt = truncateLabel(benchState.gpu.name, 28);
+    const gpuText = document.getElementById('visual_gpu_text');
+    const gpuBg = document.getElementById('visual_gpu_slot_bg');
+    if (gpuText) {
+        gpuText.textContent = gpuTxt ? 'GPU: ' + gpuTxt : 'GRAPHICS (GPU / iGPU): [NOT ENTERED]';
+        gpuText.setAttribute('fill', gpuTxt ? '#a3e635' : '#4ade80');
+    }
+    if (gpuBg) gpuBg.setAttribute('fill', gpuTxt ? '#14532d' : '#1e293b');
+
+    const psuTxt = truncateLabel(benchState.psu.name, 14);
+    const epsBg = document.getElementById('visual_eps_bg');
+    const atxBg = document.getElementById('visual_atx_bg');
+    const psuLabel = document.getElementById('visual_psu_label');
+    if (epsBg) epsBg.setAttribute('fill', psuTxt ? '#78350f' : '#1e293b');
+    if (atxBg) atxBg.setAttribute('fill', psuTxt ? '#78350f' : '#1e293b');
+    if (psuLabel) psuLabel.textContent = psuTxt || '[NOT ENTERED]';
+
+    const osTxt = truncateLabel(benchState.os.name, 28);
+    const osText = document.getElementById('visual_os_text');
+    const osBg = document.getElementById('visual_os_bg');
+    if (osText) {
+        osText.textContent = osTxt ? 'OS: ' + osTxt : 'OS LICENCE: [NOT ENTERED]';
+        osText.setAttribute('fill', osTxt ? '#a3e635' : '#38bdf8');
+    }
+    if (osBg) osBg.setAttribute('stroke', osTxt ? '#a3e635' : '#38bdf8');
+}
+
+function calculateTotals() {
+    let cost = 0;
+    let filled = 0;
+    let links = 0;
+    PART_SLOTS.forEach(function(slot) {
+        const e = benchState[slot.key];
+        const p = parseFloat(e.price);
+        if (!isNaN(p) && p >= 0) cost += p;
+        if (e.name.trim().length > 0) filled += 1;
+        if (isValidHttpUrl(e.url)) links += 1;
+    });
+    return { cost: cost, filled: filled, links: links };
+}
+
+function updateBenchTelemetry() {
+    const totals = calculateTotals();
+    const cost = totals.cost;
+    const diff = BUDGET_CEILING - cost;
+    const pct = Math.min(100, (cost / BUDGET_CEILING) * 100);
+
+    const lblLiveTotal = document.getElementById('lblLiveTotal');
+    const txtRem = document.getElementById('txtBudgetRemaining');
+    const badge = document.getElementById('badgeBudgetStatus');
+    const bar = document.getElementById('barBudgetFill');
+    const lblSlots = document.getElementById('lblSlotsFilled');
+    const svgSlots = document.getElementById('svgSlotsCount');
+    const svgLinks = document.getElementById('svgLinksCount');
+
+    if (lblLiveTotal) lblLiveTotal.textContent = '£' + cost.toFixed(2);
+    if (lblSlots) lblSlots.textContent = totals.filled + ' / ' + PART_SLOTS.length + ' slots';
+    if (svgSlots) svgSlots.textContent = totals.filled + '/' + PART_SLOTS.length;
+    if (svgLinks) svgLinks.textContent = String(totals.links);
+
+    if (bar) {
+        bar.style.width = pct.toFixed(1) + '%';
+        bar.className = 'h-full rounded-full transition-all duration-300 ' + (diff < 0 ? 'bg-red-500' : 'bg-netcom-lime');
+    }
+    if (txtRem) {
+        if (diff >= 0) {
+            txtRem.textContent = '£' + diff.toFixed(2) + ' remaining';
+            txtRem.className = 'text-sm font-bold text-netcom-lime font-mono';
+        } else {
+            txtRem.textContent = '£' + Math.abs(diff).toFixed(2) + ' OVER BUDGET';
+            txtRem.className = 'text-sm font-bold text-red-400 font-mono';
+        }
+    }
+    if (badge) {
+        if (diff >= 0) {
+            badge.textContent = 'Within Budget';
+            badge.className = 'px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30';
+        } else {
+            badge.textContent = 'Over £500 Budget';
+            badge.className = 'px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-500/40';
+        }
+    }
+}
+
+window.updateJustificationWordCount = function() {
+    const area = document.getElementById('justificationScratchpad');
+    const badge = document.getElementById('justificationWordBadge');
+    if (!area || !badge) return;
+    const text = area.value.trim();
+    const count = text ? text.split(/\s+/).length : 0;
+    badge.textContent = count + ' / 250 words (target 200–300)';
+    if (count >= 200 && count <= 300) {
+        badge.className = 'px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30';
+    } else if (count > 300) {
+        badge.className = 'px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+    } else {
+        badge.className = 'px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-slate-800 text-slate-300 border border-white/10';
+    }
+};
+
+window.copyWorkstationSummary = function() {
+    const totals = calculateTotals();
+    const lines = ['=== OFFICE WORKSTATION BUILD SUMMARY ==='];
+    PART_SLOTS.forEach(function(slot) {
+        const e = benchState[slot.key];
+        const nameStr = e.name.trim() || '[Not entered]';
+        if (slot.noCost) {
+            lines.push(slot.label + ': ' + nameStr + ' (Excluded from £500 hardware budget)');
+        } else {
+            const p = parseFloat(e.price);
+            const priceStr = !isNaN(p) ? '£' + p.toFixed(2) : '£0.00';
+            const urlStr = e.url.trim() ? ' | ' + e.url.trim() : '';
+            lines.push(slot.label + ': ' + nameStr + ' (' + e.retailer + ' - ' + priceStr + ')' + urlStr);
+        }
+    });
+    lines.push('Total Cost: £' + totals.cost.toFixed(2) + ' / £' + BUDGET_CEILING.toFixed(2));
+    const notes = document.getElementById('justificationScratchpad');
+    if (notes && notes.value.trim()) {
+        lines.push('', '=== JUSTIFICATION DRAFT ===', notes.value.trim());
+    }
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+    }
+    const btn = document.getElementById('btnCopyBuildSummary');
+    if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = orig; }, 1600);
+    }
+};
+
+document.addEventListener('DOMContentLoaded', function() {
+    renderManualLedger();
+    updateBenchVisuals();
+    updateBenchTelemetry();
+});
+</script>
+
+</body>
+</html>
