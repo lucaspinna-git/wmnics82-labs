@@ -1035,6 +1035,7 @@
                                 <div class="flex flex-wrap gap-2 ml-auto">
                                     <button type="button" id="fs-btn-demo" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-white/15 font-bold hover:border-white/40 transition">Load Demo Drive</button>
                                     <button type="button" id="fs-btn-format" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-400/35 font-bold hover:bg-rose-500/25 transition">Format Drive</button>
+                                    <button type="button" id="fs-btn-zero" class="px-3 py-1.5 rounded-lg bg-slate-900 text-rose-200 border border-rose-500/40 font-bold hover:bg-rose-500/20 transition">Zero Drive</button>
                                 </div>
                             </div>
                         </div>
@@ -3410,6 +3411,39 @@
         setLog("Quick Format complete! All data erased on " + currentFs + " (" + prof.reserved + " metadata blocks ready). Write files or click Load Demo Drive.", "text-rose-300");
     }
 
+    async function zeroDrive() {
+        if (busy) return;
+        setBusy(true);
+        const prof = FS_PROFILES[currentFs];
+        const t0 = performance.now();
+        files = [];
+        deletedMeta = {};
+        nextFileId = 1;
+        setLog("Zeroing " + currentFs + " drive: overwriting every user, unmovable, and deleted sector with 0s...", "text-sky-300");
+        const step = 48;
+        for (let start = prof.reserved; start < TOTAL_BLOCKS; start += step) {
+            const end = Math.min(start + step, TOTAL_BLOCKS);
+            const wSet = new Set();
+            for (let i = start; i < end; i++) {
+                wSet.add(i);
+            }
+            const pct = Math.round(((end - prof.reserved) / (TOTAL_BLOCKS - prof.reserved)) * 100);
+            setProgress(pct, "Zeroing sectors...");
+            renderGrid(wSet, "read");
+            await sleep(18);
+            for (let i = start; i < end; i++) {
+                blocks[i] = null;
+            }
+        }
+        const elapsed = Math.max(180, Math.round(performance.now() - t0));
+        renderGrid();
+        updateMetrics("&mdash;", elapsed + " ms");
+        setProgress(100, "Zeroed");
+        inspectorEl.textContent = "Drive zeroed: all " + (TOTAL_BLOCKS - prof.reserved) + " user sectors overwritten with 0s. No deleted remnants remain.";
+        setLog("Zero Drive complete in " + elapsed + " ms! Every sector (including Deleted / Unindexed remnants) was overwritten with 0s so data cannot be recovered.", "text-rose-200");
+        setBusy(false);
+    }
+
     tabBtns.forEach(btn => {
         btn.addEventListener("click", () => {
             if (!busy) initDrive(btn.dataset.fs);
@@ -3423,6 +3457,7 @@
     cloneBtn.addEventListener("click", cloneFileApfs);
     document.getElementById("fs-btn-demo").addEventListener("click", () => { if (!busy) initDrive(currentFs); });
     document.getElementById("fs-btn-format").addEventListener("click", formatDrive);
+    document.getElementById("fs-btn-zero").addEventListener("click", zeroDrive);
 
     buildGridNodes();
     initDrive("FAT32");
