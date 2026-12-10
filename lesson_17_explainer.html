@@ -1238,7 +1238,7 @@
                         <span class="text-xs font-bold text-netcom-lavender tracking-wider uppercase font-mono">ServiceNow 1st-Line Queue</span>
                     </div>
                     <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">ServiceNow Queue: ITIL Triage, Workarounds, Problem Linking &amp; AUP (10 Tickets)</h2>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Inspect Asset IDs, the 7 Live Diagnostics tabs, Knowledge Base (KB / KEDB) articles, and Open Problems (PRB). Choose whether to Resolve, apply a Workaround, or Redirect each ticket &mdash; and attach recurring faults to their matching existing Problem number.</p>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Inspect Asset IDs, the 7 Live Diagnostics tabs, the unified Knowledge Library, and Open Problems (PRB). The Knowledge Library is a single reference resource that may or may not contain details for a ticket &mdash; no KB attachment is required. Choose whether to Resolve, apply a Workaround, or Redirect each ticket, and attach recurring faults to their matching existing Problem number.</p>
                 </div>
                 <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">10 Tickets &bull; Resolve / Workaround / Redirect &bull; Problem Linking (PRB) &amp; KEDB</span>
             </div>
@@ -1253,10 +1253,45 @@
                     </div>
                     <div class="flex items-center flex-wrap gap-2">
                         <span id="sn-lab-17-progress" class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-[11px]">0 / 10 Triaged</span>
-                        <button type="button" onclick="snTogglePriorityGuide('sn-lab-17')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 text-xs font-bold transition">P1&ndash;P5 Guide</button>
+                        <button type="button" onclick="snToggleGuide('sn-lab-17', 'dguide')" class="px-2.5 py-1 rounded bg-purple-500/20 text-purple-200 border border-purple-400/30 hover:bg-purple-500/30 text-xs font-bold transition">Domain &amp; Type Guide</button>
+                        <button type="button" onclick="snToggleGuide('sn-lab-17', 'pguide')" class="px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30 hover:bg-sky-500/30 text-xs font-bold transition">P1&ndash;P5 Guide</button>
                         <button type="button" onclick="snResetQueue('sn-lab-17')" class="px-3 py-1 rounded bg-slate-800 text-slate-200 border border-slate-600 hover:bg-slate-700 text-xs font-bold transition">Reset Queue</button>
                         <button type="button" onclick="snValidateQueue('sn-lab-17')" class="px-3 py-1 rounded bg-netcom-lime text-netcom-dark font-black text-xs hover:brightness-110 transition">Validate &amp; Score</button>
                     </div>
+                </div>
+
+                <!-- Collapsible Domain & Ticket Type Guide -->
+                <div id="sn-lab-17-dguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs space-y-3">
+
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="font-bold text-purple-300">Ticket Type &amp; Technical Domain Guide</div>
+                        <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-200 border border-purple-400/30 text-[10px] font-mono">Read Symptoms &amp; PRB/KB Clues Before Classifying</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px]">
+                        <div class="p-2.5 rounded-lg bg-sky-500/[0.08] border border-sky-400/30 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold text-[10px]">INCIDENT / RESOLVE</span>
+                            <div class="font-bold text-white">Unexpected Fault (1st-Line Fix)</div>
+                            <p class="text-slate-300 leading-snug">Something that normally works has broken or stopped working and can be resolved directly at Tier 1 using SOPs or KB steps.</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-amber-500/[0.08] border border-amber-400/30 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">PROBLEM / WORKAROUND</span>
+                            <div class="font-bold text-white">Known Error or Recurring Root Cause</div>
+                            <p class="text-slate-300 leading-snug">Repeated incidents sharing a root cause. Apply any documented KEDB Workaround to restore service, link the matching PRB record, or escalate to Problem Management.</p>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-rose-500/[0.08] border border-rose-400/35 space-y-1">
+                            <span class="inline-block px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[10px]">SECURITY / AUP / ESCALATE</span>
+                            <div class="font-bold text-white">Policy Breach, Malware or Tier 2/3</div>
+                            <p class="text-slate-300 leading-snug">Acceptable Use Policy (AUP) breaches, recurring malware, or faults needing Tier 2/3 engineering, hardware warranty, or commercial licensing.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[10px]">
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-netcom-lime block">Hardware</strong>Physical devices, keyboards, USB drives, docks, components</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-cyan-300 block">Software</strong>Applications, add-ins, CRM clients, licensing &amp; installs</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-sky-300 block">OS / Windows</strong>Power options, search index, regional/keyboard layouts, file systems</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-amber-300 block">Network</strong>Wi-Fi access points, PoE switches, DNS, DHCP, IP connectivity</div>
+                        <div class="p-2 rounded bg-slate-950 border border-slate-800"><strong class="text-rose-300 block">Security / Policy</strong>AUP breaches, unmanaged BYOD, P2P piracy, recurring malware</div>
+                    </div>
+
                 </div>
 
                 <!-- Collapsible P1-P5 Priority Guide -->
@@ -1488,6 +1523,16 @@
 
     const SN_QUEUES = {
         "sn-lab-17": {
+            noKbAttach: true,
+            kbCategories: [
+                "OS / Windows",
+                "File Systems",
+                "Software & Apps",
+                "Networking & Wi-Fi",
+                "Hardware & Peripherals",
+                "Security & AUP",
+                "Problem Management & KEDB"
+            ],
             domains: ["Hardware", "Software", "OS / Windows", "Network", "Security / Policy"],
             problemRecords: [
                 {
@@ -1538,6 +1583,7 @@
             kbArticles: [
                 {
                     id: "KB-1708",
+                    category: "OS / Windows",
                     title: "Windows Power Options: Laptop Sleeps When Docked with Lid Closed (WIN-PWR-03)",
                     tags: "laptop sleep lid closed dock teams monitor power options do nothing WIN-PWR-03",
                     appliesTo: "Laptops connected to external monitors via USB-C or Thunderbolt docks that immediately enter sleep mode when the user closes the lid.",
@@ -1551,6 +1597,7 @@
                 },
                 {
                     id: "KB-1704",
+                    category: "Problem Management & KEDB",
                     title: "Problem Management: Recurring Malware Reinfections via Removable Media (PRB-SEC-04)",
                     tags: "problem management recurring antivirus av virus e: usb removable media PRB-SEC-04",
                     appliesTo: "Repeated antivirus alerts across multiple workstations where Endpoint Protection clears the threat locally, but the same infection keeps returning via a drive letter such as E:.",
@@ -1558,12 +1605,13 @@
                     steps: [
                         "Check Services / Logs (Event Log) to confirm whether drive E: is a local partition, network share, or removable USB device (USBSTOR).",
                         "Verify that multiple Asset IDs at the affected office location are logging the same E: infection.",
-                        "Do not simply close the ticket as cleared; attach KB-1704 and escalate to Problem Management &amp; Security to trace and quarantine the physical USB media."
+                        "Do not simply close the ticket as cleared; escalate to Problem Management &amp; Security to trace and quarantine the physical USB media."
                     ],
                     guidance: "Redirect -> Escalate to Problem Management &amp; Security (Root-Cause USB Investigation)."
                 },
                 {
                     id: "KB-1709",
+                    category: "Problem Management & KEDB",
                     title: "CRM Desktop v4.8.2 Error 5032 Freeze &mdash; Attach to Existing Problem PRB-004115 (APP-PRB-15)",
                     tags: "crm 4.8.2 error 5032 database connection pool exhausted close_wait billing PRB-004115 APP-PRB-15",
                     appliesTo: "Department-wide freezes in CRM Desktop Client v4.8.2 when opening customer billing records.",
@@ -1577,6 +1625,7 @@
                 },
                 {
                     id: "KB-1702",
+                    category: "Problem Management & KEDB",
                     title: "Known Error (KEDB-408): Accounts Add-In Crash After Windows Update",
                     tags: "kedb known error problem workaround excel accounts add-in crash update KB-1702",
                     appliesTo: "Workstations where the Accounts/Finance spreadsheet add-in crashes on launch immediately after the latest Windows cumulative update.",
@@ -1584,12 +1633,13 @@
                     steps: [
                         "Confirm Event Viewer shows an Application Error in accounts_addin.dll after the latest update.",
                         "Apply the recommended KEDB Workaround: disable 'Hardware Graphics Acceleration' in the app's Advanced options and launch in Compatibility Mode.",
-                        "Advise the customer that this is a Known Error / known problem currently being worked on, confirm the workaround restores access, and link KEDB-408 to the ticket."
+                        "Advise the customer that this is a Known Error / known problem currently being worked on, and confirm the workaround restores access."
                     ],
                     guidance: "Workaround: Apply KEDB-408 workaround and advise customer it is a known problem being worked on."
                 },
                 {
                     id: "KB-1710",
+                    category: "OS / Windows",
                     title: "Windows Language &amp; Region: Swapped &pound;/# and @/&quot; Keys on UK Keyboards (WIN-LNG-01)",
                     tags: "keyboard pound hash at quote swapped uk us layout language region WIN-LNG-01",
                     appliesTo: "UK users whose physical UK ISO keyboard types '#' instead of '&pound;' (Shift+3) and '@' instead of '&quot;' (Shift+2).",
@@ -1603,6 +1653,7 @@
                 },
                 {
                     id: "KB-1705",
+                    category: "Software & Apps",
                     title: "Software Installation SOP: System Requirements, Signatures &amp; Licensing (APP-SOP-01)",
                     tags: "install software 64-bit cad ram vram licence signature admin APP-SOP-01",
                     appliesTo: "Requests to install specialist desktop software requiring admin elevation, hardware upgrades, or commercial licences.",
@@ -1616,6 +1667,7 @@
                 },
                 {
                     id: "KB-1706",
+                    category: "OS / Windows",
                     title: "File Explorer Search Missing Recent Files: Rebuild Windows Search Index (WIN-IDX-02)",
                     tags: "file explorer search missing pdf contracts wsearch index corrupted event 7040 WIN-IDX-02",
                     appliesTo: "Workstations where users can browse to newly saved files manually, but File Explorer search returns zero results for recent documents.",
@@ -1629,6 +1681,7 @@
                 },
                 {
                     id: "KB-1701",
+                    category: "Security & AUP",
                     title: "Acceptable Use Policy (AUP) Breach: Unauthorised Devices &amp; Piracy (SEC-AUP-02)",
                     tags: "aup bittorrent torrent pirate film personal laptop wifi byod SEC-AUP-02",
                     appliesTo: "Any alert or ticket involving personal/unmanaged devices on corporate Wi-Fi, P2P file-sharing (BitTorrent), or downloading copyrighted/pirated media.",
@@ -1636,12 +1689,13 @@
                     steps: [
                         "Verify the MAC address, Asset ID status, and active connections (netstat / firewall logs) without confronting the user aggressively.",
                         "Do not attempt to wipe or seize a personal device yourself.",
-                        "Document the evidence in Progress Notes, attach KB-1701, and escalate immediately to the Security &amp; Network Team (and HR/Management per AUP)."
+                        "Document the evidence in Progress Notes and escalate immediately to the Security &amp; Network Team (and HR/Management per AUP)."
                     ],
                     guidance: "Redirect -> Escalate to Security &amp; Network Team (P2 AUP Breach)."
                 },
                 {
                     id: "KB-1707",
+                    category: "Problem Management & KEDB",
                     title: "Floor 3 East Daily 14:00 Wi-Fi Drops &mdash; Workaround &amp; Existing Problem PRB-004108 (NET-PRB-08)",
                     tags: "wifi wi-fi floor 3 east 14:00 ap-fl3-east poe thermal reset sales PRB-004108 NET-PRB-08",
                     appliesTo: "Recurring afternoon Wi-Fi disconnects around 14:00 affecting teams connected to AP-FL3-EAST on Floor 3 East.",
@@ -1655,6 +1709,7 @@
                 },
                 {
                     id: "KB-1703",
+                    category: "File Systems",
                     title: "USB Flash Drive 'File Too Large for Destination File System' (FS-FAT-04)",
                     tags: "usb fat32 exfat ntfs 4gb file too large format FS-FAT-04",
                     appliesTo: "Users unable to copy single files larger than 4 GB (such as ISO images or long training videos) onto a USB flash drive.",
@@ -1665,6 +1720,233 @@
                         "Reformat the USB drive as exFAT (for Windows/macOS cross-compatibility) or NTFS (Windows only) and retest the copy."
                     ],
                     guidance: "1st-Line Resolve: Back up USB data and reformat drive from FAT32 to exFAT."
+                },
+                {
+                    id: "KB-1711",
+                    category: "File Systems",
+                    title: "Quick Format vs. Full Format &amp; Zeroing a Drive (FS-WIP-01)",
+                    tags: "format quick full zero drive wipe data recovery index file FS-WIP-01",
+                    appliesTo: "Decommissioning drives or erasing removable media before reuse or disposal.",
+                    cause: "Deleting a file or running a Quick Format only removes entries from the Index File; raw data blocks remain recoverable until overwritten.",
+                    steps: [
+                        "Use Quick Format only when reusing trusted internal media where data confidentiality is not required.",
+                        "Run a Full Format or Zero-Fill wipe (writing 0s to every sector) before returning, donating, or disposing of storage."
+                    ],
+                    guidance: "SOP: Zero-fill or securely wipe media containing sensitive corporate data."
+                },
+                {
+                    id: "KB-1712",
+                    category: "File Systems",
+                    title: "NTFS vs. exFAT vs. APFS Cross-Platform Read/Write Limits (FS-OS-02)",
+                    tags: "ntfs exfat apfs macos linux windows external drive read only FS-OS-02",
+                    appliesTo: "Mac users able to read files from a Windows external drive but unable to save or edit files on it.",
+                    cause: "macOS mounts NTFS drives as read-only natively, while Windows cannot mount Apple APFS volumes without third-party drivers.",
+                    steps: [
+                        "Check the drive format in Disk Management / Disk Utility.",
+                        "Back up data and format shared external drives as exFAT for full Windows and macOS read/write access."
+                    ],
+                    guidance: "1st-Line Resolve: Recommend exFAT for cross-platform external drives."
+                },
+                {
+                    id: "KB-1713",
+                    category: "File Systems",
+                    title: "ReFS Self-Healing &amp; Server Storage Pool Usage (FS-SRV-03)",
+                    tags: "refs resilient server storage spaces integrity boot FS-SRV-03",
+                    appliesTo: "Questions regarding Resilient File System (ReFS) on Windows Server vs. standard Windows 11 desktops.",
+                    cause: "ReFS is designed for petabyte-scale server volumes and Hyper-V hosts with automatic corruption repair, not desktop OS boot drives.",
+                    steps: [
+                        "Do not attempt to convert a Windows 11 C: boot partition to ReFS; keep desktops on NTFS."
+                    ],
+                    guidance: "Informational: Use NTFS for Windows client boot drives."
+                },
+                {
+                    id: "KB-1714",
+                    category: "OS / Windows",
+                    title: "Showing Hidden Files &amp; File Extensions in File Explorer (WIN-EXP-04)",
+                    tags: "file explorer extensions hidden files view options exe docx WIN-EXP-04",
+                    appliesTo: "Users unable to see .exe or .docx extensions or AppData hidden folders during troubleshooting.",
+                    cause: "Windows hides known file extensions and hidden system folders by default.",
+                    steps: [
+                        "Open File Explorer &rarr; View &rarr; Show &rarr; tick 'File name extensions' and 'Hidden items'."
+                    ],
+                    guidance: "1st-Line Resolve: Enable File name extensions in File Explorer View."
+                },
+                {
+                    id: "KB-1715",
+                    category: "OS / Windows",
+                    title: "Windows Update Paused or Stuck Downloading (WIN-UPD-05)",
+                    tags: "windows update stuck reboot active hours softwaredistribution WIN-UPD-05",
+                    appliesTo: "Workstations reporting pending security patches or stuck Windows Update percentages.",
+                    cause: "Corrupted SoftwareDistribution cache or user postponing restarts outside Active Hours.",
+                    steps: [
+                        "Check Settings &rarr; Windows Update &rarr; Update history for error codes.",
+                        "Restart the PC cleanly before resetting the Windows Update service."
+                    ],
+                    guidance: "1st-Line Resolve: Complete pending restart or reset Windows Update cache."
+                },
+                {
+                    id: "KB-1716",
+                    category: "OS / Windows",
+                    title: "High Disk Usage &amp; Virtual Memory Page File Thrashing (WIN-MEM-06)",
+                    tags: "ram memory page file virtual memory slow disk 100% WIN-MEM-06",
+                    appliesTo: "Workstations running very slowly with heavy SSD/HDD activity when many browser tabs and apps are open.",
+                    cause: "Physical RAM is exhausted, forcing Windows to page heavily to the storage drive.",
+                    steps: [
+                        "Check Task Manager &rarr; Performance &rarr; Memory to see committed RAM vs. physical capacity.",
+                        "Close unused memory-heavy apps or request a RAM upgrade if workload consistently exceeds 8 GB."
+                    ],
+                    guidance: "1st-Line Resolve / Hardware Upgrade Review."
+                },
+                {
+                    id: "KB-1717",
+                    category: "Software & Apps",
+                    title: "End of Life (EOL) Software Security Risk &amp; Upgrade Policy (APP-EOL-02)",
+                    tags: "eol end of life extended support beta upgrade patch security APP-EOL-02",
+                    appliesTo: "Requests to keep legacy applications or operating systems running past vendor End of Life.",
+                    cause: "EOL software receives zero security patches and exposes the corporate network to unpatched vulnerabilities.",
+                    steps: [
+                        "Verify vendor life-cycle status (Public Beta, Supported, Extended Support, or EOL).",
+                        "Escalate EOL software for planned migration rather than granting permanent exceptions."
+                    ],
+                    guidance: "Redirect -> Tier 2 / Change Management for upgrade."
+                },
+                {
+                    id: "KB-1718",
+                    category: "Software & Apps",
+                    title: "32-bit vs. 64-bit Application &amp; OS Architecture Checks (APP-ARC-03)",
+                    tags: "32-bit 64-bit x86 x64 compatibility tpm 2.0 uefi APP-ARC-03",
+                    appliesTo: "Installer errors stating 'This app cannot run on your PC' or missing Windows 11 TPM 2.0/CPU prerequisites.",
+                    cause: "64-bit software cannot run on 32-bit OS builds, and Windows 11 enforces UEFI + TPM 2.0 hardware checks.",
+                    steps: [
+                        "Confirm OS architecture and TPM 2.0 status in System Information (msinfo32).",
+                        "Download the matching installer architecture from the approved software repository."
+                    ],
+                    guidance: "1st-Line Check: Verify OS architecture and minimum hardware specs."
+                },
+                {
+                    id: "KB-1719",
+                    category: "Software & Apps",
+                    title: "Microsoft 365 Outlook Cached Mode Profile Corruption (APP-OLK-04)",
+                    tags: "outlook ost cached mode search freeze profile APP-OLK-04",
+                    appliesTo: "Single user experiencing Outlook crashes or missing local mailbox search results.",
+                    cause: "Corrupted local .ost cache file.",
+                    steps: [
+                        "Close Outlook, open Control Panel &rarr; Mail &rarr; Show Profiles, and create a fresh profile to resync from Exchange Online."
+                    ],
+                    guidance: "1st-Line Resolve: Recreate Outlook mail profile."
+                },
+                {
+                    id: "KB-1720",
+                    category: "Networking & Wi-Fi",
+                    title: "APIPA (169.254.x.x) &amp; DHCP Lease Renewal (NET-DHC-01)",
+                    tags: "apipa 169.254 dhcp ipconfig renew gateway cable NET-DHC-01",
+                    appliesTo: "Workstations showing 169.254.x.x IPv4 addresses and no Default Gateway.",
+                    cause: "Client cannot reach a DHCP server due to an unplugged patch cable, wrong VLAN, or full DHCP scope.",
+                    steps: [
+                        "Run ipconfig /release then ipconfig /renew in CLI.",
+                        "If 169.254.x.x persists on a single PC, test the wall port; if a whole floor is affected, escalate to Network Team."
+                    ],
+                    guidance: "1st-Line Triage: Test ipconfig /renew and check scope."
+                },
+                {
+                    id: "KB-1721",
+                    category: "Networking & Wi-Fi",
+                    title: "DNS Resolution Failure vs. Gateway Connectivity (NET-DNS-02)",
+                    tags: "dns nslookup ping 8.8.8.8 websites fail flushdns NET-DNS-02",
+                    appliesTo: "Users able to ping IP addresses (e.g. 8.8.8.8) but unable to load websites by domain name.",
+                    cause: "Wrong static DNS server entry or stale local DNS resolver cache.",
+                    steps: [
+                        "Run nslookup bbc.co.uk and ipconfig /all in CLI.",
+                        "Set DNS to corporate DNS (10.10.20.10) or DHCP automatic, then run ipconfig /flushdns."
+                    ],
+                    guidance: "1st-Line Resolve: Correct DNS server settings and flush cache."
+                },
+                {
+                    id: "KB-1722",
+                    category: "Networking & Wi-Fi",
+                    title: "Mac / Windows Corporate VPN Certificate Handshake Failure (NET-VPN-03)",
+                    tags: "vpn certificate tls handshake macos keychain PRB-004102 NET-VPN-03",
+                    appliesTo: "macOS laptops unable to complete GlobalConnect VPN login after quarterly root certificate rotation.",
+                    cause: "Keychain profile failed to pull the updated intermediate CA certificate (tracked under PRB-004102).",
+                    steps: [
+                        "Confirm user is running macOS 15 with GlobalConnect v6.1.",
+                        "Link to PRB-004102 and push updated MDM profile via Jamf Self-Service."
+                    ],
+                    guidance: "Link PRB-004102 &amp; push MDM certificate profile."
+                },
+                {
+                    id: "KB-1723",
+                    category: "Hardware & Peripherals",
+                    title: "Swollen Lithium-Ion Battery Emergency Quarantine (HW-BAT-01)",
+                    tags: "swollen battery lithium fire trackpad bulging laptop HW-BAT-01",
+                    appliesTo: "Any laptop, tablet, or smartphone showing a bulging chassis, lifted trackpad, or swollen battery pack.",
+                    cause: "Degraded lithium-ion cells release flammable gas; charging or puncturing risks thermal runaway fire.",
+                    steps: [
+                        "Unplug AC power immediately and power the device off.",
+                        "Never press the trackpad down or bin the device in normal waste; place in a fire-safe hazardous e-waste container."
+                    ],
+                    guidance: "P1 Safety Resolve: Power off, quarantine safely, and issue spare."
+                },
+                {
+                    id: "KB-1724",
+                    category: "Hardware & Peripherals",
+                    title: "Ricoh MFD Static IP Conflict Check Before Setup (HW-PRN-02)",
+                    tags: "ricoh mfd printer static ip ping conflict service request HW-PRN-02",
+                    appliesTo: "Service Requests to assign a static IPv4 address to a new office printer or MFD.",
+                    cause: "Assigning an already-used IP knocks an existing printer offline.",
+                    steps: [
+                        "Ping the requested IP in CLI first; if it replies, return the SR to the Network Team for a free IP."
+                    ],
+                    guidance: "Verify IP is free via ping before configuring."
+                },
+                {
+                    id: "KB-1725",
+                    category: "Hardware & Peripherals",
+                    title: "USB-C Dock Power Delivery &amp; External Display Detection (HW-DCK-03)",
+                    tags: "usb-c dock monitor display power delivery charging HW-DCK-03",
+                    appliesTo: "Docked laptops failing to charge or detect dual external monitors.",
+                    cause: "Low-wattage dock PD port or loose Thunderbolt/USB-C host cable.",
+                    steps: [
+                        "Reseat the USB-C host cable, test power cycling the dock, and verify OEM charger wattage."
+                    ],
+                    guidance: "1st-Line Resolve: Reseat dock cable and verify wattage."
+                },
+                {
+                    id: "KB-1726",
+                    category: "Security & AUP",
+                    title: "Acceptable Use Policy (AUP): Unknown USB Drives &amp; Rogue Devices (SEC-AUP-01)",
+                    tags: "aup usb unknown flash drive malware security policy SEC-AUP-01",
+                    appliesTo: "Staff finding unlabelled USB drives or attempting to connect personal storage devices.",
+                    cause: "Unknown USB media can carry malware or BadUSB hardware payloads.",
+                    steps: [
+                        "Never plug unknown USB sticks into corporate workstations; hand them in to Security."
+                    ],
+                    guidance: "Security SOP: Confiscate/hand in unknown media to Security."
+                },
+                {
+                    id: "KB-1727",
+                    category: "Security & AUP",
+                    title: "Phishing Email &amp; Credential Compromise Containment (SEC-PHSH-03)",
+                    tags: "phishing credential mfa isolate soc netstat 4444 SEC-PHSH-03",
+                    appliesTo: "Users reporting they clicked a suspicious link and entered corporate M365 credentials.",
+                    cause: "Active credential theft and potential attacker session persistence.",
+                    steps: [
+                        "Disconnect the device from corporate Wi-Fi/Ethernet and escalate immediately to Security / SOC."
+                    ],
+                    guidance: "P1 Redirect -> Security / SOC Team."
+                },
+                {
+                    id: "KB-1728",
+                    category: "Problem Management & KEDB",
+                    title: "ITIL Incident vs. Problem vs. Known Error (KEDB) Quick Guide (ITIL-PRB-01)",
+                    tags: "itil incident problem kedb known error workaround root cause ITIL-PRB-01",
+                    appliesTo: "Determining whether to resolve a ticket as a standalone Incident, link an open Problem (PRB), or apply a KEDB workaround.",
+                    cause: "An Incident restores normal service fast; Problem Management finds and eliminates the root cause behind recurring incidents.",
+                    steps: [
+                        "Check Open Problems (PRB) whenever multiple users report the same symptom.",
+                        "Apply documented KEDB workarounds to restore service while Tier 3 builds the permanent fix."
+                    ],
+                    guidance: "ITIL Reference: Restore service first, link PRB records for root cause."
                 }
             ],
             incidents: [
@@ -1721,7 +2003,7 @@
                             </div>`
                         }
                     }, true),
-                    rationale: "Security / Policy (P2 High): Unmanaged personal laptop (no Asset ID) running BitTorrent piracy on corporate Wi-Fi is a clear Acceptable Use Policy (AUP) breach. Attach KB-1701, preserve logs, and escalate to Security & Network Team."
+                    rationale: "Security / Policy (P2 High): Unmanaged personal laptop (no Asset ID) running BitTorrent piracy on corporate Wi-Fi is a clear Acceptable Use Policy (AUP) breach. Follow KB-1701, preserve logs, and escalate to Security & Network Team."
                 },
                 {
                     id: "INC-1702",
@@ -1848,7 +2130,7 @@
                             </div>`
                         }
                     }, true),
-                    rationale: "Security / Policy (P2 High — Problem Management): Recurring Symantec Anti-Virus detections across multiple Branch Office 2 assets (AST-BR2-014, AST-BR2-015, AST-BR2-018) via a USB drive mounted as E:. Clearing each PC only treats the Incident; attach KB-1704 and Redirect to Problem Management & Security to trace and quarantine the infected USB media."
+                    rationale: "Security / Policy (P2 High — Problem Management): Recurring Symantec Anti-Virus detections across multiple Branch Office 2 assets (AST-BR2-014, AST-BR2-015, AST-BR2-018) via a USB drive mounted as E:. Clearing each PC only treats the Incident; follow KB-1704 and Redirect to Problem Management & Security to trace and quarantine the infected USB media."
                 },
                 {
                     id: "INC-1705",
@@ -1927,7 +2209,7 @@
                             </div>`
                         }
                     }, true),
-                    rationale: "OS / Windows (P4 Low): Single-user Windows Search index corruption (Event 7040) on AST-HR-011. Attach KB-1706, verify folder inclusion in Indexing Options, and rebuild the search index at 1st-Line (standalone incident — no Problem link)."
+                    rationale: "OS / Windows (P4 Low): Single-user Windows Search index corruption (Event 7040) on AST-HR-011. Follow KB-1706, verify folder inclusion in Indexing Options, and rebuild the search index at 1st-Line (standalone incident — no Problem link)."
                 },
                 {
                     id: "INC-1707",
@@ -1984,7 +2266,7 @@
                             </div>`
                         }
                     }, true),
-                    rationale: "Network (P3 Medium — Existing Problem PRB-004108): Team-level recurring 14:00 Wi-Fi outage on AP-FL3-EAST matches open Problem PRB-004108. Attach KB-1707, link the ticket to PRB-004108, and apply the Workaround (wired Ethernet docks or AP-FL3-WEST)."
+                    rationale: "Network (P3 Medium — Existing Problem PRB-004108): Team-level recurring 14:00 Wi-Fi outage on AP-FL3-EAST matches open Problem PRB-004108. Follow KB-1707, link the ticket to PRB-004108, and apply the Workaround (wired Ethernet docks or AP-FL3-WEST)."
                 },
                 {
                     id: "INC-1708",
@@ -2024,7 +2306,7 @@
                             </div>`
                         }
                     }, true),
-                    rationale: "OS / Windows (P4 Low): Single-user Windows Power Options setting on AST-OPS-009. Attach KB-1708 and change 'Closing the lid (Plugged in)' to 'Do nothing' while leaving 'On battery' set to Sleep (standalone incident — no Problem link)."
+                    rationale: "OS / Windows (P4 Low): Single-user Windows Power Options setting on AST-OPS-009. Follow KB-1708 and change 'Closing the lid (Plugged in)' to 'Do nothing' while leaving 'On battery' set to Sleep (standalone incident — no Problem link)."
                 },
                 {
                     id: "INC-1709",
@@ -2075,7 +2357,7 @@
                             </div>`
                         }
                     }, true),
-                    rationale: "Software (P2 High — Existing Problem PRB-004115): Department-wide outage blocking the entire Call Centre caused by the CRMClient v4.8.2 connection leak. Attach KB-1709, link existing Problem PRB-004115, and Redirect to Tier 3 Application Engineering for phased rollback to v4.8.1."
+                    rationale: "Software (P2 High — Existing Problem PRB-004115): Department-wide outage blocking the entire Call Centre caused by the CRMClient v4.8.2 connection leak. Follow KB-1709, link existing Problem PRB-004115, and Redirect to Tier 3 Application Engineering for phased rollback to v4.8.1."
                 },
                 {
                     id: "INC-1710",
@@ -2115,7 +2397,7 @@
                             </div>`
                         }
                     }, true),
-                    rationale: "OS / Windows (P4 Low): Single-user Windows input language misconfiguration (US QWERTY active on a physical UK ISO keyboard) on AST-FIN-012. Attach KB-1710 and switch Windows input layout to English (United Kingdom) QWERTY (standalone incident — no Problem link)."
+                    rationale: "OS / Windows (P4 Low): Single-user Windows input language misconfiguration (US QWERTY active on a physical UK ISO keyboard) on AST-FIN-012. Follow KB-1710 and switch Windows input layout to English (United Kingdom) QWERTY (standalone incident — no Problem link)."
                 }
             ]
         }
@@ -2133,9 +2415,11 @@
             activeRecordTab: 'details',
             activeToolKey: 'devmgr',
             kbSearch: '',
+            kbCategory: 'All',
             kbFeedback: '',
             prbSearch: '',
             prbFeedback: '',
+            validated: false,
             cliTimers: [],
             answers: SN_QUEUES[labId].incidents.map(() => ({
                 domain: '', priority: '', routing: '', target: '', attachedKb: '', linkedProblem: '',
@@ -2376,9 +2660,19 @@
         snRenderDetail(labId);
     }
 
+    function snToggleGuide(labId, guideKey) {
+        const el = document.getElementById(labId + '-' + guideKey);
+        if (!el) return;
+        const willOpen = el.classList.contains('hidden');
+        ['dguide', 'pguide'].forEach(k => {
+            const g = document.getElementById(labId + '-' + k);
+            if (g) g.classList.add('hidden');
+        });
+        if (willOpen) el.classList.remove('hidden');
+    }
+
     function snTogglePriorityGuide(labId) {
-        const el = document.getElementById(labId + '-pguide');
-        if (el) el.classList.toggle('hidden');
+        snToggleGuide(labId, 'pguide');
     }
 
     function snGetFilteredTargets(inc, routing) {
@@ -2391,9 +2685,46 @@
         });
     }
 
-    function snIsKbUnlocked(inc, ans) {
+    function snIsKbUnlocked(inc, ans, q) {
+        if (q && q.noKbAttach) return true;
         if (!inc.requiredKbId) return true;
         return ans.attachedKb === inc.requiredKbId;
+    }
+
+    function snSetKbCategory(labId, cat) {
+        SN_STATE[labId].kbCategory = cat;
+        snRenderDetail(labId);
+    }
+
+    function snOpenRelatedKb(labId, idx, kbId) {
+        const st = SN_STATE[labId];
+        st.selectedIdx = idx;
+        st.activeRecordTab = 'kb';
+        st.kbCategory = 'All';
+        st.kbSearch = kbId;
+        snRenderQueue(labId);
+    }
+
+    function snGetRelatedKbs(q, inc) {
+        if (Array.isArray(inc.relatedKbs) && inc.relatedKbs.length) return inc.relatedKbs;
+        if (inc.requiredKbId) {
+            const found = (q.kbArticles || []).find(a => a.id === inc.requiredKbId);
+            return [{ id: inc.requiredKbId, title: found ? found.title : inc.requiredKbId }];
+        }
+        return [];
+    }
+
+    function snIsIncidentCorrect(q, inc, ans) {
+        const hasProblems = Array.isArray(q.problemRecords) && q.problemRecords.length > 0;
+        const kbOk = snIsKbUnlocked(inc, ans, q);
+        const expectedPrb = inc.idealProblemId || '';
+        const actualPrb = ans.linkedProblem || '';
+        const prbOk = !hasProblems || (actualPrb === expectedPrb);
+        return kbOk && prbOk &&
+               ans.domain === inc.idealDomain &&
+               ans.priority === inc.idealPriority &&
+               ans.routing === inc.idealRouting &&
+               ans.target === inc.idealTarget;
     }
 
     function snSetKbSearch(labId, query) {
@@ -2471,39 +2802,50 @@
     function snRenderKbList(labId) {
         const q = SN_QUEUES[labId];
         const st = SN_STATE[labId];
-        const inc = q.incidents[st.selectedIdx];
         const ans = st.answers[st.selectedIdx];
         const listEl = document.getElementById(labId + '-kblist');
         if (!listEl) return;
         const term = (st.kbSearch || '').trim().toLowerCase();
-        const articles = (q.kbArticles || []).filter(a => {
+        const cat = st.kbCategory || 'All';
+        const allArticles = q.kbArticles || [];
+        const articles = allArticles.filter(a => {
+            if (cat !== 'All' && a.category !== cat) return false;
             if (!term) return true;
-            const blob = [a.id, a.title, a.tags, a.summary, a.appliesTo || '', a.cause || '', (a.steps || []).join(' '), a.guidance || ''].join(' ').toLowerCase();
+            const blob = [a.id, a.category || '', a.title, a.tags, a.summary || '', a.appliesTo || '', a.cause || '', (a.steps || []).join(' '), a.guidance || ''].join(' ').toLowerCase();
             return blob.includes(term);
         });
+        const countEl = document.getElementById(labId + '-kbcount');
+        if (countEl) countEl.textContent = `Showing ${articles.length} of ${allArticles.length} articles`;
         if (!articles.length) {
-            listEl.innerHTML = '<div class="p-3 text-xs text-slate-400">No Knowledge Articles match your search. Try another keyword (e.g. error code, device, or symptom).</div>';
+            listEl.innerHTML = '<div class="p-3 text-xs text-slate-400">No Knowledge Articles match your filter/search. Try another keyword (e.g. error code, device, or symptom).</div>';
             return;
         }
-        listEl.innerHTML = articles.map(a => {
+        const limit = q.noKbAttach ? 30 : articles.length;
+        listEl.innerHTML = articles.slice(0, limit).map(a => {
             const attached = ans.attachedKb === a.id;
             const stepsHtml = (a.steps && a.steps.length)
                 ? `<div class="space-y-1"><div class="text-[10px] font-mono uppercase text-sky-300">Procedure &amp; Checks</div><ol class="list-decimal pl-4 space-y-0.5 text-slate-300">${a.steps.map(s => `<li>${s}</li>`).join('')}</ol></div>`
                 : '';
-            return `<div class="p-3.5 rounded-xl bg-slate-950 border ${attached ? 'border-netcom-lime/60' : 'border-slate-800'} space-y-2 text-xs">
+            const catHtml = a.category
+                ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px] mr-1.5">${a.category}</span>`
+                : '';
+            const attachBtn = q.noKbAttach
+                ? ''
+                : `<button type="button" onclick="snAttachKb('${labId}', '${a.id}')" class="px-2.5 py-1 rounded text-[11px] font-bold transition shrink-0 ${attached ? 'bg-netcom-lime text-netcom-dark' : 'bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30'}">${attached ? 'Attached' : 'Attach KB to Incident'}</button>`;
+            return `<div class="p-3.5 rounded-xl bg-slate-950 border ${!q.noKbAttach && attached ? 'border-netcom-lime/60' : 'border-slate-800'} space-y-2 text-xs">
                 <div class="flex items-start justify-between gap-2 flex-wrap border-b border-slate-800/80 pb-2">
                     <div>
                         <span class="font-mono font-bold text-sky-300 mr-1.5">${a.id}</span>
-                        <span class="font-bold text-white">${a.title}</span>
+                        ${catHtml}<span class="font-bold text-white">${a.title}</span>
                     </div>
-                    <button type="button" onclick="snAttachKb('${labId}', '${a.id}')" class="px-2.5 py-1 rounded text-[11px] font-bold transition shrink-0 ${attached ? 'bg-netcom-lime text-netcom-dark' : 'bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30'}">${attached ? 'Attached' : 'Attach KB to Incident'}</button>
+                    ${attachBtn}
                 </div>
                 ${a.appliesTo ? `<div><span class="text-[10px] font-mono uppercase text-amber-300">Applies To / Symptoms: </span><span class="text-slate-300">${a.appliesTo}</span></div>` : ''}
                 <p class="text-slate-300 leading-relaxed">${a.cause ? `<span class="text-[10px] font-mono uppercase text-slate-400 mr-1">Cause:</span>${a.cause}` : a.summary}</p>
                 ${stepsHtml}
                 <div class="text-[11px] font-mono text-slate-300 bg-slate-900/90 px-2.5 py-1.5 rounded border border-slate-800">Action / Escalation Rule: <span class="text-white font-semibold">${a.guidance}</span></div>
             </div>`;
-        }).join('');
+        }).join('') + (articles.length > limit ? `<div class="p-2.5 text-center text-[11px] font-mono text-slate-400">Showing top ${limit} matches. Select a Category or type a keyword to narrow down (${articles.length} total matches).</div>` : '');
     }
 
     function snRenderQueue(labId) {
@@ -2575,7 +2917,7 @@
         const container = document.getElementById(labId + '-detail');
         if (!container) return;
 
-        const kbUnlocked = snIsKbUnlocked(inc, ans);
+        const kbUnlocked = snIsKbUnlocked(inc, ans, q);
         const domainOpts = q.domains.map(d => `<option value="${d}" ${ans.domain === d ? 'selected' : ''}>${d}</option>`).join('');
         const prioOpts = [
             ['P1', 'P1 - Critical: Whole Org / Safety'],
@@ -2668,14 +3010,28 @@
                 `;
             }
         } else if (st.activeRecordTab === 'kb') {
+            const catPills = (q.kbCategories && q.kbCategories.length)
+                ? `<div class="flex flex-wrap gap-1.5">${['All', ...q.kbCategories].map(c => {
+                    const active = (st.kbCategory || 'All') === c;
+                    return `<button type="button" onclick="snSetKbCategory('${labId}', '${c}')" class="px-2.5 py-1 rounded-full font-mono text-[10px] border transition ${active ? 'bg-netcom-lime text-netcom-dark border-netcom-lime font-bold' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">${c}</button>`;
+                }).join('')}</div>`
+                : '';
+            const libHeader = q.noKbAttach
+                ? `<div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="text-xs text-slate-300">Search or filter all <strong class="text-white">${(q.kbArticles || []).length} Knowledge Articles</strong> as a reference resource &mdash; articles may or may not apply to a ticket, and no attachment is required.</div>
+                        <span id="${labId}-kbcount" class="text-[11px] font-mono text-sky-300"></span>
+                    </div>`
+                : '';
             tabBody = `
                 <div class="space-y-3">
+                    ${libHeader}
+                    ${catPills}
                     <div class="flex flex-wrap items-center gap-2">
-                        <input type="text" value="${(st.kbSearch || '').replace(/"/g, '&quot;')}" oninput="snSetKbSearch('${labId}', this.value)" placeholder="Search Knowledge Base by error code, device, or symptom..." class="flex-1 min-w-[220px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-netcom-lime focus:outline-none">
+                        <input type="text" value="${(st.kbSearch || '').replace(/"/g, '&quot;')}" oninput="snSetKbSearch('${labId}', this.value)" placeholder="Search Knowledge Library by title, error code, device, or symptom..." class="flex-1 min-w-[220px] px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white focus:border-netcom-lime focus:outline-none">
                         <button type="button" onclick="snSetKbSearch('${labId}', '')" class="px-2.5 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold hover:bg-slate-700">Clear</button>
                     </div>
-                    ${st.kbFeedback ? `<div class="p-2.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700">${st.kbFeedback}</div>` : ''}
-                    <div id="${labId}-kblist" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+                    ${(!q.noKbAttach && st.kbFeedback) ? `<div class="p-2.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700">${st.kbFeedback}</div>` : ''}
+                    <div id="${labId}-kblist" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
                 </div>
             `;
         } else {
@@ -2696,6 +3052,23 @@
             ? q.problemRecords.map(p => `<option value="${p.id}" ${ans.linkedProblem === p.id ? 'selected' : ''}>${p.id} &mdash; ${p.shortTitle || p.title}</option>`).join('')
             : '';
         const kbBanner = '';
+        const kbTabLabel = q.noKbAttach ? `Knowledge Library (${(q.kbArticles || []).length})` : 'Knowledge Base (KB)';
+        let reviewBannerHtml = '';
+        if (st.validated) {
+            const ok = snIsIncidentCorrect(q, inc, ans);
+            const relKbs = snGetRelatedKbs(q, inc);
+            const relHtml = (q.noKbAttach && relKbs.length)
+                ? `<div class="text-[11px] font-mono text-sky-300 mt-1.5">Related KB: ${relKbs.map(k => `<button type="button" onclick="snOpenRelatedKb('${labId}', ${st.selectedIdx}, '${k.id}')" class="underline hover:text-netcom-lime text-left">${k.id} &mdash; ${k.title}</button>`).join(', ')}</div>`
+                : '';
+            const expectedPrb = inc.idealProblemId || '';
+            const prbTag = expectedPrb ? ` [Attach ${expectedPrb}]` : '';
+            reviewBannerHtml = `
+                <div class="p-3.5 rounded-xl border ${ok ? 'bg-netcom-lime/10 border-netcom-lime/40' : 'bg-rose-500/10 border-rose-400/40'} space-y-1 text-xs">
+                    <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${ok ? '&#10003; PASS' : '&#10007; REVIEW &mdash; Expected ' + inc.idealDomain + ', ' + inc.idealPriority + ', ' + inc.idealRouting + ' (' + inc.idealTarget + ')' + prbTag}</div>
+                    <p class="text-slate-200 leading-relaxed">${inc.rationale}</p>
+                    ${relHtml}
+                </div>`;
+        }
 
         container.innerHTML = `
             <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-700 pb-3">
@@ -2703,7 +3076,7 @@
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="font-mono text-xs font-bold text-sky-300">${inc.id}</span>
                         <span class="text-xs text-slate-400">&bull; Opened ${inc.opened} via ${inc.channel}</span>
-                        ${ans.attachedKb ? `<span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono text-[10px] font-bold">${ans.attachedKb}</span>` : ''}
+                        ${(!q.noKbAttach && ans.attachedKb) ? `<span class="px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono text-[10px] font-bold">${ans.attachedKb}</span>` : ''}
                         ${ans.linkedProblem ? `<span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/40 font-mono text-[10px] font-bold">${ans.linkedProblem}</span>` : ''}
                     </div>
                     <h3 class="text-base font-bold text-white mt-0.5">${inc.shortDesc}</h3>
@@ -2711,11 +3084,12 @@
                 <div class="flex flex-wrap gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
                     <button type="button" onclick="snSwitchRecordTab('${labId}', 'details')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'details' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Incident Details</button>
                     <button type="button" onclick="snSwitchRecordTab('${labId}', 'diagnostics')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'diagnostics' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Live Diagnostics (7 Tools)</button>
-                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'kb')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'kb' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">Knowledge Base (KB)</button>
+                    <button type="button" onclick="snSwitchRecordTab('${labId}', 'kb')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'kb' ? 'bg-netcom-lime text-netcom-dark' : 'text-slate-300 hover:text-white'}">${kbTabLabel}</button>
                     ${hasProblems ? `<button type="button" onclick="snSwitchRecordTab('${labId}', 'problems')" class="px-3 py-1 rounded-lg text-xs font-bold transition ${st.activeRecordTab === 'problems' ? 'bg-purple-400 text-slate-950' : 'text-purple-200 hover:text-white'}">Open Problems (PRB)</button>` : ''}
                 </div>
             </div>
 
+            ${reviewBannerHtml}
             ${tabBody}
             ${kbBanner}
 
@@ -2783,6 +3157,8 @@
     function snValidateQueue(labId) {
         const q = SN_QUEUES[labId];
         const st = SN_STATE[labId];
+        st.validated = true;
+        snRenderDetail(labId);
         const box = document.getElementById(labId + '-validation');
         if (!box) return;
 
@@ -2790,20 +3166,20 @@
         const hasProblems = Array.isArray(q.problemRecords) && q.problemRecords.length > 0;
         const rows = q.incidents.map((inc, idx) => {
             const ans = st.answers[idx];
-            const kbOk = snIsKbUnlocked(inc, ans);
+            const ok = snIsIncidentCorrect(q, inc, ans);
+            if (ok) score++;
             const expectedPrb = inc.idealProblemId || '';
             const actualPrb = ans.linkedProblem || '';
-            const prbOk = !hasProblems || (actualPrb === expectedPrb);
-            const ok = kbOk && prbOk &&
-                       ans.domain === inc.idealDomain &&
-                       ans.priority === inc.idealPriority &&
-                       ans.routing === inc.idealRouting &&
-                       ans.target === inc.idealTarget;
-            if (ok) score++;
             const prbTag = expectedPrb ? ` [Attach ${expectedPrb}]` : (hasProblems && actualPrb ? ' [No PRB Link Expected]' : '');
+            const relKbs = snGetRelatedKbs(q, inc);
+            const relHtml = (q.noKbAttach && relKbs.length)
+                ? `<div class="text-[10px] font-mono text-sky-300 mt-1">Related KB: ${relKbs.map(k => `<button type="button" onclick="snOpenRelatedKb('${labId}', ${idx}, '${k.id}')" class="underline hover:text-netcom-lime text-left">${k.id} &mdash; ${k.title}</button>`).join(', ')}</div>`
+                : '';
+            const kbBadge = (!q.noKbAttach && inc.requiredKbId) ? ` [${inc.requiredKbId}]` : '';
             return `<div class="p-2.5 rounded-lg border ${ok ? 'bg-netcom-lime/10 border-netcom-lime/40' : 'bg-rose-500/10 border-rose-400/40'}">
-                <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${inc.id}: ${ok ? 'PASS' : 'REVIEW'} &mdash; Expected ${inc.idealDomain}, ${inc.idealPriority}, ${inc.idealRouting} (${inc.idealTarget})${inc.requiredKbId ? ' [' + inc.requiredKbId + ']' : ''}${prbTag}</div>
+                <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${inc.id}: ${ok ? 'PASS' : 'REVIEW'} &mdash; Expected ${inc.idealDomain}, ${inc.idealPriority}, ${inc.idealRouting} (${inc.idealTarget})${kbBadge}${prbTag}</div>
                 <div class="text-slate-300 mt-1">${inc.rationale}</div>
+                ${relHtml}
             </div>`;
         }).join('');
 
@@ -2821,6 +3197,8 @@
             cliHistory: [], ipReleased: false, cliHistIdx: -1
         }));
         SN_STATE[labId].selectedIdx = 0;
+        SN_STATE[labId].validated = false;
+        SN_STATE[labId].kbCategory = 'All';
         SN_STATE[labId].kbSearch = '';
         SN_STATE[labId].kbFeedback = '';
         SN_STATE[labId].prbSearch = '';
