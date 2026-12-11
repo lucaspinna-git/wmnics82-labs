@@ -591,12 +591,12 @@
                         <div id="l18-cli-out" class="space-y-1 max-h-64 overflow-y-auto text-white flex-1">
                             <div class="text-slate-400">Microsoft Windows [Version 10.0.26100.2605] &mdash; Elevated Admin Prompt. Type <span class="text-white">help</span> or enter any command manually below.</div>
                         </div>
-                        <form onsubmit="event.preventDefault(); const inp=document.getElementById('l18-cli-input'); l18RunCli(inp.value); inp.value=''; l18SyncCaret();" class="flex items-center gap-1.5 pt-1.5 border-t border-slate-800/80 cursor-text" onclick="document.getElementById('l18-cli-input').focus()">
+                        <form autocomplete="off" onsubmit="event.preventDefault(); const inp=document.getElementById('l18-cli-input'); l18RunCli(inp.value); inp.value=''; l18SyncCaret();" class="flex items-center gap-1.5 pt-1.5 border-t border-slate-800/80 cursor-text" onclick="document.getElementById('l18-cli-input').focus()">
                             <span id="l18-cli-prompt" class="font-bold shrink-0 text-netcom-lime">C:\Windows\System32&gt;</span>
                             <div class="relative flex-1 min-w-0 flex items-center h-5">
                                 <span id="l18-cli-typed" class="whitespace-pre font-mono font-bold text-[11px] text-white"></span><span class="inline-block w-[7px] h-[2px] bg-white self-end mb-[3px] shrink-0" style="animation: snBlink 1s steps(1, end) infinite;" aria-hidden="true"></span>
                                 <span id="l18-cli-ph" class="text-slate-500 font-normal text-[11px] ml-1.5 truncate pointer-events-none">Type a command (e.g. dir, cd Docs, gpupdate /force, sfc /scannow, help)...</span>
-                                <input type="text" id="l18-cli-input" oninput="l18SyncCaret()" onkeyup="l18SyncCaret()" onkeydown="l18CliKeyDown(event, this)" aria-label="Lesson 18 Command Prompt input" class="absolute inset-0 w-full h-full bg-transparent text-transparent caret-transparent font-mono font-bold text-[11px] focus:outline-none selection:bg-sky-500/30">
+                                <input type="text" id="l18-cli-input" name="l18_cli_cmd_off" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="l18SyncCaret()" onkeyup="l18SyncCaret()" onkeydown="l18CliKeyDown(event, this)" aria-label="Lesson 18 Command Prompt input" class="absolute inset-0 w-full h-full opacity-0 bg-transparent text-transparent caret-transparent font-mono font-bold text-[11px] focus:outline-none">
                             </div>
                         </form>
                     </div>
@@ -2915,12 +2915,12 @@ tools: buildNeutralTools({
                        </div>`;
 
                 const promptFormHtml = q.manualCli
-                    ? `<form onsubmit="event.preventDefault(); const inp=document.getElementById('${labId}-cli-input'); snRunCli('${labId}', inp.value); inp.value=''; snSyncCliCaret('${labId}');" class="flex items-center gap-1.5 pt-1 border-t border-slate-800/80 cursor-text" onclick="document.getElementById('${labId}-cli-input').focus()">
+                    ? `<form autocomplete="off" onsubmit="event.preventDefault(); const inp=document.getElementById('${labId}-cli-input'); snRunCli('${labId}', inp.value); inp.value=''; snSyncCliCaret('${labId}');" class="flex items-center gap-1.5 pt-1 border-t border-slate-800/80 cursor-text" onclick="document.getElementById('${labId}-cli-input').focus()">
                             <span class="font-bold shrink-0">C:\\&gt;</span>
                             <div class="relative flex-1 min-w-0 flex items-center h-5">
                                 <span id="${labId}-cli-typed" class="whitespace-pre font-mono font-bold text-[11px] text-white"></span><span class="inline-block w-[7px] h-[2px] bg-white self-end mb-[3px] shrink-0" style="animation: snBlink 1s steps(1, end) infinite;" aria-hidden="true"></span>
                                 <span id="${labId}-cli-ph" class="text-slate-500 font-normal text-[11px] ml-1.5 truncate pointer-events-none">Type a command (e.g. ipconfig /all, tracert 8.8.8.8, winver, help)...</span>
-                                <input type="text" id="${labId}-cli-input" oninput="snSyncCliCaret('${labId}')" onkeyup="snSyncCliCaret('${labId}')" onkeydown="snCliKeyDown(event, '${labId}', this)" aria-label="Command Prompt input" class="absolute inset-0 w-full h-full bg-transparent text-transparent caret-transparent font-mono font-bold text-[11px] focus:outline-none">
+                                <input type="text" id="${labId}-cli-input" name="${labId}_cli_cmd_off" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="snSyncCliCaret('${labId}')" onkeyup="snSyncCliCaret('${labId}')" onkeydown="snCliKeyDown(event, '${labId}', this)" aria-label="Command Prompt input" class="absolute inset-0 w-full h-full opacity-0 bg-transparent text-transparent caret-transparent font-mono font-bold text-[11px] focus:outline-none">
                             </div>
                        </form>`
                     : `<form onsubmit="event.preventDefault(); const inp=this.querySelector('input'); snRunCli('${labId}', inp.value); inp.value='';" class="flex items-center gap-1 pt-1 border-t border-slate-800/80">
@@ -3478,6 +3478,9 @@ tools: buildNeutralTools({
         if (!cmd) return;
         history.push(cmd);
         histIdx = -1;
+        const inp = document.getElementById('l18-cli-input');
+        if (inp) inp.value = '';
+        l18SyncCaret();
         const outEl = document.getElementById('l18-cli-out');
         if (!outEl) return;
         const res = runCmd(cmd);
@@ -3503,6 +3506,9 @@ tools: buildNeutralTools({
     };
 
     window.l18ClearCli = function () {
+        const inp = document.getElementById('l18-cli-input');
+        if (inp) inp.value = '';
+        l18SyncCaret();
         const outEl = document.getElementById('l18-cli-out');
         if (outEl) outEl.innerHTML = '';
     };
@@ -3513,6 +3519,9 @@ tools: buildNeutralTools({
         goals = { dir: false, whoami: false, winver: false, chkdsk: false, sfc: false, gpupdate: false, cls: false, shutdown: false };
         updatePrompt();
         updateGoals();
+        const inp = document.getElementById('l18-cli-input');
+        if (inp) inp.value = '';
+        l18SyncCaret();
         const outEl = document.getElementById('l18-cli-out');
         if (outEl) {
             outEl.innerHTML = '<div class="text-slate-400">Microsoft Windows [Version 10.0.26100.2605] &mdash; Elevated Admin Prompt. Type <span class="text-white">help</span> or enter any command manually below.</div>';
