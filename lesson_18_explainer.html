@@ -2176,9 +2176,27 @@ tools: buildNeutralTools({
                 'whoami': ['WHOAMI', '  Displays current domain\\username and security privileges.'],
                 'net use': ['NET USE [drive:] [\\\\server\\share] [/persistent:yes | /delete]', '  Lists, connects, or disconnects mapped network drives.'],
                 'net user': ['NET USER [username [password /add] [/logonpasswordchg:yes]]', '  Views or manages local user accounts.'],
-                'dir': ['DIR [/o:n|s|e|d] [/a:r|h|s|a]', '  Lists files and folders in the current directory.']
+                'dir': ['DIR [/o:n|s|e|d] [/t:c|a|w] [/a:r|h|s|a]', '  Lists and sorts/filters files and folders in the current directory.'],
+                'cd': ['CD [drive:][path]  |  CD..  |  CD\\', '  Displays or changes the current working directory.'],
+                'mkdir': ['MKDIR [drive:]path  (alias: MD)', '  Creates a new directory in the current path.'],
+                'md': ['MD [drive:]path  (alias: MKDIR)', '  Creates a new directory in the current path.'],
+                'rmdir': ['RMDIR [/S] [/Q] [drive:]path  (alias: RD)', '  Removes a directory (/S subdirectories, /Q quiet).'],
+                'rd': ['RD [/S] [/Q] [drive:]path  (alias: RMDIR)', '  Removes a directory (/S subdirectories, /Q quiet).'],
+                'copy': ['COPY source destination', '  Copies one or more files to another location.'],
+                'move': ['MOVE source destination', '  Moves files and renames files and directories.'],
+                'xcopy': ['XCOPY source [destination] [/S] [/E]', '  Legacy directory-tree copy tool (Microsoft recommends ROBOCOPY).'],
+                'robocopy': ['ROBOCOPY source destination [/S] [/E] [/XF] [/XD] [/L]', '  Robust File Copy (/L = dry-run list only).'],
+                'diskpart': ['DISKPART', '  Interactive disk and partition manager (select disk, detail disk, assign, extend, exit).'],
+                'format': ['FORMAT volume: [/FS:NTFS|FAT32|EXFAT] [/Q]', '  Formats a volume with the specified file system (/Q quick format).'],
+                'shutdown': ['SHUTDOWN [/s | /r | /h | /l] [/t xxx] [/a]', '  /s Shutdown  /r Restart  /h Hibernate  /l Log off  /t Delay  /a Abort'],
+                'cls': ['CLS', '  Clears the Command Prompt screen.']
             };
             if (helps[base]) return helps[base];
+            return ['Help summary: run "' + base + '" without switches or type "help".'];
+        }
+        if (cmd.startsWith('help ')) {
+            const topic = cmd.slice(5).trim();
+            if (topic) return snGetCliOutput(inc, topic + ' /?', ans);
         }
 
         if (cmd === 'ipconfig /release') {
@@ -2221,7 +2239,171 @@ tools: buildNeutralTools({
         }
 
         if (custom[cmd]) return custom[cmd];
-        return defaults[cmd] || ["'" + rawCmd.trim() + "' is not recognised as an internal or external command. Type help for available commands."];
+        if (defaults[cmd]) return defaults[cmd];
+
+        // Dynamic Lab 18.2 CLI parity (cd/cd.., dir switches, mkdir/md, rmdir/rd, copy/move/xcopy/robocopy, chkdsk/diskpart/format/sfc/gpupdate/gpresult/shutdown)
+        if (ans) {
+            if (!ans.cliCwd) ans.cliCwd = 'C:\\Windows\\System32';
+            if (!ans.cliFolders) ans.cliFolders = { 'C:\\Windows\\System32': ['drivers', 'wbem'], 'C:\\Users\\Trainee\\Docs': ['Reports'], 'C:\\': ['Windows', 'Users'], 'D:\\': ['Backups'] };
+            if (!ans.cliFiles) ans.cliFiles = {
+                'C:\\Windows\\System32': [
+                    { name: 'cmd.exe', size: 289792, date: '10/12/2026  09:00', attr: 'S' },
+                    { name: 'boot.ini', size: 512, date: '10/12/2026  08:15', attr: 'H' },
+                    { name: 'system.log', size: 14336, date: '10/12/2026  09:42', attr: 'A' }
+                ],
+                'C:\\Users\\Trainee\\Docs': [
+                    { name: 'notes.txt', size: 2048, date: '10/12/2026  09:15', attr: 'A' },
+                    { name: 'budget.xlsx', size: 48120, date: '10/12/2026  09:30', attr: 'R' }
+                ],
+                'D:\\': [{ name: 'image.iso', size: 482344960, date: '09/12/2026  16:20', attr: 'A' }]
+            };
+        }
+        const cwd = (ans && ans.cliCwd) || 'C:\\Windows\\System32';
+        const fMap = (ans && ans.cliFolders) || {};
+        const fileMap = (ans && ans.cliFiles) || {};
+
+        if (/^[a-z]:$/.test(cmd)) {
+            const drv = cmd.toUpperCase() + '\\';
+            if (ans) {
+                ans.cliCwd = cmd === 'c:' ? 'C:\\Windows\\System32' : drv;
+                fMap[ans.cliCwd] = fMap[ans.cliCwd] || [];
+                fileMap[ans.cliCwd] = fileMap[ans.cliCwd] || [];
+            }
+            return ['Switched working directory to ' + (cmd === 'c:' ? 'C:\\Windows\\System32' : drv)];
+        }
+        if (cmd === 'cd' || cmd === 'cd..' || cmd === 'cd\\' || cmd === 'cd/' || cmd.startsWith('cd ')) {
+            if (cmd === 'cd') return [cwd];
+            let target = '';
+            if (cmd === 'cd..') target = '..';
+            else if (cmd === 'cd\\' || cmd === 'cd/') target = '\\';
+            else target = rawCmd.trim().slice(3).trim().replace(/^"|"$/g, '');
+            if (!target) return [cwd];
+            let nextCwd = cwd;
+            if (target === '\\' || target === '/') {
+                nextCwd = cwd.slice(0, 3);
+            } else if (target === '..') {
+                const idx = cwd.lastIndexOf('\\');
+                nextCwd = idx > 2 ? cwd.slice(0, idx) : cwd.slice(0, 3);
+            } else if (target === '.') {
+                return [cwd];
+            } else if (/^[a-zA-Z]:/.test(target)) {
+                nextCwd = target;
+            } else if (target.toLowerCase() === 'docs' || target.toLowerCase() === 'my docs') {
+                nextCwd = 'C:\\Users\\Trainee\\Docs';
+            } else {
+                const joined = (cwd.endsWith('\\') ? cwd : cwd + '\\') + target;
+                if ((fMap[cwd] || []).some(f => f.toLowerCase() === target.toLowerCase())) {
+                    nextCwd = joined;
+                } else {
+                    return ['The system cannot find the path specified: ' + target];
+                }
+            }
+            if (ans) {
+                ans.cliCwd = nextCwd;
+                fMap[nextCwd] = fMap[nextCwd] || [];
+                fileMap[nextCwd] = fileMap[nextCwd] || [];
+            }
+            return ['Current directory: ' + nextCwd];
+        }
+        if (cmd.startsWith('dir ')) {
+            const dirFolders = fMap[cwd] || [];
+            let dirFiles = [...(fileMap[cwd] || [])];
+            if (cmd.includes('/a:h')) dirFiles = dirFiles.filter(f => f.attr === 'H');
+            else if (cmd.includes('/a:r')) dirFiles = dirFiles.filter(f => f.attr === 'R');
+            else if (cmd.includes('/a:s')) dirFiles = dirFiles.filter(f => f.attr === 'S');
+            else if (cmd.includes('/a:a')) dirFiles = dirFiles.filter(f => f.attr === 'A');
+            else dirFiles = dirFiles.filter(f => f.attr !== 'H');
+            if (cmd.includes('/o:s')) dirFiles.sort((a, b) => a.size - b.size);
+            if (cmd.includes('/o:n')) dirFiles.sort((a, b) => a.name.localeCompare(b.name));
+            if (cmd.includes('/o:e')) dirFiles.sort((a, b) => (a.name.split('.').pop() || '').localeCompare(b.name.split('.').pop() || ''));
+            if (cmd.includes('/o:d')) dirFiles.sort((a, b) => a.date.localeCompare(b.date));
+            const out = [' Directory of ' + cwd, ''];
+            dirFolders.forEach(d => out.push('10/12/2026  09:00    <DIR>          ' + d));
+            dirFiles.forEach(f => out.push(f.date + '    ' + String(f.size).padStart(10, ' ') + ' ' + f.name));
+            out.push('               ' + dirFiles.length + ' File(s)   ' + dirFolders.length + ' Dir(s)');
+            return out;
+        }
+        if (cmd === 'mkdir' || cmd === 'md' || cmd.startsWith('mkdir ') || cmd.startsWith('md ')) {
+            const rest = rawCmd.trim().replace(/^(mkdir|md)\s*/i, '').trim().replace(/^"|"$/g, '');
+            if (!rest) return ['The syntax of the command is incorrect. Usage: mkdir <folder_name>'];
+            const name = rest.split(/\s+/)[0];
+            fMap[cwd] = fMap[cwd] || [];
+            if (fMap[cwd].some(f => f.toLowerCase() === name.toLowerCase())) return ['A subdirectory or file ' + name + ' already exists.'];
+            fMap[cwd].push(name);
+            return ['Created directory: ' + (cwd.endsWith('\\') ? cwd : cwd + '\\') + name];
+        }
+        if (cmd === 'rmdir' || cmd === 'rd' || cmd.startsWith('rmdir ') || cmd.startsWith('rd ')) {
+            const parts = rawCmd.trim().split(/\s+/).slice(1).filter(p => !p.startsWith('/'));
+            const name = (parts[0] || '').replace(/^"|"$/g, '');
+            if (!name) return ['The syntax of the command is incorrect. Usage: rmdir [/s] [/q] <folder_name>'];
+            fMap[cwd] = fMap[cwd] || [];
+            const idx = fMap[cwd].findIndex(f => f.toLowerCase() === name.toLowerCase());
+            if (idx === -1) return ['The system cannot find the file specified: ' + name];
+            fMap[cwd].splice(idx, 1);
+            return ['Removed directory: ' + name + (cmd.includes('/s') ? ' (including subdirectories)' : '')];
+        }
+        if (cmd === 'copy' || cmd.startsWith('copy ') || cmd === 'move' || cmd.startsWith('move ') || cmd === 'xcopy' || cmd.startsWith('xcopy ')) {
+            const verb = cmd.split(/\s+/)[0].toUpperCase();
+            const args = rawCmd.trim().split(/\s+/).slice(1).filter(p => !p.startsWith('/'));
+            if (args.length < 1) return ['The syntax of the command is incorrect. Usage: ' + verb + ' <source> <destination>'];
+            return ['        1 file(s) ' + (verb === 'MOVE' ? 'moved.' : 'copied.')];
+        }
+        if (cmd === 'robocopy' || cmd.startsWith('robocopy ')) {
+            const isDry = cmd.includes('/l');
+            return [
+                '-------------------------------------------------------------------------------',
+                '   ROBOCOPY     ::     Robust File Copy for Windows',
+                '-------------------------------------------------------------------------------',
+                '  Options: /E /DCOPY:DA /COPY:DAT ' + (isDry ? '/L (LIST ONLY - DRY RUN)' : ''),
+                isDry ? 'Dry run complete (/L): 2 files would be copied (no changes made).' : 'Robocopy completed successfully.'
+            ];
+        }
+        if (cmd === 'chkdsk' || cmd.startsWith('chkdsk ')) {
+            const fix = cmd.includes('/f') || cmd.includes('/r');
+            return [
+                'The type of the file system is NTFS.',
+                fix ? 'Chkdsk cannot run because the volume is in use by another process.' : 'Running CHKDSK in read-only mode (no /F specified).',
+                fix ? 'Volume check scheduled on next system restart (autochk).' : 'Windows has scanned the file system and found no problems.'
+            ];
+        }
+        if (cmd === 'diskpart') {
+            return [
+                'Microsoft DiskPart version 10.0.26100.1150',
+                'DISKPART> list disk',
+                '  Disk ###  Status         Size     Free     Dyn  Gpt',
+                '  Disk 0    Online          512 GB      0 B        *',
+                'DISKPART> exit'
+            ];
+        }
+        if (cmd === 'format' || cmd.startsWith('format ')) {
+            const driveM = cmd.match(/\b([a-z]:)/);
+            if (!driveM) return ['Required parameter missing. Usage: format X: /fs:NTFS [/q]'];
+            const drv = driveM[1].toUpperCase();
+            if (drv === 'C:') return ['Format cannot run on the active Windows system volume (C:).'];
+            const fsM = cmd.match(/\/fs:(ntfs|fat32|exfat)/i);
+            const fsType = fsM ? fsM[1].toUpperCase() : 'NTFS';
+            return ['The type of the file system is ' + fsType + '.', 'Format complete. Volume ' + drv + ' formatted as ' + fsType + '.'];
+        }
+        if (cmd === 'sfc' || cmd.startsWith('sfc ')) {
+            return [
+                'Beginning system scan.  This process will take some time.',
+                'Verification 100% complete.',
+                'Windows Resource Protection did not find any integrity violations.'
+            ];
+        }
+        if (cmd.startsWith('gpupdate ')) return defaults['gpupdate /force'];
+        if (cmd === 'gpresult' || cmd.startsWith('gpresult ')) return defaults['gpresult /r'];
+        if (cmd === 'shutdown' || cmd.startsWith('shutdown ')) {
+            if (cmd.includes('/a')) {
+                if (!ans || !ans.shutdownPending) return ['Unable to abort the system shutdown because no shutdown was in progress.'];
+                ans.shutdownPending = false;
+                return ['Logoff is cancelled.', 'The scheduled shutdown has been cancelled.'];
+            }
+            if (ans) ans.shutdownPending = true;
+            return ['Windows will shut down / restart in 60 seconds. Run "shutdown /a" to abort!'];
+        }
+
+        return ["'" + rawCmd.trim() + "' is not recognised as an internal or external command. Type help for available commands."];
     }
 
     function snRunCli(labId, rawCmd) {
