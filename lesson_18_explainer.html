@@ -909,6 +909,11 @@
                         </div>
                     </div>
 
+                    <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/40 text-xs flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold text-[10px] uppercase shrink-0 mt-0.5">Top Tech Tip</span>
+                        <p class="text-slate-200 leading-relaxed"><strong class="text-white">Spotting APIPA (<code class="text-sky-300">169.254.x.y</code>):</strong> When Windows cannot reach a DHCP server to lease a real office IP address, it automatically assigns itself an emergency <strong class="text-white">APIPA</strong> address starting with <code class="text-white">169.254</code>. Seeing this always means <strong class="text-white">&ldquo;this PC could not talk to DHCP&rdquo;</strong> &mdash; check the cable or Wi-Fi connection first, then run <code class="text-white">ipconfig /release</code> and <code class="text-white">ipconfig /renew</code>.</p>
+                    </div>
+
                     <!-- Row 2: Step 2 (Gateway) -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
@@ -941,6 +946,11 @@
                         </div>
                     </div>
 
+                    <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/40 text-xs flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold text-[10px] uppercase shrink-0 mt-0.5">Top Tech Tip</span>
+                        <p class="text-slate-200 leading-relaxed"><strong class="text-white">Full Wi-Fi Bars &ne; Working Internet:</strong> A wireless router or access point can still broadcast strong Wi-Fi signal bars even when there is no network or internet connection. Those bars only measure the radio link between your device and the router &mdash; not whether the router&rsquo;s upstream cable, DHCP, or ISP connection is actually working.</p>
+                    </div>
+
                     <!-- Row 3: Step 3 (Remote IP) -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
@@ -971,6 +981,11 @@
                                 <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Run <code class="text-white">tracert 8.8.8.8</code> to pinpoint the exact router hop where traffic stops.</div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/40 text-xs flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold text-[10px] uppercase shrink-0 mt-0.5">Top Tech Tip</span>
+                        <p class="text-slate-200 leading-relaxed"><strong class="text-white">Why We Ping <code class="text-sky-300">8.8.8.8</code>:</strong> <code class="text-white">8.8.8.8</code> is Google&rsquo;s public DNS server. Because it is a reliable, always-online external IP address, pinging it by number proves whether traffic can leave your office network and reach the wider internet &mdash; without depending on DNS name translation.</p>
                     </div>
 
                     <!-- Row 4: Follow-Up — tracert -->
@@ -1037,6 +1052,11 @@
                         </div>
                     </div>
 
+                    <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/40 text-xs flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold text-[10px] uppercase shrink-0 mt-0.5">Top Tech Tip</span>
+                        <p class="text-slate-200 leading-relaxed"><strong class="text-white">What DNS Does &amp; When to Escalate:</strong> <strong class="text-white">DNS (Domain Name System)</strong> acts like the internet&rsquo;s phonebook, translating website names like <code class="text-white">bbc.co.uk</code> into IP addresses. You can fix a single PC&rsquo;s wrong static DNS setting locally, but if the DNS server itself has configuration issues, redirect the ticket to the <strong class="text-white">Network Team / Engineers</strong>.</p>
+                    </div>
+
                     <!-- Row 6: Follow-Up — netstat -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
@@ -1066,6 +1086,11 @@
                                 <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Check <code class="text-white">Services / Logs</code> &amp; certificates, isolate the host from the network, and escalate P1 to Security/SOC.</div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/40 text-xs flex items-start gap-3">
+                        <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold text-[10px] uppercase shrink-0 mt-0.5">Top Tech Tip</span>
+                        <p class="text-slate-200 leading-relaxed"><strong class="text-white">When 1st-Line Engineers Use <code class="text-sky-300">netstat</code>:</strong> This is a less common command at 1st-line support because most everyday tickets come down to cables, IP leases, or DNS. You will mainly use <code class="text-white">netstat</code> when checking whether a remote service port (such as RDP <code class="text-white">3389</code>) is listening, or when investigating suspicious external connections.</p>
                     </div>
                 </div>
             </div>
