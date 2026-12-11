@@ -3458,6 +3458,7 @@ tools: buildNeutralTools({
                 '  Navigation & Files : dir [/o:n|s|e|d] [/t:c|a|w] [/a:r|h|s|a], cd [..|\\|<dir>], C:, D:, mkdir/md <name>, rmdir/rd [/s /q] <name>, copy, move, xcopy, robocopy',
                 '  Disk & System      : chkdsk [C:] [/f] [/r], diskpart, format <drive:> [/fs:NTFS] [/q], sfc [/scannow|/scanonce|/scanboot], shutdown [/s|/r|/h|/l|/t|/a], winver, whoami',
                 '  Group Policy       : gpupdate [/force], gpresult [/r]',
+                '  Networking         : ipconfig [/all | /release | /renew | /flushdns]',
                 '  Utility            : cls, help [cmd], <cmd> /?'
             ];
         }
@@ -3483,6 +3484,7 @@ tools: buildNeutralTools({
                 shutdown: ['SHUTDOWN [/s | /r | /h | /l] [/t xxx] [/a]', '  /s Shutdown  /r Restart  /h Hibernate  /l Log off', '  /t Timeout in seconds  /a Abort a pending system shutdown'],
                 winver: ['WINVER', '  Displays the Windows edition, version (e.g. 24H2), and OS build number.'],
                 whoami: ['WHOAMI', '  Displays the current domain, username, and privilege level.'],
+                ipconfig: ['IPCONFIG [/all | /release | /renew | /flushdns]', '  /all       Display full TCP/IP, MAC, DHCP & DNS configuration', '  /release   Release the current IPv4 DHCP lease', '  /renew     Request a new IPv4 DHCP lease', '  /flushdns  Purge the local DNS Resolver Cache'],
                 cls: ['CLS', '  Clears the Command Prompt screen.']
             };
             return helps[base] || ['Help summary: run "' + base + '" without switches or type "help".'];
@@ -3709,6 +3711,66 @@ tools: buildNeutralTools({
             goals.whoami = true;
             updateGoals();
             return ['netcom\\trainee01  (Elevated: Builtin\\Administrators)'];
+        }
+
+        if (low === 'ipconfig' || low.startsWith('ipconfig ')) {
+            if (low.includes('/release')) {
+                window._l18IpReleased = true;
+                return [
+                    'Windows IP Configuration',
+                    'Ethernet adapter Ethernet:',
+                    '   IPv4 address released. Adapter currently has no IP lease.'
+                ];
+            }
+            if (low.includes('/renew')) {
+                window._l18IpReleased = false;
+                return [
+                    'Windows IP Configuration',
+                    'Ethernet adapter Ethernet:',
+                    '   IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)',
+                    '   Subnet Mask  . . . . . . . . . : 255.255.255.0',
+                    '   Default Gateway  . . . . . . . : 10.10.20.1'
+                ];
+            }
+            if (low.includes('/flushdns')) {
+                return [
+                    'Windows IP Configuration',
+                    'Successfully flushed the DNS Resolver Cache.'
+                ];
+            }
+            if (low.includes('/all')) {
+                return window._l18IpReleased ? [
+                    'Windows IP Configuration',
+                    '   Host Name . . . . . . . . . . : TRAINEE-PC-04',
+                    '   DHCP Enabled  . . . . . . . . : Yes',
+                    '   IPv4 Address  . . . . . . . . : 0.0.0.0 (Lease Released)',
+                    '   Subnet Mask . . . . . . . . . : 0.0.0.0',
+                    '   Default Gateway . . . . . . . : (none)',
+                    '   DNS Servers . . . . . . . . . : (none)'
+                ] : [
+                    'Windows IP Configuration',
+                    '   Host Name . . . . . . . . . . : TRAINEE-PC-04',
+                    '   DHCP Enabled  . . . . . . . . : Yes',
+                    '   Physical Address. . . . . . . : 00-1A-2B-3C-4D-5E',
+                    '   IPv4 Address  . . . . . . . . : 10.10.20.88(Preferred)',
+                    '   Subnet Mask . . . . . . . . . : 255.255.255.0',
+                    '   Default Gateway . . . . . . . : 10.10.20.1',
+                    '   DNS Servers . . . . . . . . . : 10.10.20.10'
+                ];
+            }
+            return window._l18IpReleased ? [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 Address . . . . . . . . . : 0.0.0.0 (Lease Released)',
+                '   Subnet Mask  . . . . . . . . . : 0.0.0.0',
+                '   Default Gateway  . . . . . . . : (none)'
+            ] : [
+                'Windows IP Configuration',
+                'Ethernet adapter Ethernet:',
+                '   IPv4 Address . . . . . . . . . : 10.10.20.88 (DHCP)',
+                '   Subnet Mask  . . . . . . . . . : 255.255.255.0',
+                '   Default Gateway  . . . . . . . : 10.10.20.1'
+            ];
         }
 
         return ["'" + cmdTrim + "' is not recognized as an internal or external command. Type 'help' for commands."];
