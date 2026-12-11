@@ -872,8 +872,8 @@
 
             <div id="lo18-4-ping" class="scroll-mt-12 space-y-4 pt-2 border-t border-white/10">
                 <div class="flex items-center justify-between flex-wrap gap-2">
-                    <h3 class="text-base sm:text-lg font-bold text-white">18.4.1 The 5-Step CLI Diagnostic Order <span class="text-slate-400 font-normal text-sm">(Plus Trace, DNS &amp; Ports)</span></h3>
-                    <span class="text-xs text-slate-300">Start with <code class="text-white">ipconfig</code>, then test from <strong class="text-white">closest to furthest</strong> to build a theory of the fault.</span>
+                    <h3 class="text-base sm:text-lg font-bold text-white">18.4.1 Step-by-Step CLI Diagnostic Order <span class="text-slate-400 font-normal text-sm">(IP, Ping, Trace, DNS &amp; Ports)</span></h3>
+                    <span class="text-xs text-slate-300">Start with <code class="text-white">ipconfig</code>, then test from <strong class="text-white">router to internet</strong> to build a theory of the fault.</span>
                 </div>
 
                 <div class="space-y-3 text-xs">
@@ -902,72 +902,17 @@
                                 <div>Default Gateway  : (blank)</div>
                                 <div>DNS Servers  . . : (blank)</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> DHCP failed (<code class="text-white">169.254.x.y</code>). Check the Ethernet cable &amp; RJ45 LEDs, then run <code class="text-white">ipconfig /release</code> and <code class="text-white">ipconfig /renew</code>.</p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="p-2 rounded-md bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-snug"><strong class="text-amber-300 block uppercase font-mono text-[10px]">Potential Theory</strong>Your PC could not reach the DHCP server and fell back to an automatic <code class="text-white">169.254.x.y</code> address.</div>
+                                <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Check the Ethernet cable &amp; RJ45 LEDs, then run <code class="text-white">ipconfig /release</code> and <code class="text-white">ipconfig /renew</code>.</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Row 2: Step 2 (127.0.0.1) -->
+                    <!-- Row 2: Step 2 (Gateway) -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
-                            <span class="inline-block w-fit px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime font-mono text-[11px] font-bold">STEP 2 &bull; YOURSELF</span>
-                            <div class="font-bold text-white text-base"><code class="text-netcom-lime">ping 127.0.0.1</code></div>
-                            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">Tests your own PC&rsquo;s loopback address to confirm Windows&rsquo; TCP/IP networking software is switched on and loaded.</p>
-                        </div>
-                        <div class="lg:col-span-4 flex flex-col justify-between p-3.5 rounded-lg bg-slate-900/70 border border-netcom-lime/30 space-y-2.5">
-                            <div class="font-bold text-netcom-lime text-xs uppercase font-mono">Good Example</div>
-                            <div class="bg-[#0c0c0c] rounded-md border border-slate-700 p-3 text-xs leading-relaxed text-[#e5e5e5] overflow-x-auto" style="font-family: Consolas, 'Lucida Console', 'Courier New', monospace;">
-                                <div>C:\&gt; ping 127.0.0.1</div>
-                                <div>Reply from 127.0.0.1: bytes=32 time&lt;1ms TTL=128</div>
-                                <div>Reply from 127.0.0.1: bytes=32 time&lt;1ms TTL=128</div>
-                                <div>Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)</div>
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">Windows&rsquo; TCP/IP stack is healthy. Move on to Step 3.</p>
-                        </div>
-                        <div class="lg:col-span-4 flex flex-col justify-between p-3.5 rounded-lg bg-slate-900/70 border border-rose-400/30 space-y-2.5">
-                            <div class="font-bold text-rose-300 text-xs uppercase font-mono">Failed Example</div>
-                            <div class="bg-[#0c0c0c] rounded-md border border-slate-700 p-3 text-xs leading-relaxed text-[#e5e5e5] overflow-x-auto" style="font-family: Consolas, 'Lucida Console', 'Courier New', monospace;">
-                                <div>C:\&gt; ping 127.0.0.1</div>
-                                <div>PING: transmit failed. General failure.</div>
-                                <div>PING: transmit failed. General failure.</div>
-                                <div>Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)</div>
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> Fault is inside Windows itself (not the cable or router). Inspect Device Manager for NIC errors or run <code class="text-white">sfc /scannow</code>.</p>
-                        </div>
-                    </div>
-
-                    <!-- Row 3: Step 3 (Own IP) -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
-                        <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
-                            <span class="inline-block w-fit px-2 py-0.5 rounded bg-sky-500/15 text-sky-300 font-mono text-[11px] font-bold">STEP 3 &bull; YOUR CARD</span>
-                            <div class="font-bold text-white text-base"><code class="text-sky-300">ping &lt;own IP&gt;</code></div>
-                            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">Tests your own Wi-Fi or Ethernet adapter (e.g. <code class="text-white">10.10.20.88</code>) to verify the network card has a working IP.</p>
-                        </div>
-                        <div class="lg:col-span-4 flex flex-col justify-between p-3.5 rounded-lg bg-slate-900/70 border border-netcom-lime/30 space-y-2.5">
-                            <div class="font-bold text-netcom-lime text-xs uppercase font-mono">Good Example</div>
-                            <div class="bg-[#0c0c0c] rounded-md border border-slate-700 p-3 text-xs leading-relaxed text-[#e5e5e5] overflow-x-auto" style="font-family: Consolas, 'Lucida Console', 'Courier New', monospace;">
-                                <div>C:\&gt; ping 10.10.20.88</div>
-                                <div>Reply from 10.10.20.88: bytes=32 time&lt;1ms TTL=128</div>
-                                <div>Reply from 10.10.20.88: bytes=32 time&lt;1ms TTL=128</div>
-                                <div>Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)</div>
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">Your network card is active and has a valid IP address. Move on to Step 4.</p>
-                        </div>
-                        <div class="lg:col-span-4 flex flex-col justify-between p-3.5 rounded-lg bg-slate-900/70 border border-rose-400/30 space-y-2.5">
-                            <div class="font-bold text-rose-300 text-xs uppercase font-mono">Failed Example</div>
-                            <div class="bg-[#0c0c0c] rounded-md border border-slate-700 p-3 text-xs leading-relaxed text-[#e5e5e5] overflow-x-auto" style="font-family: Consolas, 'Lucida Console', 'Courier New', monospace;">
-                                <div>C:\&gt; ping 10.10.20.88</div>
-                                <div>Reply from 169.254.44.19: Destination host unreachable.</div>
-                                <div>Request timed out.</div>
-                                <div>Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)</div>
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> NIC driver issue, APIPA fallback, or IP conflict. Run <code class="text-white">ipconfig /release</code> &amp; <code class="text-white">/renew</code>, or check Device Manager.</p>
-                        </div>
-                    </div>
-
-                    <!-- Row 4: Step 4 (Gateway) -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
-                        <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
-                            <span class="inline-block w-fit px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[11px] font-bold">STEP 4 &bull; ROUTER</span>
+                            <span class="inline-block w-fit px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono text-[11px] font-bold">STEP 2 &bull; ROUTER</span>
                             <div class="font-bold text-white text-base"><code class="text-amber-300">ping &lt;Gateway&gt;</code></div>
                             <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">Tests your local connection to the Default Gateway (e.g. <code class="text-white">10.10.20.1</code>) across the office cable or Wi-Fi.</p>
                         </div>
@@ -979,7 +924,7 @@
                                 <div>Reply from 10.10.20.1: bytes=32 time=1ms TTL=64</div>
                                 <div>Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">Your PC can reach the local router (low <code class="text-white">1&ndash;2ms</code> time = fast LAN). Move on to Step 5.</p>
+                            <p class="text-xs text-slate-300 leading-relaxed">Your PC can reach the local router (low <code class="text-white">1&ndash;2ms</code> time = fast LAN). Move on to Step 3.</p>
                         </div>
                         <div class="lg:col-span-4 flex flex-col justify-between p-3.5 rounded-lg bg-slate-900/70 border border-rose-400/30 space-y-2.5">
                             <div class="font-bold text-rose-300 text-xs uppercase font-mono">Failed Example</div>
@@ -989,14 +934,17 @@
                                 <div>Request timed out.</div>
                                 <div>Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> Traffic stops before the router. Check the patch cable, RJ45 LEDs, Wi-Fi SSID, or switch/router power.</p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="p-2 rounded-md bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-snug"><strong class="text-amber-300 block uppercase font-mono text-[10px]">Potential Theory</strong>Traffic cannot reach the local router &mdash; the fault is inside your local cable, Wi-Fi link, or office switch.</div>
+                                <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Inspect the patch cable &amp; RJ45 port LEDs, verify the Wi-Fi SSID, or check if the local switch/router has power.</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Row 5: Step 5 (Remote IP) -->
+                    <!-- Row 3: Step 3 (Remote IP) -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
-                            <span class="inline-block w-fit px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 font-mono text-[11px] font-bold">STEP 5 &bull; INTERNET</span>
+                            <span class="inline-block w-fit px-2 py-0.5 rounded bg-purple-500/15 text-purple-300 font-mono text-[11px] font-bold">STEP 3 &bull; INTERNET</span>
                             <div class="font-bold text-white text-base"><code class="text-purple-300">ping &lt;remote IP&gt;</code></div>
                             <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">Tests whether traffic can leave your local network and reach an external IP address such as <code class="text-white">8.8.8.8</code>.</p>
                         </div>
@@ -1008,7 +956,7 @@
                                 <div>Reply from 8.8.8.8: bytes=32 time=15ms TTL=117</div>
                                 <div>Packets: Sent = 2, Received = 2, Lost = 0 (0% loss)</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed">Internet routing works. If websites still fail by name, test DNS next in <strong class="text-white">Step 7 (<code class="text-white">nslookup</code>)</strong>.</p>
+                            <p class="text-xs text-slate-300 leading-relaxed">Internet routing works. If websites still fail by name, test DNS next using <code class="text-white">nslookup</code>.</p>
                         </div>
                         <div class="lg:col-span-4 flex flex-col justify-between p-3.5 rounded-lg bg-slate-900/70 border border-rose-400/30 space-y-2.5">
                             <div class="font-bold text-rose-300 text-xs uppercase font-mono">Failed Example</div>
@@ -1018,11 +966,14 @@
                                 <div>Request timed out.</div>
                                 <div>Packets: Sent = 2, Received = 0, Lost = 2 (100% loss)</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> Local LAN works (Step 4 passed), so the fault is at the ISP, WAN link, or firewall. Run <code class="text-white">tracert 8.8.8.8</code> next.</p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="p-2 rounded-md bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-snug"><strong class="text-amber-300 block uppercase font-mono text-[10px]">Potential Theory</strong>Your local LAN works (Step 2 passed), so traffic is dropping at the ISP, WAN router, or an external firewall.</div>
+                                <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Run <code class="text-white">tracert 8.8.8.8</code> to pinpoint the exact router hop where traffic stops.</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Row 6: Beyond Ping — tracert -->
+                    <!-- Row 4: Follow-Up — tracert -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
                             <span class="inline-block w-fit px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300 font-mono text-[11px] font-bold">FOLLOW-UP &bull; TRACE HOPS</span>
@@ -1047,11 +998,14 @@
                                 <div>  2    *      *      *    Request timed out.</div>
                                 <div>  3    *      *      *    Request timed out.</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> Hop 1 (Gateway) replied, but Hop 2+ failed. This proves an external ISP/WAN outage &mdash; check Open Problems (<code class="text-white">PRB</code>) and escalate to Network Engineering.</p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="p-2 rounded-md bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-snug"><strong class="text-amber-300 block uppercase font-mono text-[10px]">Potential Theory</strong>Hop 1 (Gateway) replied, but Hop 2+ failed &mdash; proving an external ISP or WAN link outage affecting the site.</div>
+                                <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Check Open Problems (<code class="text-white">PRB</code>) for a known outage and escalate to 2nd-Line Network Engineering.</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Row 7: Beyond Ping — nslookup -->
+                    <!-- Row 5: Follow-Up — nslookup -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
                             <span class="inline-block w-fit px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold">FOLLOW-UP &bull; CHECK DNS</span>
@@ -1076,11 +1030,14 @@
                                 <div>Address: 192.168.99.99</div>
                                 <div>*** Unknown can't find bbc.co.uk: Timed out</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> DNS failed! Check <code class="text-white">ipconfig /all</code> for a wrong static DNS server IP, switch IPv4 DNS back to Automatic, or run <code class="text-white">ipconfig /flushdns</code>.</p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="p-2 rounded-md bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-snug"><strong class="text-amber-300 block uppercase font-mono text-[10px]">Potential Theory</strong>IP connectivity works, but DNS failed &mdash; the PC is pointing to a wrong/offline DNS server IP or has a stale cache.</div>
+                                <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Check <code class="text-white">ipconfig /all</code> for a wrong static DNS IP, set IPv4 DNS back to Automatic, or run <code class="text-white">ipconfig /flushdns</code>.</div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Row 8: Beyond Ping — netstat -->
+                    <!-- Row 6: Follow-Up — netstat -->
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-xl bg-slate-950 border border-white/10 items-stretch">
                         <div class="lg:col-span-4 flex flex-col justify-center space-y-1.5 pr-1">
                             <span class="inline-block w-fit px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 font-mono text-[11px] font-bold">FOLLOW-UP &bull; PORTS &amp; APPS</span>
@@ -1104,7 +1061,10 @@
                                 <div>TCP  10.10.20.88:52104  198.51.100.44:8443  ESTABLISHED</div>
                                 <div> [upd_helper.exe]</div>
                             </div>
-                            <p class="text-xs text-slate-300 leading-relaxed"><strong class="text-white">Next Step / Theory:</strong> Unknown binary communicating on an unusual external port (<code class="text-white">8443</code>). Check <code class="text-white">Services / Logs</code> &amp; certificates, isolate the PC, and escalate P1 to Security/SOC.</p>
+                            <div class="space-y-1.5 text-xs">
+                                <div class="p-2 rounded-md bg-amber-500/10 border border-amber-400/30 text-slate-200 leading-snug"><strong class="text-amber-300 block uppercase font-mono text-[10px]">Potential Theory</strong>An unknown or unsigned executable is communicating externally on an unusual port (<code class="text-white">8443</code>), indicating possible malware or compromise.</div>
+                                <div class="p-2 rounded-md bg-sky-500/10 border border-sky-400/30 text-slate-200 leading-snug"><strong class="text-sky-300 block uppercase font-mono text-[10px]">Next Steps</strong>Check <code class="text-white">Services / Logs</code> &amp; certificates, isolate the host from the network, and escalate P1 to Security/SOC.</div>
+                            </div>
                         </div>
                     </div>
                 </div>
