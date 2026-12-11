@@ -3268,45 +3268,74 @@ tools: buildNeutralTools({
             return { clear: true };
         }
 
-        if (low === 'help') {
+        if (low === 'help' || low.startsWith('help ')) {
+            const topic = low === 'help' ? '' : low.slice(5).trim();
+            if (topic) return runCmd(topic + ' /?');
             return [
                 'Available Lesson 18 Commands:',
-                '  Navigation & Files : dir [/o:s | /o:n | /a:h], cd <path>, D:, mkdir <name>, rmdir <name>, robocopy <src> <dst> /E [/L]',
-                '  Disk & System      : chkdsk C: [/f], diskpart, sfc /scannow, shutdown /r /t 60, shutdown /a, winver, whoami',
-                '  Group Policy       : gpupdate [/force], gpresult /r',
-                '  Utility            : cls, help, <command> /?'
+                '  Navigation & Files : dir [/o:n|s|e|d] [/t:c|a|w] [/a:r|h|s|a], cd [..|\\|<dir>], C:, D:, mkdir/md <name>, rmdir/rd [/s /q] <name>, copy, move, xcopy, robocopy',
+                '  Disk & System      : chkdsk [C:] [/f] [/r], diskpart, format <drive:> [/fs:NTFS] [/q], sfc [/scannow|/scanonce|/scanboot], shutdown [/s|/r|/h|/l|/t|/a], winver, whoami',
+                '  Group Policy       : gpupdate [/force], gpresult [/r]',
+                '  Utility            : cls, help [cmd], <cmd> /?'
             ];
         }
-        if (low.endsWith(' /?')) {
-            const base = low.slice(0, -3).trim();
+        if (low.endsWith(' /?') || low === '/?') {
+            const base = low === '/?' ? 'help' : low.slice(0, -3).trim().split(/\s+/)[0];
             const helps = {
-                dir: ['DIR [drive:][path] [/O:sortorder] [/T:timefield] [/A:attributes]', '  /O:N Name  /O:S Size  /O:E Extension  /O:D Date', '  /A:R Read-only  /A:H Hidden  /A:S System  /A:A Archive'],
+                cd: ['CD [drive:][path]  |  CD..  |  CD\\', '  Displays or changes the current working directory. Use quotes for spaces: cd "My Docs".'],
+                dir: ['DIR [drive:][path] [/O:sortorder] [/T:timefield] [/A:attributes]', '  /O:N Name  /O:S Size  /O:E Extension  /O:D Date', '  /T:C Created  /T:A Accessed  /T:W Written', '  /A:R Read-only  /A:H Hidden  /A:S System  /A:A Archive'],
+                mkdir: ['MKDIR [drive:]path  (alias: MD)', '  Creates a new directory in the current or specified path.'],
+                md: ['MD [drive:]path  (alias: MKDIR)', '  Creates a new directory in the current or specified path.'],
+                rmdir: ['RMDIR [/S] [/Q] [drive:]path  (alias: RD)', '  /S  Removes all directories and files in the specified directory.', '  /Q  Quiet mode, do not ask for confirmation.'],
+                rd: ['RD [/S] [/Q] [drive:]path  (alias: RMDIR)', '  /S  Removes all directories and files in the specified directory.', '  /Q  Quiet mode, do not ask for confirmation.'],
+                copy: ['COPY source destination', '  Copies one or more files to another location.'],
+                move: ['MOVE source destination', '  Moves files and renames files and directories.'],
+                xcopy: ['XCOPY source [destination] [/S] [/E]', '  Legacy directory-tree copy tool (Microsoft recommends ROBOCOPY).'],
                 robocopy: ['ROBOCOPY source destination [options]', '  /S   Copy subdirectories (skip empty)', '  /E   Copy subdirectories (include empty)', '  /XF  Exclude matching files   /XD Exclude folders', '  /L   List only (dry run — copy nothing)'],
                 chkdsk: ['CHKDSK [volume:] [/F] [/R]', '  (no switch) Read-only scan', '  /F   Fixes errors on the disk', '  /R   Locates bad sectors and recovers readable info'],
+                diskpart: ['DISKPART', '  Launches the interactive disk/partition manager (select disk, detail disk, assign, extend, exit).'],
+                format: ['FORMAT volume: [/FS:file-system] [/Q]', '  /FS:NTFS | FAT32 | EXFAT   Specifies the file system.', '  /Q   Performs a quick format (skips bad-sector scan).'],
+                sfc: ['SFC [/SCANNOW | /SCANONCE | /SCANBOOT]', '  /SCANNOW   Scans integrity of all protected system files immediately.', '  /SCANONCE  Scans all protected system files once at next boot.', '  /SCANBOOT  Scans all protected system files at every boot.'],
                 gpupdate: ['GPUPDATE [/Force] [/Logoff] [/Boot]', '  /Force  Reapplies all Computer and User Group Policy settings immediately.'],
-                shutdown: ['SHUTDOWN [/s | /r | /h | /l] [/t xxx] [/a]', '  /s Shutdown  /r Restart  /h Hibernate  /l Log off', '  /t Timeout in seconds  /a Abort a pending system shutdown']
+                gpresult: ['GPRESULT [/R]', '  /R  Displays Resultant Set of Policy (RSoP) summary data.'],
+                shutdown: ['SHUTDOWN [/s | /r | /h | /l] [/t xxx] [/a]', '  /s Shutdown  /r Restart  /h Hibernate  /l Log off', '  /t Timeout in seconds  /a Abort a pending system shutdown'],
+                winver: ['WINVER', '  Displays the Windows edition, version (e.g. 24H2), and OS build number.'],
+                whoami: ['WHOAMI', '  Displays the current domain, username, and privilege level.'],
+                cls: ['CLS', '  Clears the Command Prompt screen.']
             };
             return helps[base] || ['Help summary: run "' + base + '" without switches or type "help".'];
         }
 
-        if (low === 'd:' || low === 'c:') {
-            cwd = low === 'd:' ? 'D:\\' : 'C:\\Windows\\System32';
+        if (/^[a-z]:$/.test(low)) {
+            if (low === 'd:') { cwd = 'D:\\'; }
+            else if (low === 'c:') { cwd = 'C:\\Windows\\System32'; }
+            else { cwd = low.toUpperCase() + '\\'; folders[cwd] = folders[cwd] || []; files[cwd] = files[cwd] || []; }
             updatePrompt();
             return ['Switched working directory to ' + cwd];
         }
 
-        if (low.startsWith('cd ')) {
-            const target = cmdTrim.slice(3).trim().replace(/^"|"$/g, '');
+        if (low === 'cd' || low === 'cd..' || low === 'cd\\' || low === 'cd/' || low.startsWith('cd ')) {
+            if (low === 'cd') return [cwd];
+            let target = '';
+            if (low === 'cd..') target = '..';
+            else if (low === 'cd\\' || low === 'cd/') target = '\\';
+            else target = cmdTrim.slice(3).trim().replace(/^"|"$/g, '');
+
+            if (!target) return [cwd];
             if (target === '\\' || target === '/') {
                 cwd = cwd.slice(0, 3);
             } else if (target === '..') {
                 const idx = cwd.lastIndexOf('\\');
                 cwd = idx > 2 ? cwd.slice(0, idx) : cwd.slice(0, 3);
+            } else if (target === '.') {
+                return [];
             } else if (/^[a-zA-Z]:/.test(target)) {
                 cwd = target;
                 if (!folders[cwd]) { folders[cwd] = []; files[cwd] = []; }
-            } else if (target.toLowerCase() === 'docs') {
+            } else if (target.toLowerCase() === 'docs' || target.toLowerCase() === 'my docs') {
                 cwd = 'C:\\Users\\Trainee\\Docs';
+                folders[cwd] = folders[cwd] || [];
+                files[cwd] = files[cwd] || [{ name: 'notes.txt', size: 2048, date: '10/12/2026  09:15', attr: 'A' }];
             } else {
                 const joined = (cwd.endsWith('\\') ? cwd : cwd + '\\') + target;
                 if (folders[cwd] && folders[cwd].some(f => f.toLowerCase() === target.toLowerCase())) {
@@ -3327,11 +3356,19 @@ tools: buildNeutralTools({
             let dirFiles = [...(files[cwd] || [])];
             if (low.includes('/a:h')) {
                 dirFiles = dirFiles.filter(f => f.attr === 'H');
+            } else if (low.includes('/a:r')) {
+                dirFiles = dirFiles.filter(f => f.attr === 'R');
+            } else if (low.includes('/a:s')) {
+                dirFiles = dirFiles.filter(f => f.attr === 'S');
+            } else if (low.includes('/a:a')) {
+                dirFiles = dirFiles.filter(f => f.attr === 'A');
             } else {
                 dirFiles = dirFiles.filter(f => f.attr !== 'H');
             }
             if (low.includes('/o:s')) dirFiles.sort((a, b) => a.size - b.size);
             if (low.includes('/o:n')) dirFiles.sort((a, b) => a.name.localeCompare(b.name));
+            if (low.includes('/o:e')) dirFiles.sort((a, b) => (a.name.split('.').pop() || '').localeCompare(b.name.split('.').pop() || ''));
+            if (low.includes('/o:d')) dirFiles.sort((a, b) => a.date.localeCompare(b.date));
             const out = [' Directory of ' + cwd, ''];
             dirFolders.forEach(d => out.push('10/12/2026  09:00    <DIR>          ' + d));
             dirFiles.forEach(f => out.push(f.date + '    ' + String(f.size).padStart(10, ' ') + ' ' + f.name));
@@ -3339,24 +3376,46 @@ tools: buildNeutralTools({
             return out;
         }
 
-        if (low.startsWith('mkdir ') || low.startsWith('md ')) {
-            const name = cmdTrim.split(/\s+/)[1];
-            if (!name) return ['The syntax of the command is incorrect.'];
+        if (low === 'mkdir' || low === 'md' || low.startsWith('mkdir ') || low.startsWith('md ')) {
+            const rest = cmdTrim.replace(/^(mkdir|md)\s*/i, '').trim().replace(/^"|"$/g, '');
+            if (!rest) return ['The syntax of the command is incorrect. Usage: mkdir <folder_name>'];
+            const name = rest.split(/\s+/)[0];
             folders[cwd] = folders[cwd] || [];
-            if (folders[cwd].includes(name)) return ['A subdirectory or file ' + name + ' already exists.'];
+            if (folders[cwd].some(f => f.toLowerCase() === name.toLowerCase())) return ['A subdirectory or file ' + name + ' already exists.'];
             folders[cwd].push(name);
             return ['Created directory: ' + (cwd.endsWith('\\') ? cwd : cwd + '\\') + name];
         }
 
-        if (low.startsWith('rmdir ') || low.startsWith('rd ')) {
-            const parts = cmdTrim.split(/\s+/).filter(p => !p.startsWith('/'));
-            const name = parts[1];
-            if (!name) return ['The syntax of the command is incorrect.'];
+        if (low === 'rmdir' || low === 'rd' || low.startsWith('rmdir ') || low.startsWith('rd ')) {
+            const parts = cmdTrim.split(/\s+/).slice(1).filter(p => !p.startsWith('/'));
+            const name = (parts[0] || '').replace(/^"|"$/g, '');
+            if (!name) return ['The syntax of the command is incorrect. Usage: rmdir [/s] [/q] <folder_name>'];
             folders[cwd] = folders[cwd] || [];
             const idx = folders[cwd].findIndex(f => f.toLowerCase() === name.toLowerCase());
             if (idx === -1) return ['The system cannot find the file specified: ' + name];
             folders[cwd].splice(idx, 1);
-            return ['Removed directory: ' + name];
+            return ['Removed directory: ' + name + (low.includes('/s') ? ' (including subdirectories)' : '')];
+        }
+
+        if (low === 'copy' || low.startsWith('copy ') || low === 'move' || low.startsWith('move ') || low === 'xcopy' || low.startsWith('xcopy ')) {
+            const verb = low.split(/\s+/)[0].toUpperCase();
+            const args = cmdTrim.split(/\s+/).slice(1).filter(p => !p.startsWith('/'));
+            if (args.length < 1) return ['The syntax of the command is incorrect. Usage: ' + verb + ' <source> <destination>'];
+            return ['        1 file(s) ' + (verb === 'MOVE' ? 'moved.' : 'copied.')];
+        }
+
+        if (low === 'format' || low.startsWith('format ')) {
+            const driveM = low.match(/\b([a-z]:)/);
+            if (!driveM) return ['Required parameter missing. Usage: format X: /fs:NTFS [/q]'];
+            const drv = driveM[1].toUpperCase();
+            if (drv === 'C:') return ['Format cannot run on the active Windows system volume (C:).'];
+            const fsM = low.match(/\/fs:(ntfs|fat32|exfat)/i);
+            const fsType = fsM ? fsM[1].toUpperCase() : 'NTFS';
+            return [
+                'The type of the file system is ' + fsType + '.',
+                (low.includes('/q') ? 'QuickFormatting ' : 'Formatting ') + drv + '...',
+                'Format complete. Volume ' + drv + ' formatted as ' + fsType + '.'
+            ];
         }
 
         if (low.startsWith('robocopy')) {
@@ -3416,7 +3475,7 @@ tools: buildNeutralTools({
             ];
         }
 
-        if (low === 'gpupdate' || low === 'gpupdate /force') {
+        if (low === 'gpupdate' || low.startsWith('gpupdate ')) {
             goals.gpupdate = true;
             updateGoals();
             return [
