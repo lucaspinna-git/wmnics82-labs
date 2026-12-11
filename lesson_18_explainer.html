@@ -551,12 +551,15 @@
                 </div>
                 <p class="text-xs text-slate-300">Practise file navigation, <code class="text-white">robocopy</code>, disk &amp; system repair, and <code class="text-white">gpupdate /force</code> by typing the commands manually into the live simulated Admin CLI below:</p>
 
-                <div id="l18-cli-goals" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-[11px] font-mono">
+                <div id="l18-cli-goals" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-mono">
                     <div data-goal="dir" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">1. List files (<code class="text-white">dir</code>)</div>
-                    <div data-goal="robocopy" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">2. Test <code class="text-white">robocopy /L</code></div>
-                    <div data-goal="sfc" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">3. Run <code class="text-white">sfc /scannow</code></div>
-                    <div data-goal="gpupdate" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">4. Run <code class="text-white">gpupdate /force</code></div>
-                    <div data-goal="shutdown" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">5. Abort <code class="text-white">shutdown /a</code></div>
+                    <div data-goal="whoami" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">2. Check user (<code class="text-white">whoami</code>)</div>
+                    <div data-goal="winver" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">3. Check OS (<code class="text-white">winver</code>)</div>
+                    <div data-goal="chkdsk" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">4. Scan disk (<code class="text-white">chkdsk</code>)</div>
+                    <div data-goal="sfc" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">5. Repair files (<code class="text-white">sfc</code>)</div>
+                    <div data-goal="gpupdate" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">6. Update policy (<code class="text-white">gpupdate</code>)</div>
+                    <div data-goal="cls" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">7. Clear screen (<code class="text-white">cls</code>)</div>
+                    <div data-goal="shutdown" class="p-2 rounded-lg bg-slate-950 border border-slate-800 text-slate-400">8. Power off (<code class="text-white">shutdown</code>)</div>
                 </div>
 
                 <div class="bg-black rounded-xl border border-slate-800 overflow-hidden font-mono text-[11px] text-white shadow-xl">
@@ -3200,7 +3203,7 @@ tools: buildNeutralTools({
     let history = [];
     let histIdx = -1;
     let shutdownPending = false;
-    let goals = { dir: false, robocopy: false, sfc: false, gpupdate: false, shutdown: false };
+    let goals = { dir: false, whoami: false, winver: false, chkdsk: false, sfc: false, gpupdate: false, cls: false, shutdown: false };
 
     function l18PlayXpShutdown() {
         try {
@@ -3259,7 +3262,11 @@ tools: buildNeutralTools({
     function runCmd(raw) {
         const cmdTrim = raw.trim();
         const low = cmdTrim.toLowerCase();
-        if (low === 'cls') return { clear: true };
+        if (low === 'cls') {
+            goals.cls = true;
+            updateGoals();
+            return { clear: true };
+        }
 
         if (low === 'help') {
             return [
@@ -3373,6 +3380,8 @@ tools: buildNeutralTools({
         }
 
         if (low.startsWith('chkdsk')) {
+            goals.chkdsk = true;
+            updateGoals();
             const fix = low.includes('/f') || low.includes('/r');
             return [
                 'The type of the file system is NTFS.',
@@ -3433,9 +3442,9 @@ tools: buildNeutralTools({
         }
 
         if (low.startsWith('shutdown')) {
+            goals.shutdown = true;
+            updateGoals();
             if (low.includes('/a')) {
-                goals.shutdown = true;
-                updateGoals();
                 if (!shutdownPending) return ['Unable to abort the system shutdown because no shutdown was in progress. (Tip: run shutdown /r /t 60 first!)'];
                 shutdownPending = false;
                 return ['Logoff is cancelled.', 'The scheduled shutdown has been cancelled.'];
@@ -3446,6 +3455,8 @@ tools: buildNeutralTools({
         }
 
         if (low === 'winver') {
+            goals.winver = true;
+            updateGoals();
             return [
                 'Microsoft Windows 11 Pro',
                 'Version 24H2 (OS Build 26100.2605)',
@@ -3454,6 +3465,8 @@ tools: buildNeutralTools({
         }
 
         if (low === 'whoami' || low.startsWith('whoami ')) {
+            goals.whoami = true;
+            updateGoals();
             return ['netcom\\trainee01  (Elevated: Builtin\\Administrators)'];
         }
 
@@ -3497,7 +3510,7 @@ tools: buildNeutralTools({
     window.l18ResetCli = function () {
         cwd = 'C:\\Windows\\System32';
         shutdownPending = false;
-        goals = { dir: false, robocopy: false, sfc: false, gpupdate: false, shutdown: false };
+        goals = { dir: false, whoami: false, winver: false, chkdsk: false, sfc: false, gpupdate: false, cls: false, shutdown: false };
         updatePrompt();
         updateGoals();
         const outEl = document.getElementById('l18-cli-out');
