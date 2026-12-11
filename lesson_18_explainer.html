@@ -1727,6 +1727,7 @@
                         { value: "Redirect -> 2nd-Line Network Engineering", text: "Redirect -> 2nd-Line Network Engineering" }
                     ],
                     cliResponses: {
+                        "ipconfig": ["Windows IP Configuration", "Ethernet adapter Ethernet:", "   Autoconfiguration IPv4 . . : 169.254.44.19 (APIPA)", "   Subnet Mask . . . . . . . : 255.255.0.0", "   Default Gateway . . . . . : (none)"],
                         "ipconfig /all": ["Windows IP Configuration", "   Host Name . . . . . . . . : PC-REC-02", "   DHCP Enabled . . . . . . . : Yes", "   Autoconfiguration IPv4 . . : 169.254.44.19 (APIPA)", "   Subnet Mask . . . . . . . : 255.255.0.0", "   Default Gateway . . . . . : (none)"],
                         "ipconfig /release": ["Windows IP Configuration", "   APIPA address released."],
                         "ipconfig /renew": ["Windows IP Configuration", "   IPv4 Address . . . . . . . : 10.10.20.74 (Preferred)", "   Subnet Mask . . . . . . . : 255.255.255.0", "   Default Gateway . . . . . : 10.10.20.1"]
@@ -2267,14 +2268,17 @@ tools: buildNeutralTools({
         }
 
         if (cmd === 'ipconfig /release') {
-            if (ans) ans.ipReleased = true;
+            if (ans) { ans.ipReleased = true; ans.ipRenewed = false; }
             return custom['ipconfig /release'] || defaults['ipconfig /release'];
         }
         if (cmd === 'ipconfig /renew') {
             const renewOut = custom['ipconfig /renew'] || defaults['ipconfig /renew'];
             const failed = renewOut.some(l => /unable|failed|error|pool-full|no dhcp|timed out/i.test(l));
-            if (ans && !failed) ans.ipReleased = false;
+            if (ans && !failed) { ans.ipReleased = false; ans.ipRenewed = true; }
             return renewOut;
+        }
+        if (ans && ans.ipRenewed && (cmd === 'ipconfig' || cmd === 'ipconfig /all')) {
+            return custom['ipconfig /renew'] || defaults[cmd];
         }
         if (ans && ans.ipReleased) {
             if (cmd === 'ipconfig') {
