@@ -100,7 +100,7 @@
                 <a href="#lo-20-2" class="mobile-nav-link block p-2 rounded hover:bg-white/5 text-slate-200 font-bold hover:text-netcom-lime">20.2 Linux Features</a>
                 <div class="pl-3 space-y-1 border-l border-white/10 ml-2 text-[11px] text-slate-400">
                     <a href="#lo20-2-kernel" class="mobile-nav-link block py-1 hover:text-netcom-lime">20.2.1 Kernel vs. Distro & Top 4</a>
-                    <a href="#lo20-2-shell" class="mobile-nav-link block py-1 hover:text-netcom-lime">20.2.2 Boot, Terminal & nano</a>
+                    <a href="#lo20-2-shell" class="mobile-nav-link block py-1 hover:text-netcom-lime">20.2.2 The Bash Terminal (vs. Windows)</a>
                     <a href="#lo20-2-files" class="mobile-nav-link block py-1 hover:text-netcom-lime">20.2.3 Folders, Commands & Bash Lab</a>
                     <a href="#lo20-2-users" class="mobile-nav-link block py-1 hover:text-netcom-lime">20.2.4 sudo & Interactive chmod Lab</a>
                 </div>
@@ -176,7 +176,7 @@
                     </a>
                     <a href="#lo20-2-shell" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
                         <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">20.2.2</span>
-                        <span class="truncate">Boot, Terminal & nano</span>
+                        <span class="truncate">The Bash Terminal (vs. Windows)</span>
                     </a>
                     <a href="#lo20-2-files" class="nav-sub-link flex items-center gap-1.5 py-1 px-1.5 rounded text-[11px] text-slate-400 hover:text-netcom-lime hover:bg-white/5 transition truncate">
                         <span class="font-mono text-[10px] text-netcom-lime/70 font-semibold shrink-0">20.2.3</span>
@@ -418,6 +418,32 @@
                     <span class="font-mono text-xs text-amber-300">20.1.3</span> Disk Layout (MBR vs. GPT) &amp; Repairing Windows
                 </h3>
 
+                <!-- Beginner-Friendly Intro: What Are Partitions, MBR & GPT? + Windows Disk Management Asset -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                    <button type="button" onclick="openLightbox('images/win11_disk_management.jpg', 'Windows Disk Management (diskmgmt.msc) — Viewing Disks &amp; Partitions', 'Notice how Disk 0 is divided into an EFI System Partition (100 MB) and the main C: Windows partition, Disk 1 holds Data (D:), and Disk 2 shows raw Unallocated space waiting to be initialised as MBR or GPT.')" class="lg:col-span-5 group relative block w-full h-56 bg-slate-950 rounded-xl p-2 overflow-hidden text-left border border-white/15">
+                        <img src="images/win11_disk_management.jpg" alt="Windows 11 Disk Management showing Disk 0 EFI and C partitions, Disk 1 Data D partition, and Disk 2 Unallocated space" class="w-full h-full object-contain group-hover:scale-105 transition duration-300">
+                        <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                    </button>
+                    <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-slate-900/85 border border-white/15 space-y-3 text-xs">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span class="font-bold text-white text-sm">Plain-English Guide: What Are Partitions, MBR &amp; GPT?</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30 font-mono text-[10px]">Analogy: A Drive&rsquo;s Table of Contents</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">Before Windows can save a single file on a new SSD or hard drive, you divide the blank (<strong class="text-white">Unallocated</strong>) space into separate sections called <strong class="text-white">partitions</strong> &mdash; just like dividing an empty floor into rooms (for example, a small hidden boot room plus your main <code class="text-white">C:</code> drive shown in <strong class="text-white">Windows Disk Management</strong> on the left).</p>
+                        <p class="text-slate-300 leading-relaxed">To find those sections at startup, the drive keeps a master <strong class="text-white">&ldquo;table of contents&rdquo; map</strong> right at the front of the disk. There are two map styles to know:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="p-3 rounded-xl bg-amber-500/[0.08] border border-amber-400/35 space-y-1">
+                                <div class="font-bold text-amber-300">MBR (Master Boot Record)</div>
+                                <p class="text-slate-300 leading-snug">The older 1980s map style used with <strong class="text-white">Legacy BIOS</strong>. Caps drives at <strong class="text-white">2 TB</strong> and <strong class="text-white">4 primary partitions</strong>, with no backup copy if damaged.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-netcom-lime/[0.08] border border-netcom-lime/35 space-y-1">
+                                <div class="font-bold text-netcom-lime">GPT (GUID Partition Table)</div>
+                                <p class="text-slate-300 leading-snug">The modern map style used with <strong class="text-white">UEFI</strong> (<strong class="text-white">required for Windows 11</strong>). Supports huge drives <strong class="text-white">over 2 TB</strong>, up to <strong class="text-white">128 partitions</strong>, and stores a backup copy at the end of the drive.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Simplified SVG Visual: MBR vs. GPT -->
                 <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/85 border border-white/15 space-y-3">
                     <div class="flex items-center justify-between flex-wrap gap-2">
@@ -503,9 +529,85 @@
                 <span class="text-xs text-slate-300 bg-black/40 px-3 py-1.5 rounded-full border border-white/10 font-mono">Ubuntu &bull; Root (/) &bull; Bash &bull; sudo &bull; chmod</span>
             </div>
 
-            <div class="p-4 sm:p-5 rounded-xl bg-slate-950/75 border border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
-                <p>Even if most office staff use Windows at their desks, <strong class="text-white">Linux</strong> is working quietly behind the scenes almost everywhere in modern IT &mdash; powering cloud servers, company intranets, Wi-Fi routers, and every Android phone. Because it is <strong class="text-white">free and open source</strong>, organisations use <strong class="text-white">Linux distributions (distros)</strong> such as <strong class="text-white">Ubuntu</strong> and <strong class="text-white">Red Hat</strong> to build reliable, low-cost systems.</p>
-                <p>You do <strong class="text-white">not</strong> need to memorise dozens of commands at Level 1. In this module, we connect every core Linux idea straight back to a Windows tool you already know &mdash; learning why Linux has <strong class="text-white">no <code class="text-white">C:</code> drive</strong>, how <code class="text-white">sudo</code> works like Windows UAC, and practising 6 everyday commands in our friendly <strong class="text-white">Ubuntu Bash Sandbox</strong> and <strong class="text-white"><code class="text-white">chmod</code> Calculator</strong>.</p>
+            <!-- History Bite 1: Linus Torvalds 1991 (Moved to Top of 20.2 — Standard Yellow/Gold Theme) -->
+            <div class="rounded-xl bg-gradient-to-r from-amber-500/[0.12] via-slate-900/90 to-amber-500/[0.05] border border-amber-400/40 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-xs">
+                <button type="button" onclick="openLightbox('images/history_linus_torvalds.jpg', 'Linus Torvalds — Creator of the Linux Kernel', 'Linus Torvalds holding a Sony VAIO mini-laptop running Linux with Tux the penguin on screen. In August 1991, aged 21, he announced his free OS project &ldquo;just as a hobby&rdquo;.')" class="lg:col-span-4 group relative block w-full h-40 bg-slate-950 rounded-xl overflow-hidden text-left border border-amber-400/35">
+                    <img src="images/history_linus_torvalds.jpg" alt="Linus Torvalds holding a mini laptop running Linux with Tux the penguin" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300">
+                    <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
+                </button>
+                <div class="lg:col-span-8 space-y-2">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-mono font-extrabold text-[10px] uppercase tracking-wider">History Bite</span>
+                            <span class="font-bold text-amber-200 text-sm">1991: The &ldquo;Hobby&rdquo; Project That Ended Up Running the Internet</span>
+                        </div>
+                        <span class="text-[10px] font-mono text-amber-300/80">Helsinki &bull; 25 Aug 1991</span>
+                    </div>
+                    <p class="text-slate-200 leading-relaxed">In August 1991, a 21-year-old Finnish student named <strong class="text-white">Linus Torvalds</strong> posted a modest note online: <em class="text-amber-200">&ldquo;I&rsquo;m doing a (free) operating system (just a hobby, won&rsquo;t be big and professional)...&rdquo;</em> Because he shared the code openly, programmers worldwide joined in to improve it.</p>
+                    <p class="text-slate-300 leading-relaxed">Today, that &ldquo;hobby&rdquo; kernel powers <strong class="text-white">over 95% of the world&rsquo;s top web servers</strong>, every <strong class="text-white">Android smartphone</strong>, major cloud platforms, and even computers aboard the <strong class="text-white">International Space Station</strong>.</p>
+                </div>
+            </div>
+
+            <!-- Beginner-Friendly Intro: What Is Linux & Why Do We Have It? -->
+            <div class="p-4 sm:p-5 rounded-xl bg-slate-950/75 border border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2.5">
+                <div class="font-bold text-white text-sm sm:text-base">What Is Linux &mdash; and Why Do We Have It Alongside Windows &amp; macOS?</div>
+                <p><strong class="text-white">Linux</strong> is a <strong class="text-netcom-lime">free, open-source operating system</strong> &mdash; meaning its underlying recipe (<strong class="text-white">source code</strong>) is open for anyone in the world to inspect, improve, and share, rather than being owned and locked down by a single company like Microsoft or Apple. Organisations, schools, and cloud giants love Linux because it runs reliably for years without expensive per-computer licence fees, stays fast even on older hardware, and powers the majority of the modern internet behind the scenes.</p>
+                <p>You do <strong class="text-white">not</strong> need to memorise dozens of commands at Level 1. In this module, we compare open-source and closed-source operating systems, unpack <strong class="text-white">kernels vs. distros</strong>, explore <strong class="text-white">The Bash Terminal</strong>, learn why Linux has <strong class="text-white">no <code class="text-white">C:</code> drive</strong>, and practise everyday commands in our friendly <strong class="text-white">Ubuntu Bash Sandbox</strong> and <strong class="text-white"><code class="text-white">chmod</code> Calculator</strong>.</p>
+            </div>
+
+            <!-- Closed-Source OS vs. Open-Source OS (Pros & Cons) -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/85 border border-white/15 space-y-3 text-xs">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="font-bold text-white text-sm">Closed-Source OS vs. Open-Source OS: Pros &amp; Cons</span>
+                    <span class="px-2.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-400/30 font-mono text-[10px]">Why Businesses Use Both!</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Closed-Source OS -->
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-sky-400/35 space-y-2.5">
+                        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-white/10 pb-2">
+                            <span class="font-bold text-sky-300 text-sm">Closed-Source (Proprietary) OS</span>
+                            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 font-mono text-[10px]">e.g. Windows &bull; macOS</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">Built and owned by one private company. Users pay for a <strong class="text-white">licence</strong> (or buy the brand&rsquo;s hardware) and cannot view or edit the core source code.</p>
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] font-bold uppercase text-netcom-lime">Pros</div>
+                            <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                                <li>Works smoothly with major commercial apps (Microsoft Office, Adobe) and PC games.</li>
+                                <li>Official vendor support, predictable business policies, and wide hardware driver support out of the box.</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] font-bold uppercase text-rose-300">Cons</div>
+                            <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                                <li>Paid licences (or pricey Apple hardware) add up quickly across large offices.</li>
+                                <li>Less customisation under the hood, and you must wait on one vendor to patch security bugs.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Open-Source OS -->
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-netcom-lime/40 space-y-2.5">
+                        <div class="flex items-center justify-between flex-wrap gap-2 border-b border-white/10 pb-2">
+                            <span class="font-bold text-netcom-lime text-sm">Open-Source OS</span>
+                            <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime font-mono text-[10px]">e.g. Linux Mint &bull; Ubuntu &bull; Fedora</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">Source code is publicly shared under an open licence so thousands of developers and organisations worldwide can audit, customise, and improve it together.</p>
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] font-bold uppercase text-netcom-lime">Pros</div>
+                            <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                                <li><strong class="text-white">Free to download &amp; deploy</strong> with zero per-PC licence costs &mdash; ideal for servers, labs, and reviving older laptops.</li>
+                                <li>Transparent code reviewed globally for rapid security fixes, high stability, and full customisation.</li>
+                            </ul>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] font-bold uppercase text-rose-300">Cons</div>
+                            <ul class="space-y-1 text-slate-300 list-disc pl-4">
+                                <li>Some mainstream Windows/Mac software (such as Adobe Photoshop or native desktop MS Office) is unavailable natively.</li>
+                                <li>Free editions rely on community forums (organisations wanting 24/7 phone support pay for enterprise subscriptions like Red Hat).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- 20.2.1 Kernel vs. Distro, Architecture Layers & 4 Popular Linux Distros -->
@@ -677,47 +779,117 @@
                     </div>
                     <div class="text-[10px] font-mono text-slate-400">Source: Wikimedia Commons (GNU FDL / CC BY-SA) &bull; Tip: Open in a new tab and press <code class="text-white">Ctrl +</code> to trace Debian &rarr; Ubuntu &rarr; Mint or Red Hat &rarr; Fedora.</div>
                 </div>
+
+                <!-- Compact Startup Bridge: GRUB Bootloader -->
+                <div class="p-3.5 rounded-xl bg-sky-500/10 border border-sky-400/35 text-xs flex items-start gap-3">
+                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono font-bold text-[10px] uppercase shrink-0 mt-0.5">Linux Startup</span>
+                    <p class="text-slate-200 leading-relaxed"><strong class="text-white">GRUB (Grand Unified Bootloader):</strong> When a Linux PC powers on, <code class="text-white">GRUB</code> is the startup menu that loads the Linux kernel &mdash; and lets you pick between Windows and Linux on a dual-boot machine before the desktop GUI appears.</p>
+                </div>
             </div>
 
-            <!-- 20.2.2 Boot, Terminal & Simple Text Editors -->
-            <div id="lo20-2-shell" class="scroll-mt-12 space-y-4 pt-3 border-t border-white/10">
+            <!-- 20.2.2 DEDICATED SECTION: The Bash Terminal (Linux CLI vs. Windows CLI) -->
+            <div id="lo20-2-shell" class="scroll-mt-12 space-y-5 pt-4 border-t border-white/10">
                 <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-sky-400 pl-3">
-                    <span class="font-mono text-xs text-sky-300">20.2.2</span> Startup (<code class="text-white">GRUB</code>), the Bash Terminal &amp; <code class="text-white">nano</code>
+                    <span class="font-mono text-xs text-sky-300">20.2.2</span> The Bash Terminal: What It Is &amp; How It Differs From Windows CLI
                 </h3>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
-                        <div class="font-bold text-netcom-lime text-sm">Bootloader (<code class="text-white">GRUB</code>) &amp; Desktops</div>
-                        <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
-                            <li><strong class="text-white">GRUB:</strong> The Linux startup menu that loads the kernel &mdash; and lets you choose between Windows and Linux on a dual-boot PC.</li>
-                            <li><strong class="text-white">Desktop GUI:</strong> Modern Linux desktops (like Mint Cinnamon or Ubuntu GNOME) give you clickable windows, menus, and app stores just like Windows or macOS.</li>
-                        </ul>
+                <!-- What Is Bash & Why Do IT Techs Use It? -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+                    <div class="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-slate-950/85 border border-sky-400/35 space-y-2.5">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span class="font-bold text-sky-300 text-sm">What Is a &ldquo;Shell&rdquo; &mdash; and What Is Bash?</span>
+                            <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 font-mono text-[10px]">Bourne Again SHell</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">In Linux, a <strong class="text-white">shell</strong> is the text-based translator sitting between you and the Linux kernel: you type a short command, the shell passes it to the kernel, and prints the result straight back on screen. <strong class="text-white">Bash</strong> (short for <em class="text-sky-200">Bourne Again SHell</em>) is the default command-line interface on almost every Linux distro &mdash; the Linux equivalent of Windows Command Prompt (<code class="text-white">cmd</code>) or PowerShell.</p>
+                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">Why Learn Bash When Desktop GUIs Exist?</strong> Most real company Linux servers in the cloud run <strong class="text-white">headless</strong> (no screen, no mouse, no desktop icons at all!) to save RAM and reduce security risks. IT technicians connect remotely over <strong class="text-white">SSH</strong> and control everything through Bash &mdash; and can automate repetitive tasks with simple <code class="text-white">.sh</code> shell scripts.</p>
                     </div>
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-1.5">
-                        <div class="font-bold text-sky-300 text-sm">The Bash Terminal &amp; <code class="text-white">nano</code></div>
-                        <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
-                            <li><strong class="text-white">Bash:</strong> Linux&rsquo;s default command shell (like Windows Command Prompt) &mdash; remember it is strictly <strong class="text-white">case-sensitive</strong> (<code class="text-white">Scripts</code> &ne; <code class="text-white">scripts</code>)!</li>
-                            <li><strong class="text-white">Editing Text (<code class="text-white">nano</code>):</strong> Beginner-friendly Terminal text editor (<code class="text-white">CTRL+O</code> save, <code class="text-white">CTRL+X</code> exit). Older servers also include <code class="text-white">vi / vim</code>.</li>
-                        </ul>
+
+                    <!-- Visual Anatomy of a Bash Prompt -->
+                    <div class="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-netcom-lime/40 space-y-3">
+                        <div class="flex items-center justify-between flex-wrap gap-2">
+                            <span class="font-bold text-netcom-lime text-sm">Reading a Linux Bash Prompt</span>
+                            <span class="font-mono text-[10px] text-slate-400">4 Instant Clues</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-black border border-slate-700 font-mono text-sm sm:text-base text-center tracking-wide">
+                            <span class="text-netcom-lime font-bold">student</span><span class="text-slate-400">@</span><span class="text-sky-300 font-bold">ubuntu</span><span class="text-slate-400">:</span><span class="text-amber-300 font-bold">~</span><span class="text-rose-300 font-bold">&#36;</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-[11px]">
+                            <div class="p-2 rounded-lg bg-slate-900 border border-white/10"><strong class="text-netcom-lime block font-mono">student</strong>Who is signed in (username)</div>
+                            <div class="p-2 rounded-lg bg-slate-900 border border-white/10"><strong class="text-sky-300 block font-mono">@ubuntu</strong>Computer / server hostname</div>
+                            <div class="p-2 rounded-lg bg-slate-900 border border-white/10"><strong class="text-amber-300 block font-mono">~ (tilde)</strong>Current folder (<code class="text-white">~</code> = Home)</div>
+                            <div class="p-2 rounded-lg bg-slate-900 border border-white/10"><strong class="text-rose-300 block font-mono">&#36; vs. #</strong><code class="text-white">&#36;</code> = normal user &bull; <code class="text-white">#</code> = <strong class="text-white">root</strong> admin!</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- History Bite 1: Linus Torvalds 1991 (Standard Yellow/Gold Theme) -->
-                <div class="rounded-xl bg-gradient-to-r from-amber-500/[0.12] via-slate-900/90 to-amber-500/[0.05] border border-amber-400/40 p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-center text-xs">
-                    <button type="button" onclick="openLightbox('images/history_linus_torvalds.jpg', 'Linus Torvalds — Creator of the Linux Kernel', 'Linus Torvalds holding a Sony VAIO mini-laptop running Linux with Tux the penguin on screen. In August 1991, aged 21, he announced his free OS project &ldquo;just as a hobby&rdquo;.')" class="lg:col-span-4 group relative block w-full h-40 bg-slate-950 rounded-xl overflow-hidden text-left border border-amber-400/35">
-                        <img src="images/history_linus_torvalds.jpg" alt="Linus Torvalds holding a mini laptop running Linux with Tux the penguin" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-300">
-                        <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-netcom-lime border border-netcom-lime/40">Click to Zoom</span>
-                    </button>
-                    <div class="lg:col-span-8 space-y-2">
-                        <div class="flex items-center justify-between flex-wrap gap-2">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="px-2 py-0.5 rounded bg-amber-400 text-black font-mono font-extrabold text-[10px] uppercase tracking-wider">History Bite</span>
-                                <span class="font-bold text-amber-200 text-sm">1991: The &ldquo;Hobby&rdquo; Project That Ended Up Running the Internet</span>
-                            </div>
-                            <span class="text-[10px] font-mono text-amber-300/80">Helsinki &bull; 25 Aug 1991</span>
-                        </div>
-                        <p class="text-slate-200 leading-relaxed">In August 1991, a 21-year-old Finnish student named <strong class="text-white">Linus Torvalds</strong> posted a modest note online: <em class="text-amber-200">&ldquo;I&rsquo;m doing a (free) operating system (just a hobby, won&rsquo;t be big and professional)...&rdquo;</em> Because he shared the code openly, programmers worldwide joined in to improve it.</p>
-                        <p class="text-slate-300 leading-relaxed">Today, that &ldquo;hobby&rdquo; kernel powers <strong class="text-white">over 95% of the world&rsquo;s top web servers</strong>, every <strong class="text-white">Android smartphone</strong>, major cloud platforms, and even computers aboard the <strong class="text-white">International Space Station</strong>.</p>
+                <!-- Side-by-Side Comparison Table: Linux Bash vs. Windows Command Prompt -->
+                <div class="rounded-2xl bg-slate-950 border border-white/15 p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="font-bold text-white text-sm">How Bash Differs From Windows Command Prompt (<code class="text-sky-300">cmd</code>)</span>
+                        <span class="px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30 font-mono text-[10px]">Watch Out for Case Sensitivity!</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="border-b border-white/10 text-slate-400 font-mono text-[10px] uppercase">
+                                    <th class="py-2 pr-3">Feature</th>
+                                    <th class="py-2 px-3 text-sky-300">Windows CLI (<code class="text-sky-300">cmd</code>)</th>
+                                    <th class="py-2 pl-3 text-netcom-lime">Linux Bash Terminal</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/5 text-slate-300">
+                                <tr>
+                                    <td class="py-2 pr-3 font-bold text-white whitespace-nowrap">Folder Slashes</td>
+                                    <td class="py-2 px-3 font-mono text-slate-300">Backslash: <code class="text-white">C:\Users\student</code></td>
+                                    <td class="py-2 pl-3 font-mono text-netcom-lime">Forward slash: <code class="text-white">/home/student</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-bold text-white whitespace-nowrap">Drive Letters</td>
+                                    <td class="py-2 px-3">Separate drives (<code class="text-white">C:</code>, <code class="text-white">D:</code>, <code class="text-white">E:</code>)</td>
+                                    <td class="py-2 pl-3"><strong class="text-white">No drive letters</strong> &mdash; everything starts at one root (<code class="text-white">/</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-bold text-white whitespace-nowrap">Capital Letters</td>
+                                    <td class="py-2 px-3">Usually ignores case (<code class="text-white">Notes.txt</code> = <code class="text-white">notes.txt</code>)</td>
+                                    <td class="py-2 pl-3"><strong class="text-amber-300">Strictly case-sensitive!</strong> <code class="text-white">Scripts</code> and <code class="text-white">scripts</code> are two different folders</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-bold text-white whitespace-nowrap">Command Flags</td>
+                                    <td class="py-2 px-3">Uses forward slash (<code class="text-white">ipconfig /all</code>)</td>
+                                    <td class="py-2 pl-3">Uses single or double dash (<code class="text-white">ls -la</code>, <code class="text-white">df -h</code>, <code class="text-white">--help</code>)</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-bold text-white whitespace-nowrap">Built-In Help</td>
+                                    <td class="py-2 px-3">Add <code class="text-white">/?</code> after a command</td>
+                                    <td class="py-2 pl-3">Type <code class="text-white">man &lt;command&gt;</code> (manual) or <code class="text-white">&lt;command&gt; --help</code></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2 pr-3 font-bold text-white whitespace-nowrap">Admin Rights</td>
+                                    <td class="py-2 px-3">Right-click &ldquo;Run as Administrator&rdquo; (UAC)</td>
+                                    <td class="py-2 pl-3">Put <code class="text-white">sudo</code> in front of one command (<code class="text-white">sudo apt update</code>)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Everyday Bash Keyboard Shortcuts + Editing Files with nano -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-netcom-lime/30 space-y-2">
+                        <div class="font-bold text-netcom-lime text-sm">3 Everyday Bash Shortcuts Technicians Love</div>
+                        <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+                            <li><strong class="text-white"><code class="text-white">Tab</code> Key (Auto-Complete):</strong> Type the first 2 letters of a long filename and press <code class="text-white">Tab</code> &mdash; Bash finishes typing it accurately for you!</li>
+                            <li><strong class="text-white"><code class="text-white">Up / Down</code> Arrows:</strong> Cycle straight back through your recent command history without retyping.</li>
+                            <li><strong class="text-white"><code class="text-white">Ctrl + C</code> (Safe Stop):</strong> Immediately cancels a stuck or endless command (like a continuous <code class="text-white">ping</code>) and returns your prompt.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/85 border border-sky-400/30 space-y-2">
+                        <div class="font-bold text-sky-300 text-sm">Editing Text Inside Bash (<code class="text-white">nano</code> vs. <code class="text-white">vi / vim</code>)</div>
+                        <p class="text-slate-300 leading-relaxed">Because Linux settings live in plain text files (and servers have no Notepad GUI), technicians edit files right inside Bash:</p>
+                        <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+                            <li><strong class="text-white"><code class="text-white">nano</code> (Beginner Friendly):</strong> Displays handy shortcuts right along the bottom &mdash; press <code class="text-white">CTRL+O</code> to save and <code class="text-white">CTRL+X</code> to exit.</li>
+                            <li><strong class="text-white"><code class="text-white">vi / vim</code> (Classic Server Editor):</strong> Pre-installed on nearly every minimal server (uses separate Insert &amp; Command modes; <code class="text-white">:wq</code> saves and quits).</li>
+                        </ul>
                     </div>
                 </div>
             </div>
