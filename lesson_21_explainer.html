@@ -1222,27 +1222,29 @@
                         <div class="font-bold text-purple-300">Technical Domain Guide</div>
                         <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-200 border border-purple-400/30 text-[10px] font-mono">Matches 1. DOMAIN &amp; Knowledge Library Filters</span>
                     </div>
-                    <p class="text-[11px] text-slate-300 leading-relaxed">Pick the <strong class="text-white">Technical Domain</strong> that best matches <em>where the issue lives</em> so the ticket is routed and reported accurately:</p>
+                    <div class="p-2.5 rounded-lg bg-purple-500/10 border border-purple-400/35 text-[11px] text-slate-200 leading-relaxed">
+                        <strong class="text-purple-200">Quick Rule &mdash; Don&rsquo;t Mix These Up:</strong> Pick <strong class="text-white">Security &amp; Malware</strong> for active attacks, breaches, malware, cryptominers, or fake scareware/PUAs. Pick <strong class="text-white">OS &amp; Software</strong> for everyday Windows settings, BitLocker, Firewall Allow rules, and legitimate apps. Pick <strong class="text-white">Network &amp; Wireless</strong> for Wi-Fi, routers, IP, and DNS.
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-[11px]">
                         <div class="p-2.5 rounded-lg bg-slate-950 border border-netcom-lime/30 space-y-1">
                             <strong class="text-netcom-lime block text-xs">Hardware &amp; Physical</strong>
-                            <p class="text-slate-300 leading-snug">Physical devices (PCs, laptops, cables, USB drives) plus office physical security such as Kensington cable locks, ID badges, door access, CCTV, and alarms.</p>
+                            <p class="text-slate-300 leading-snug">Physical devices (PCs, laptops, cables, USB drives) plus office physical security: Kensington locks, ID badges, tailgating, doors, CCTV, and alarms.</p>
                         </div>
                         <div class="p-2.5 rounded-lg bg-slate-950 border border-cyan-400/30 space-y-1">
                             <strong class="text-cyan-300 block text-xs">OS &amp; Software</strong>
-                            <p class="text-slate-300 leading-snug">Windows operating system features, BitLocker / EFS encryption, Defender Firewall rules, web browsers, extensions / PUAs, installed apps, and software updates.</p>
+                            <p class="text-slate-300 leading-snug">Windows features, BitLocker / EFS encryption, Defender Firewall Allow rules, legitimate apps, browser certificates/updates, and OS recovery.</p>
                         </div>
                         <div class="p-2.5 rounded-lg bg-slate-950 border border-sky-400/30 space-y-1">
                             <strong class="text-sky-300 block text-xs">Accounts &amp; Configuration</strong>
-                            <p class="text-slate-300 leading-snug">User logins, passwords, Guest or Admin accounts, Least Privilege, UAC, inactivity screen locks, and workstation policy or profile configuration.</p>
+                            <p class="text-slate-300 leading-snug">User logins, passwords, Guest or Local Admin rights, Least Privilege, UAC, inactivity screen locks, and Group Policy / profile rules.</p>
                         </div>
                         <div class="p-2.5 rounded-lg bg-slate-950 border border-amber-400/30 space-y-1">
                             <strong class="text-amber-300 block text-xs">Network &amp; Wireless</strong>
-                            <p class="text-slate-300 leading-snug">Wi-Fi security (WPA2/WPA3, 802.1X), Evil Twin hotspots, SOHO routers (setup, firmware, UPnP, DMZ), IP addresses, DNS, and internet connectivity.</p>
+                            <p class="text-slate-300 leading-snug">Wi-Fi security (WPA2/WPA3, 802.1X), rogue/Evil Twin hotspots, SOHO routers (setup, firmware, UPnP, WAN admin), IP addresses, and DNS.</p>
                         </div>
                         <div class="p-2.5 rounded-lg bg-slate-950 border border-rose-400/35 space-y-1">
                             <strong class="text-rose-300 block text-xs">Security &amp; Malware</strong>
-                            <p class="text-slate-300 leading-snug">Phishing, Business Email Compromise (BEC), social engineering, viruses, Trojans, ransomware outbreaks, quarantine, and P1 Security / SOC alerts.</p>
+                            <p class="text-slate-300 leading-snug">Phishing, Business Email Compromise (BEC), ransomware outbreaks, cryptominers, Trojans, fake scareware/PUA pop-ups, and SOC alerts.</p>
                         </div>
                     </div>
 
@@ -1281,39 +1283,41 @@
                 <div id="sn-lab-21-pguide" class="hidden bg-slate-900/95 border-b border-slate-700 p-4 text-xs space-y-3">
                     <div class="flex items-center justify-between flex-wrap gap-2">
                         <div class="font-bold text-sky-300">ITIL Priority Triage Scale (P1 to P5)</div>
-                        <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30 text-[10px] font-mono">Based on Business Impact</span>
+                        <span class="px-2 py-0.5 rounded bg-netcom-lime/15 text-netcom-lime border border-netcom-lime/30 text-[10px] font-mono">Based on Business Impact &amp; Active Risk</span>
                     </div>
-                    <p class="text-[11px] text-slate-300 leading-relaxed">Never assign priority by caller tone or personal feelings. Measure <strong class="text-white">Business Impact</strong> &mdash; how many people, departments, or critical services are affected (plus urgent safety risks):</p>
+                    <div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-400/35 text-[11px] text-slate-200 leading-relaxed">
+                        <strong class="text-sky-300">10-Second Priority Rule:</strong> (1) Planned <strong class="text-white">SR Form</strong>? &rarr; <strong class="text-purple-300">P5</strong>. &nbsp;(2) <strong class="text-white">Live cyberattack / spreading ransomware / active account takeover</strong> or whole org down? &rarr; <strong class="text-rose-300">P1</strong>. &nbsp;(3) Whole <strong class="text-white">department, multi-branch, or shared server</strong> down? &rarr; <strong class="text-amber-300">P2</strong>. &nbsp;(4) <strong class="text-white">Small team / shared office area</strong> affected? &rarr; <strong class="text-sky-300">P3</strong>. &nbsp;(5) <strong class="text-white">One single PC or user</strong>? &rarr; <strong class="text-netcom-lime">P4</strong>.
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-[11px]">
                         <div class="p-2.5 rounded-lg bg-rose-500/[0.08] border border-rose-400/35 space-y-1">
                             <span class="inline-block px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono font-bold text-[10px]">P1 &ndash; CRITICAL</span>
-                            <div class="font-bold text-white">Whole Org Down / Safety</div>
-                            <p class="text-slate-300 leading-snug">Total loss of core business services or urgent fire/safety hazard.</p>
-                            <div class="text-[10px] text-slate-400">e.g. Core router down; payroll server crash; swollen battery</div>
+                            <div class="font-bold text-white">Live Breach / Whole Org / Safety</div>
+                            <p class="text-slate-300 leading-snug">Active spreading ransomware, live account takeover (BEC), total business outage, or urgent safety hazard.</p>
+                            <div class="text-[10px] text-slate-400">e.g. Ransomware encrypting shares; active BEC login; core router down</div>
                         </div>
                         <div class="p-2.5 rounded-lg bg-amber-500/[0.08] border border-amber-400/35 space-y-1">
                             <span class="inline-block px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-[10px]">P2 &ndash; HIGH</span>
-                            <div class="font-bold text-white">Entire Dept / Floor / Server</div>
-                            <p class="text-slate-300 leading-snug">Severe disruption across a whole department, floor, or shared server.</p>
-                            <div class="text-[10px] text-slate-400">e.g. Whole floor MFD down; Marketing pod offline; app server down</div>
+                            <div class="font-bold text-white">Entire Dept / Branches / Server</div>
+                            <p class="text-slate-300 leading-snug">Major disruption or security exposure across a whole department, multiple branches, or a shared server.</p>
+                            <div class="text-[10px] text-slate-400">e.g. 4 branch routers exposed; whole floor MFD or app server down</div>
                         </div>
                         <div class="p-2.5 rounded-lg bg-sky-500/[0.08] border border-sky-400/35 space-y-1">
                             <span class="inline-block px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-mono font-bold text-[10px]">P3 &ndash; MEDIUM</span>
-                            <div class="font-bold text-white">Team / Shared Resource</div>
-                            <p class="text-slate-300 leading-snug">Moderate issue affecting a small team, pod, or shared team resource.</p>
-                            <div class="text-[10px] text-slate-400">e.g. 4-person HR team printer down; Support Pod VoIP choppy</div>
+                            <div class="font-bold text-white">Small Team / Shared Area</div>
+                            <p class="text-slate-300 leading-snug">Moderate issue affecting a small team (2&ndash;6 staff), shared room, or active area risk while others keep working.</p>
+                            <div class="text-[10px] text-slate-400">e.g. 3-person HR team cert error; Evil Twin in reception; tailgating</div>
                         </div>
                         <div class="p-2.5 rounded-lg bg-netcom-lime/[0.06] border border-netcom-lime/30 space-y-1">
                             <span class="inline-block px-1.5 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime font-mono font-bold text-[10px]">P4 &ndash; LOW</span>
-                            <div class="font-bold text-white">Single User Workstation</div>
-                            <p class="text-slate-300 leading-snug">Disruption isolated to one individual user, desk, or personal device.</p>
-                            <div class="text-[10px] text-slate-400">e.g. One PC print spooler stuck; one tablet touch drift</div>
+                            <div class="font-bold text-white">Single User / One PC</div>
+                            <p class="text-slate-300 leading-snug">Isolated to one user&rsquo;s workstation (no spreading outbreak or live external takeover).</p>
+                            <div class="text-[10px] text-slate-400">e.g. One PC Guest account, PUA pop-up, cryptominer, or Firewall rule</div>
                         </div>
                         <div class="p-2.5 rounded-lg bg-purple-500/[0.08] border border-purple-400/35 space-y-1">
                             <span class="inline-block px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono font-bold text-[10px]">P5 &ndash; REQUEST</span>
-                            <div class="font-bold text-white">Service Request / Non-Urgent</div>
-                            <p class="text-slate-300 leading-snug">Standard setup request or minor fault where normal work continues.</p>
-                            <div class="text-[10px] text-slate-400">e.g. New printer IP setup SR; stapler jam while printing works</div>
+                            <div class="font-bold text-white">Service Request (SR)</div>
+                            <p class="text-slate-300 leading-snug">Planned non-urgent request (with an attached SR Form) for setup, encryption, or access &mdash; nothing is broken.</p>
+                            <div class="text-[10px] text-slate-400">e.g. BitLocker travel SR; new router setup SR; admin access SR</div>
                         </div>
                     </div>
                 </div>
@@ -1343,6 +1347,7 @@
                 <div id="sn-lab-21-detail" class="p-5 bg-[#0b1120] border-t border-slate-700 space-y-5"></div>
             </div>
         </section>
+    
     
     </main>
 
@@ -1855,8 +1860,6 @@
     }
 })();
 </script>
-
-
     <script>
     // =====================================================================
     // REFINED SERVICENOW CONSOLE ENGINE (UNIFORM TOOLS + KB LOOKUP GATE)
@@ -2058,6 +2061,7 @@
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Asset ID: AST-SLS-012 &bull; OS: Windows 11 Pro Laptop</div><p>While waiting in ground-floor reception, Tom&rsquo;s laptop auto-joined a strong open Wi-Fi named <code>Netcom_Free_Guest</code> that popped up a plain HTTP web page demanding his Microsoft 365 password. He paused and called IT before typing anything. Inspect Wi-Fi Inspector and Network CLI below.</p></div>`,
                     requiredKbId: "KB-2102",
                     idealDomain: "Network & Wireless",
+                    acceptableDomains: ["Network & Wireless", "Security & Malware"],
                     idealPriority: "P3",
                     idealRouting: "Resolve",
                     idealTarget: "Resolve: Forget rogue Evil Twin SSID, reconnect to official WPA3/802.1X Wi-Fi & alert Security",
@@ -2107,6 +2111,7 @@
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Asset ID: BR-WEST-RTR01 &bull; West Regional Branch SOHO Router</div><p>A scheduled security scan flagged the West Branch SOHO router for exposing its admin login page to the public internet alongside UPnP enabled and outdated firmware &mdash; matching similar alerts from three other regional branches. Check Diagnostics &amp; Open Problems (PRB).</p></div>`,
                     requiredKbId: "KB-2103",
                     idealDomain: "Network & Wireless",
+                    acceptableDomains: ["Network & Wireless", "Security & Malware"],
                     idealPriority: "P2",
                     idealRouting: "Redirect",
                     idealProblemId: "PRB-004501",
@@ -2163,6 +2168,7 @@
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Location: Ground Floor Print Room &bull; Asset: AST-LOAN-04</div><p>Claire caught an unknown visitor without an ID badge slipping through the secure badge door behind a staff member carrying boxes (tailgating/piggybacking). The visitor tried to unplug the shared print-room laptop, which had no cable lock fitted. Inspect Hardware &amp; Physical Security below.</p></div>`,
                     requiredKbId: "KB-2104",
                     idealDomain: "Hardware & Physical",
+                    acceptableDomains: ["Hardware & Physical", "Security & Malware"],
                     idealPriority: "P3",
                     idealRouting: "Resolve",
                     idealTarget: "Resolve: Fit Kensington cable lock, reinforce no-tailgating badge policy & log with Facilities",
@@ -2220,6 +2226,7 @@
                     symptomLog: `<div class="space-y-1.5"><div class="text-[11px] font-mono text-slate-200 bg-slate-950 px-2.5 py-1 rounded border border-slate-800">Request: REQ-SR-2105 &bull; Asset: NEW-SOHO-09</div><p>Gareth submitted an attached Service Request form asking IT to harden a brand-new SOHO router for a 6-person pop-up office before Monday. Inspect the attached SR Form and router factory defaults below.</p></div>`,
                     requiredKbId: "KB-2105",
                     idealDomain: "Network & Wireless",
+                    acceptableDomains: ["Network & Wireless", "Security & Malware"],
                     idealPriority: "P5",
                     idealRouting: "Resolve",
                     idealTarget: "Resolve: Harden admin login, update firmware, set neutral SSID, enable WPA3 & Guest Wi-Fi, disable UPnP",
@@ -2961,6 +2968,12 @@
         return [];
     }
 
+    function snIsDomainCorrect(inc, domain) {
+        if (!domain) return false;
+        if (domain === inc.idealDomain) return true;
+        return Array.isArray(inc.acceptableDomains) && inc.acceptableDomains.includes(domain);
+    }
+
     function snIsIncidentCorrect(q, inc, ans) {
         const hasProblems = Array.isArray(q.problemRecords) && q.problemRecords.length > 0;
         const kbOk = snIsKbUnlocked(inc, ans, q);
@@ -2968,7 +2981,7 @@
         const actualPrb = ans.linkedProblem || '';
         const prbOk = !hasProblems || (actualPrb === expectedPrb);
         return kbOk && prbOk &&
-               ans.domain === inc.idealDomain &&
+               snIsDomainCorrect(inc, ans.domain) &&
                ans.priority === inc.idealPriority &&
                ans.routing === inc.idealRouting &&
                ans.target === inc.idealTarget;
@@ -3869,8 +3882,14 @@
                 ? `<div class="text-[10px] font-mono text-sky-300 mt-1">Related KB: ${relKbs.map(k => `<button type="button" onclick="snOpenRelatedKb('${labId}', ${idx}, '${k.id}')" class="underline hover:text-netcom-lime text-left">${k.id} &mdash; ${k.title}</button>`).join(', ')}</div>`
                 : '';
             const kbBadge = (!q.noKbAttach && inc.requiredKbId) ? ` [${inc.requiredKbId}]` : '';
+            const altDomains = Array.isArray(inc.acceptableDomains) ? inc.acceptableDomains.filter(d => d !== inc.idealDomain) : [];
+            const domainDisplay = altDomains.length ? `${inc.idealDomain} (or ${altDomains.join(' / ')})` : inc.idealDomain;
+            const altNote = (ok && ans.domain && ans.domain !== inc.idealDomain)
+                ? `<div class="text-[11px] text-sky-300 mt-1">Domain Note: <strong>${ans.domain}</strong> is also accepted here &mdash; primary ITIL desk category is <strong>${inc.idealDomain}</strong>.</div>`
+                : '';
             return `<div class="p-2.5 rounded-lg border ${ok ? 'bg-netcom-lime/10 border-netcom-lime/40' : 'bg-rose-500/10 border-rose-400/40'}">
-                <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${inc.id}: ${ok ? 'PASS' : 'REVIEW'} &mdash; Expected ${inc.idealDomain}, ${inc.idealPriority}, ${inc.idealRouting} (${inc.idealTarget})${kbBadge}${prbTag}</div>
+                <div class="font-bold ${ok ? 'text-netcom-lime' : 'text-rose-300'}">${inc.id}: ${ok ? 'PASS' : 'REVIEW'} &mdash; Expected ${domainDisplay}, ${inc.idealPriority}, ${inc.idealRouting} (${inc.idealTarget})${kbBadge}${prbTag}</div>
+                ${altNote}
                 <div class="text-slate-300 mt-1">${inc.rationale}</div>
                 ${relHtml}
             </div>`;
@@ -3906,6 +3925,7 @@
         if (document.getElementById(labId + '-tbody')) snRenderQueue(labId);
     });
     </script>
+    
     
 </body>
 </html>
