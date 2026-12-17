@@ -645,6 +645,65 @@
                         <p class="text-slate-200 leading-relaxed">1) Protect your vault with a <strong class="text-white">unique, long master passphrase + MFA</strong> (never reuse it anywhere). &nbsp;2) Turn <strong class="text-white">OFF automatic autofill on page load</strong> (set browser extensions to run <strong class="text-white">&ldquo;On click&rdquo;</strong> only). &nbsp;3) Keep your <strong class="text-white">browser &amp; extensions patched</strong> and press <code class="text-white">Win+L</code> whenever leaving your desk!</p>
                     </div>
                 </div>
+
+                <!-- Live Interactive Demo: Even Trusted Sources Can Be Compromised (Clipboard Poisoning) -->
+                <div id="lo22-clip-demo" class="scroll-mt-12 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-amber-500/[0.09] via-slate-950/95 to-rose-500/[0.07] border-2 border-amber-400/45 shadow-xl space-y-4 text-xs">
+                    <div class="flex items-start justify-between flex-wrap gap-2 border-b border-white/10 pb-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded bg-amber-400 text-black font-mono text-[10px] font-extrabold uppercase tracking-wider">Live Safe Demo</span>
+                                <span class="font-bold text-white text-sm sm:text-base">Even Trusted Websites Can Be Compromised: Clipboard Poisoning</span>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed">A legitimate training blog, supplier portal, or download site can be hacked (or injected with a malicious advert) to slip a harmless-looking <strong class="text-white">&ldquo;Click to Copy&rdquo;</strong> button onto the page. Try the safe classroom simulation below to see how silently a website can overwrite your clipboard!</p>
+                        </div>
+                        <button type="button" onclick="l22ResetClipDemo()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-bold text-[11px] transition shrink-0 cursor-pointer">Reset Demo</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                        <!-- Simulated Harmless-Looking "Trusted Widget" -->
+                        <div class="lg:col-span-5 bg-white text-slate-900 rounded-xl p-5 shadow-lg border border-slate-300 text-center space-y-3">
+                            <div id="l22-clip-initial" class="space-y-3">
+                                <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-[10px] font-bold uppercase">Trusted Training Portal Widget</div>
+                                <div class="text-lg font-extrabold text-slate-900">Free Training Materials!</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">Click the button below to copy your exclusive student access code straight to your clipboard.</p>
+                                <button type="button" onclick="l22RunClipDemo()" class="inline-flex items-center justify-center px-5 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer">
+                                    Click to Copy Access Code
+                                </button>
+                            </div>
+
+                            <div id="l22-clip-paste" class="hidden space-y-2.5 text-left">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-extrabold text-sm text-rose-700">Clipboard Overwritten!</span>
+                                    <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 font-mono text-[10px] font-bold">100% Safe Text</span>
+                                </div>
+                                <p class="text-xs text-slate-700">Click inside the box below and press <strong class="font-mono bg-slate-200 px-1.5 py-0.5 rounded">Ctrl + V</strong> to see what was <em>actually</em> copied:</p>
+                                <textarea id="l22-clip-box" placeholder="Click here and press Ctrl+V..." class="w-full h-36 p-2.5 rounded-lg border-2 border-emerald-500 bg-emerald-50/50 text-slate-900 font-mono text-[11px] resize-none focus:outline-none"></textarea>
+                                <div id="l22-clip-fallback" class="hidden text-[11px] text-amber-800 bg-amber-100 p-2 rounded border border-amber-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Reveal / Cybersecurity Explanation Panel -->
+                        <div class="lg:col-span-7 space-y-3">
+                            <div id="l22-clip-wait" class="p-4 rounded-xl bg-slate-900/90 border border-white/10 space-y-2">
+                                <div class="font-bold text-amber-300 text-sm">Try Clicking the Green Button on the Left First</div>
+                                <p class="text-slate-300 leading-relaxed">This demo is <strong class="text-white">100% harmless plain text</strong> (it will not install anything or trigger antivirus). Click the button, paste into the box with <code class="text-white">Ctrl+V</code>, and watch how real attackers turn a normal browser feature into a trap.</p>
+                            </div>
+
+                            <div id="l22-clip-explain" class="hidden p-4 rounded-xl bg-slate-900/95 border border-rose-400/45 space-y-2.5">
+                                <div class="font-extrabold text-rose-300 uppercase tracking-wide text-xs">Cybersecurity Lesson: Clipboard Poisoning (&ldquo;ClickFix&rdquo; Attack)</div>
+                                <p class="text-slate-200 leading-relaxed">In a real attack on a compromised trusted site, the text you just pasted would <strong class="text-white">not</strong> be an access code. Attackers use <code class="text-white">navigator.clipboard.writeText()</code> to silently plant:</p>
+                                <ul class="list-disc pl-4 space-y-1.5 text-slate-300 leading-relaxed">
+                                    <li><strong class="text-white">Malicious Commands (&ldquo;ClickFix&rdquo;):</strong> Tricking users into pressing <code class="text-white">Win+R</code> then <code class="text-white">Ctrl+V</code> to run a hidden script that installs a backdoor or steals browser passwords.</li>
+                                    <li><strong class="text-white">Crypto Address Swapping:</strong> Silently replacing a copied wallet address with the attacker&rsquo;s own account before you click Send.</li>
+                                    <li><strong class="text-white">Link Manipulation:</strong> Swapping a genuine bank or M365 web address for a lookalike phishing URL.</li>
+                                </ul>
+                                <div class="p-2.5 rounded-lg bg-sky-500/10 border border-sky-400/35 text-[11px] text-slate-200 leading-relaxed">
+                                    <strong class="text-sky-300">Why didn&rsquo;t Antivirus block this demo?</strong> Security tools look for malicious script keywords (like encoded terminal commands). Using plain text proves the <em>browser technique</em> safely without triggering defence alerts &mdash; and shows why you should <strong class="text-white">never blindly paste &amp; run commands copied from any website</strong>, even one you normally trust!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- 22.3.2 HTTPS Certificates, Cookies & The Private Mode Myth SVG -->
@@ -713,16 +772,16 @@
                 <p>In this module, you will learn the <strong class="text-white">5 everyday malware types</strong> in plain English, see how to tell a <strong class="text-white">fake browser scareware pop-up</strong> from a real alert, and follow CompTIA&rsquo;s safe <strong class="text-white">Malware Removal Order</strong> &mdash; always starting with <strong class="text-white">Quarantine</strong>!</p>
             </div>
 
-            <!-- 22.4.1 5 Everyday Malware Types SVG -->
-            <div id="lo22-4-mal" class="scroll-mt-12 space-y-4">
+            <!-- 22.4.1 Expanded Malware Encyclopedia (Stacked 3-Column Type / Traits / Real-World CVE & CVSS) -->
+            <div id="lo22-4-mal" class="scroll-mt-12 space-y-5">
                 <h3 class="text-base font-bold text-white flex items-center gap-2 border-l-4 border-netcom-lime pl-3">
-                    <span class="font-mono text-xs text-netcom-lime">22.4.1</span> 5 Everyday Malware Types at a Glance
+                    <span class="font-mono text-xs text-netcom-lime">22.4.1</span> Malware Encyclopedia: Types, Traits &amp; Real-World CVSS Breakdowns
                 </h3>
 
-                <!-- Custom Visual SVG: 5 Everyday Malware Types -->
+                <!-- Quick Visual Overview SVG -->
                 <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/85 border border-white/15 space-y-3">
                     <div class="flex items-center justify-between flex-wrap gap-2">
-                        <span class="font-bold text-white text-sm">Visual Guide: Spot the Malware Type by How It Behaves</span>
+                        <span class="font-bold text-white text-sm">Quick Visual Map: 5 Core Malware Behaviours</span>
                         <span class="px-2.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-400/30 font-mono text-[10px]">Malware = Malicious Software</span>
                     </div>
                     <svg viewBox="0 0 840 132" class="w-full h-auto max-h-40 bg-slate-900/70 rounded-xl border border-white/10" role="img" aria-label="Five everyday malware types: Virus attaching to files, Worm spreading automatically over networks, Trojan disguised as helpful software, Spyware and Keyloggers secretly recording passwords, and Ransomware locking files for money">
@@ -758,18 +817,292 @@
                     </svg>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
-                        <div class="font-bold text-amber-300">Adware &amp; Scareware</div>
-                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">Adware</strong> floods screens with unwanted adverts and toolbars. <strong class="text-white">Scareware</strong> flashes fake &ldquo;Your PC is infected!&rdquo; warnings to trick you into paying or calling scammers.</p>
+                <!-- Column Legend Bar (Desktop) -->
+                <div class="hidden lg:grid lg:grid-cols-12 gap-3 px-4 py-2 rounded-xl bg-slate-950/90 border border-white/10 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    <div class="lg:col-span-3">Type &amp; Plain-English Definition</div>
+                    <div class="lg:col-span-4">Key Traits &amp; How It Behaves</div>
+                    <div class="lg:col-span-5">Real-World Known Example &bull; Visual &bull; Official NVD CVSS Report</div>
+                </div>
+
+                <!-- Stacked 9-Row Malware Encyclopedia -->
+                <div class="space-y-3 text-xs">
+                    <!-- Row 1: Virus -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-amber-400/35 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[10px] font-bold">01 &bull; VIRUS</span>
+                            <div class="font-bold text-white text-sm">File &amp; Document Virus</div>
+                            <p class="text-slate-300 leading-relaxed">Malicious code attached to a host file (such as an <code class="text-white">.exe</code> program or Office document) that waits for a human click to run and infect other files.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-amber-300/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">Needs a host &amp; user action:</strong> Spreads when someone opens an infected attachment or USB file.</li>
+                                <li><strong class="text-white">Boot sector variants</strong> infect drive startup areas (blocked by <strong class="text-white">UEFI Secure Boot</strong>).</li>
+                                <li><strong class="text-white">Symptoms:</strong> Altered file sizes/dates, crashing apps, or corrupted documents.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_word_virus.png', 'Microsoft Office Document Exploit (&ldquo;Follina&rdquo; — CVE-2022-30190)', 'Attackers embedded malicious code inside ordinary-looking Microsoft Word documents that ran automatically through Windows Diagnostic Tool (MSDT) — even without enabling macros!')" class="group relative w-24 h-24 shrink-0 bg-white/95 rounded-xl p-2.5 overflow-hidden border border-amber-400/40">
+                                <img src="images/mw_word_virus.png" alt="Microsoft Word icon illustrating infected document exploits like Follina" class="w-full h-full object-contain group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">Microsoft Word &ldquo;Follina&rdquo; (2022)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[10px] font-bold">CVSS 7.8 High</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">Weaponised Word documents ran malicious code on open via Windows MSDT without even clicking &ldquo;Enable Macros&rdquo;.</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-30190" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2022-30190 &#8599;</a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
-                        <div class="font-bold text-rose-300">Rootkits, Backdoors, RATs &amp; Bots</div>
-                        <p class="text-slate-300 leading-relaxed">A <strong class="text-white">rootkit</strong> hides deep inside the OS so antivirus cannot see it (often requiring a clean OS reinstall). A <strong class="text-white">backdoor</strong> or <strong class="text-white">RAT (Remote Access Trojan)</strong> lets attackers control a PC remotely &mdash; or turn it into a <strong class="text-white">bot</strong> inside a giant <strong class="text-white">botnet</strong>.</p>
+
+                    <!-- Row 2: Worm -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-sky-400/35 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono text-[10px] font-bold">02 &bull; WORM</span>
+                            <div class="font-bold text-white text-sm">Self-Spreading Network Worm</div>
+                            <p class="text-slate-300 leading-relaxed">Standalone malware that copies itself automatically from PC to PC across networks with <strong class="text-white">zero user clicks</strong> required.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-sky-300/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">Zero-click spread:</strong> Scans unpatched network ports (like SMB) and jumps across whole subnets in seconds.</li>
+                                <li><strong class="text-white">Chokes bandwidth:</strong> Floods office switches and disables Windows Update / antivirus sites.</li>
+                                <li><strong class="text-white">Top defence:</strong> Rapid OS patching, firewall rules, and instant <strong class="text-white">Quarantine</strong>.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_conficker.png', 'Conficker Worm Global Spread Map (2008 — CVE-2008-4250)', 'Conficker exploited an unpatched Windows Server Service flaw (CVSS 9.8 Critical) to infect 9 to 15 million Windows PCs worldwide — including hospitals, courts, and UK Ministry of Defence networks.')" class="group relative w-24 h-24 shrink-0 bg-white/95 rounded-xl p-1.5 overflow-hidden border border-sky-400/40">
+                                <img src="images/mw_conficker.png" alt="Global infection map of the 2008 Conficker Windows network worm" class="w-full h-full object-contain group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">Conficker Worm (2008)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono text-[10px] font-bold">CVSS 9.8 Critical</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">Exploited unpatched Windows networking to infect 9&ndash;15 million PCs worldwide (including UK MOD &amp; NHS systems).</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2008-4250" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2008-4250 &#8599;</a>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-slate-900/80 border border-white/10 space-y-1">
-                        <div class="font-bold text-purple-300">Cryptominers, Fileless &amp; Boot Viruses</div>
-                        <p class="text-slate-300 leading-relaxed"><strong class="text-white">Cryptominers</strong> hijack CPU/GPU at 100% (loud fans, sluggish PC). <strong class="text-white">Fileless malware</strong> runs purely in RAM via PowerShell with no <code class="text-white">.exe</code> on disk, while <strong class="text-white">boot sector viruses</strong> infect disk startup code (blocked by <strong class="text-white">UEFI Secure Boot</strong>).</p>
+
+                    <!-- Row 3: Trojan -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-netcom-lime/35 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-netcom-lime/20 text-netcom-lime border border-netcom-lime/40 font-mono text-[10px] font-bold">03 &bull; TROJAN</span>
+                            <div class="font-bold text-white text-sm">Trojan Horse Malware</div>
+                            <p class="text-slate-300 leading-relaxed">Malware disguised inside an innocent-looking installer, free tool, or trusted software update that secretly opens access for attackers.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-netcom-lime/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">Relies on trickery:</strong> Does not self-replicate like a worm; tricks the victim (or update server) into installing it.</li>
+                                <li><strong class="text-white">Supply-chain danger:</strong> Can hide inside digitally signed vendor updates!</li>
+                                <li><strong class="text-white">Payload:</strong> Drops spyware, ransomware, or remote backdoors quietly in the background.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_solarwinds.png', 'SolarWinds Orion Supply-Chain Trojan (SUNBURST — 2020)', 'Attackers broke into SolarWinds and slipped the SUNBURST Trojan inside official, digitally signed Orion software updates downloaded by ~18,000 organisations — including US government agencies and Fortune 500 firms.')" class="group relative w-24 h-24 shrink-0 bg-white/95 rounded-xl p-2 overflow-hidden border border-netcom-lime/40">
+                                <img src="images/mw_solarwinds.png" alt="SolarWinds official logo representing the 2020 SUNBURST trojanised software update" class="w-full h-full object-contain group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">SolarWinds SUNBURST (2020)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono text-[10px] font-bold">CVSS 9.8 Critical</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">Trojanised official Orion software updates downloaded by ~18,000 organisations worldwide, staying hidden for months.</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2020-10148" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2020-10148 &#8599;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4: Spyware & Keyloggers -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-purple-400/35 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/40 font-mono text-[10px] font-bold">04 &bull; SPYWARE</span>
+                            <div class="font-bold text-white text-sm">Spyware &amp; Keyloggers</div>
+                            <p class="text-slate-300 leading-relaxed">Stealth software designed to stay completely invisible while watching screens, cameras, messages, or recording every keystroke (<strong class="text-white">keylogger</strong>).</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-purple-300/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">Silent theft:</strong> Avoids crashing the PC so it can quietly harvest passwords, bank cards, and emails.</li>
+                                <li><strong class="text-white">Hardware or software:</strong> Keyloggers can be tiny USB dongles plugged behind a PC or hidden apps.</li>
+                                <li><strong class="text-white">Zero-click spyware:</strong> Advanced mobile spyware can infect phones via a single silent message.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_pegasus.png', 'NSO Group Pegasus Zero-Click Spyware (FORCEDENTRY — CVE-2021-30860)', 'Pegasus exploited an Apple iMessage PDF parsing flaw (CVSS 7.8 High) to silently compromise targets&rsquo; phones without a single tap, accessing cameras, microphones, and encrypted chats.')" class="group relative w-24 h-24 shrink-0 bg-white/95 rounded-xl p-2 overflow-hidden border border-purple-400/40">
+                                <img src="images/mw_pegasus.png" alt="NSO Group logo associated with Pegasus spyware" class="w-full h-full object-contain group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">Pegasus Spyware (2021)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[10px] font-bold">CVSS 7.8 High</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">Zero-click &ldquo;FORCEDENTRY&rdquo; exploit silently compromised phones to read messages, emails, and live audio.</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-30860" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2021-30860 &#8599;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 5: Ransomware -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-rose-500/[0.07] border-2 border-rose-400/45 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/50 font-mono text-[10px] font-bold">05 &bull; RANSOMWARE</span>
+                            <div class="font-bold text-white text-sm">Crypto-Ransomware</div>
+                            <p class="text-slate-300 leading-relaxed">Extortion malware that rapidly encrypts local files and mapped network drives, locking victims out and demanding cryptocurrency payment.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-rose-300 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">99% Disk I/O spike:</strong> Hammers SSDs and shared drives renaming files (e.g. <code class="text-white">.WNCRY</code> / <code class="text-white">.locked</code>).</li>
+                                <li><strong class="text-white">Targets backups:</strong> Attempts to delete Windows Shadow Copies / System Restore points first.</li>
+                                <li><strong class="text-white">First action:</strong> Unplug Ethernet / Wi-Fi immediately (<strong class="text-white">Quarantine</strong>) &amp; recover from offline backups!</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_wannacry.jpg', 'WannaCry Ransomware Screen (May 2017 — CVE-2017-0144)', 'The real WannaCry ransom screen that hit over 200,000 PCs in 150 countries — forcing UK NHS hospitals to cancel roughly 19,000 appointments after spreading automatically via the EternalBlue SMBv1 flaw.')" class="group relative w-24 h-24 shrink-0 bg-slate-950 rounded-xl overflow-hidden border border-rose-400/50">
+                                <img src="images/mw_wannacry.jpg" alt="Real screenshot of the red WannaCry ransomware lock screen demanding Bitcoin payment" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">WannaCry / UK NHS (2017)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono text-[10px] font-bold">CVSS 8.8 High</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">Spread via EternalBlue (SMBv1), locking 200,000+ PCs worldwide and disrupting 80 UK NHS hospital trusts.</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2017-0144" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2017-0144 &#8599;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 6: Adware & Scareware -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-amber-400/30 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono text-[10px] font-bold">06 &bull; ADWARE / SCAREWARE</span>
+                            <div class="font-bold text-white text-sm">Adware, PUAs &amp; Scareware</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Adware</strong> injects unwanted adverts and toolbars; <strong class="text-white">scareware</strong> flashes fake &ldquo;Your PC is infected!&rdquo; alerts to panic users into paying scammers.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-amber-300/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">Bundled PUAs:</strong> Sneaks in alongside &ldquo;free&rdquo; PDF tools, browser extensions, or even pre-installed bloatware.</li>
+                                <li><strong class="text-white">Breaks browser trust:</strong> Hijacks search engines, spams pop-ups, or injects untrusted root certificates.</li>
+                                <li><strong class="text-white">Cleanup:</strong> Remove the rogue extension/app, revoke site notifications, reset browser, scan with Defender.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/l16_err_adware.jpg', 'Adware &amp; Scareware Browser Hijack (and Lenovo Superfish CVE-2015-2077)', 'In 2015, pre-installed Lenovo Superfish adware injected adverts by installing its own fake root certificate with a shared weak password — leaving laptops wide open to HTTPS interception!')" class="group relative w-24 h-24 shrink-0 bg-slate-950 rounded-xl overflow-hidden border border-amber-400/40">
+                                <img src="images/l16_err_adware.jpg" alt="Browser showing unwanted adware toolbar and fake red scareware virus alert pop-up" class="w-full h-full object-cover group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">Lenovo Superfish Adware (2015)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono text-[10px] font-bold">CVSS 5.0 Med</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">Pre-installed adware installed a weak root certificate to inject adverts &mdash; breaking HTTPS security across new laptops.</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2015-2077" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2015-2077 &#8599;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 7: Rootkit & Bootkit -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-rose-400/35 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono text-[10px] font-bold">07 &bull; ROOTKIT / BOOTKIT</span>
+                            <div class="font-bold text-white text-sm">Rootkit &amp; UEFI Bootkit</div>
+                            <p class="text-slate-300 leading-relaxed">Deep stealth malware hiding inside the OS kernel or pre-boot firmware so Windows and antivirus cannot even see it is there.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-rose-300/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">Lies to the OS:</strong> Hides its own files and processes from Task Manager and standard antivirus scans.</li>
+                                <li><strong class="text-white">Survives reboots:</strong> UEFI bootkits load <em>before</em> Windows starts and can even survive wiping C:!</li>
+                                <li><strong class="text-white">Recovery:</strong> Keep <strong class="text-white">UEFI Secure Boot</strong> patched; deep infections require a full clean reinstall / firmware update.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_blacklotus.jpg', 'UEFI Secure Boot Keys &mdash; BlackLotus Bootkit Target (2023 &mdash; CVE-2022-21894)', 'BlackLotus was the first real-world UEFI bootkit able to bypass UEFI Secure Boot on fully updated Windows 11 systems by rolling back to an older signed bootloader (Baton Drop).')" class="group relative w-24 h-24 shrink-0 bg-slate-950 rounded-xl p-1 overflow-hidden border border-rose-400/40">
+                                <img src="images/mw_blacklotus.jpg" alt="Real UEFI Secure Boot keys configuration screen targeted by UEFI bootkits like BlackLotus" class="w-full h-full object-contain group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">BlackLotus UEFI Bootkit (2023)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/40 font-mono text-[10px] font-bold">CVSS 4.4 Med</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">First in-the-wild UEFI bootkit capable of bypassing Windows 11 Secure Boot to disable Defender &amp; BitLocker.</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-21894" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2022-21894 &#8599;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 8: External Backdoor / RAT & Bots -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-rose-400/35 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono text-[10px] font-bold">08 &bull; BACKDOOR / RAT</span>
+                            <div class="font-bold text-white text-sm">External Backdoors, RATs &amp; Bots</div>
+                            <p class="text-slate-300 leading-relaxed">Secret remote entry points (<strong class="text-white">RATs</strong> = Remote Access Trojans) letting attackers bypass login screens or turn PCs into <strong class="text-white">bots</strong> inside a <strong class="text-white">botnet</strong>.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-rose-300/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">Persistent remote control:</strong> Lets attackers return later even after the user changes passwords.</li>
+                                <li><strong class="text-white">Botnet armies:</strong> Thousands of hijacked PCs work together to launch DDoS attacks or spam waves.</li>
+                                <li><strong class="text-white">Supply-chain patience:</strong> Attackers can spend years gaining trust in open-source projects to plant one!</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_xzutils.png', 'XZ Utils Logo Contributed by Attacker &ldquo;Jia Tan&rdquo; (2024 &mdash; CVE-2024-3094)', 'After 2 years of building trust as an open-source maintainer, an account named Jia Tan slipped a CVSS 10.0 remote SSH login backdoor into Linux XZ Utils — caught purely by accident when a Microsoft engineer noticed a 0.5-second login delay!')" class="group relative w-24 h-24 shrink-0 bg-white/95 rounded-xl p-2 overflow-hidden border border-rose-400/40">
+                                <img src="images/mw_xzutils.png" alt="Real XZ Utils logo contributed by the backdoor attacker Jia Tan" class="w-full h-full object-contain group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">XZ Utils Linux Backdoor (2024)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono text-[10px] font-bold">CVSS 10.0 Critical</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">Hidden SSH remote backdoor planted in Linux compression tools &mdash; caught by chance via a tiny 0.5-second login delay!</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2024-3094 &#8599;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 9: Cryptominer & Fileless Malware -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 rounded-2xl bg-slate-900/85 border border-purple-400/35 items-center">
+                        <div class="lg:col-span-3 space-y-1.5">
+                            <span class="inline-block px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/40 font-mono text-[10px] font-bold">09 &bull; CRYPTOMINER / FILELESS</span>
+                            <div class="font-bold text-white text-sm">Cryptominers &amp; Fileless Malware</div>
+                            <p class="text-slate-300 leading-relaxed"><strong class="text-white">Cryptominers</strong> steal CPU/GPU power to mine crypto; <strong class="text-white">fileless malware</strong> runs purely inside RAM via built-in scripts (like PowerShell) with no <code class="text-white">.exe</code> on disk.</p>
+                        </div>
+                        <div class="lg:col-span-4 space-y-1.5 lg:border-x lg:border-white/10 lg:px-4">
+                            <div class="font-mono text-[10px] uppercase text-purple-300/90 font-bold">Key Traits</div>
+                            <ul class="list-disc pl-4 space-y-1 text-slate-300 leading-relaxed">
+                                <li><strong class="text-white">95&ndash;100% CPU, low Disk:</strong> Roaring fans, overheating, sluggish PC, and outbound mining-pool connections.</li>
+                                <li><strong class="text-white">Living off the land:</strong> Fileless attacks abuse trusted Windows tools so file-only antivirus misses them.</li>
+                                <li><strong class="text-white">Spot it with:</strong> <strong class="text-white">Task Manager</strong>, <strong class="text-white">Performance Monitor</strong>, and <code class="text-white">netstat -an</code>!</li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 flex items-center gap-3.5">
+                            <button type="button" onclick="openLightbox('images/mw_log4shell.png', 'Apache Log4j &ldquo;Log4Shell&rdquo; Cryptomining Wave (Dec 2021 &mdash; CVE-2021-44228)', 'Within hours of Log4Shell (CVSS 10.0 Critical) going public, attackers sprayed automated exploit strings across millions of internet servers to silently run fileless cryptominers at 100% CPU.')" class="group relative w-24 h-24 shrink-0 bg-white/95 rounded-xl p-2 overflow-hidden border border-purple-400/40">
+                                <img src="images/mw_log4shell.png" alt="Apache Log4j logo associated with the CVSS 10.0 Log4Shell cryptomining exploit wave" class="w-full h-full object-contain group-hover:scale-105 transition">
+                                <span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 text-[8px] font-mono text-netcom-lime">Zoom</span>
+                            </button>
+                            <div class="space-y-1.5 min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="font-bold text-white">Log4Shell Cryptomining Wave (2021)</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-400/40 font-mono text-[10px] font-bold">CVSS 10.0 Critical</span>
+                                </div>
+                                <p class="text-slate-300 leading-snug">One-line text exploit hijacked millions of Java servers worldwide to silently run fileless cryptominers and botnets.</p>
+                                <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-mono text-sky-300 hover:text-netcom-lime underline">NVD Breakdown: CVE-2021-44228 &#8599;</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1325,6 +1658,83 @@
 </html>
 
 <script>
+// === LIVE SAFE DEMO (22.3.1): CLIPBOARD POISONING / CLICKFIX SIMULATION ===
+var L22_CLIP_PAYLOAD = "--- SECURITY ALERT SIMULATION ---\n\n" +
+    "In a real attack, your clipboard would now contain a malicious script.\n" +
+    "The attacker would hope you paste this into a Terminal, Run box, or Login field.\n\n" +
+    "Action Performed: navigator.clipboard.writeText()\n" +
+    "Attack Type: Clipboard Hijacking / Social Engineering";
+
+function l22ShowClipReveal(fallbackMsg) {
+    var initEl = document.getElementById('l22-clip-initial');
+    var pasteEl = document.getElementById('l22-clip-paste');
+    var waitEl = document.getElementById('l22-clip-wait');
+    var expEl = document.getElementById('l22-clip-explain');
+    var fbEl = document.getElementById('l22-clip-fallback');
+    if (initEl) initEl.classList.add('hidden');
+    if (pasteEl) pasteEl.classList.remove('hidden');
+    if (waitEl) waitEl.classList.add('hidden');
+    if (expEl) expEl.classList.remove('hidden');
+    if (fbEl) {
+        if (fallbackMsg) {
+            fbEl.textContent = fallbackMsg;
+            fbEl.classList.remove('hidden');
+        } else {
+            fbEl.classList.add('hidden');
+        }
+    }
+}
+
+function l22RunClipDemo() {
+    var copied = false;
+    function tryLegacyCopy() {
+        try {
+            var tmp = document.createElement('textarea');
+            tmp.value = L22_CLIP_PAYLOAD;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            copied = document.execCommand('copy');
+            document.body.removeChild(tmp);
+        } catch (e) {
+            copied = false;
+        }
+        if (copied) {
+            l22ShowClipReveal('');
+        } else {
+            l22ShowClipReveal('Your browser blocked direct clipboard access (common on local file:// previews). On HTTPS, this text is copied silently — preview shown in box:');
+            var box = document.getElementById('l22-clip-box');
+            if (box) box.value = L22_CLIP_PAYLOAD;
+        }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(L22_CLIP_PAYLOAD).then(function() {
+            l22ShowClipReveal('');
+        }).catch(function() {
+            tryLegacyCopy();
+        });
+    } else {
+        tryLegacyCopy();
+    }
+}
+
+function l22ResetClipDemo() {
+    var initEl = document.getElementById('l22-clip-initial');
+    var pasteEl = document.getElementById('l22-clip-paste');
+    var waitEl = document.getElementById('l22-clip-wait');
+    var expEl = document.getElementById('l22-clip-explain');
+    var fbEl = document.getElementById('l22-clip-fallback');
+    var box = document.getElementById('l22-clip-box');
+    if (initEl) initEl.classList.remove('hidden');
+    if (pasteEl) pasteEl.classList.add('hidden');
+    if (waitEl) waitEl.classList.remove('hidden');
+    if (expEl) expEl.classList.add('hidden');
+    if (fbEl) { fbEl.classList.add('hidden'); fbEl.textContent = ''; }
+    if (box) box.value = '';
+}
+
 // === CHECKPOINT LAB 22.2: WORKSTATION SECURITY HARDENING AUDIT ===
 function l22CheckHardening() {
     var notes = {
